@@ -30,6 +30,8 @@ export declare const ROUTES: {
     readonly bestellung: "/bestellungen/:id";
     readonly preisanfragen: "/preisanfragen";
     readonly preisanfrage: "/preisanfragen/:id";
+    readonly anfragen: "/anfragen";
+    readonly anfrage: "/anfragen/:id";
     readonly lager: "/lager";
     readonly projekte: "/projekte";
     readonly projekt: "/projekte/:id";
@@ -148,7 +150,13 @@ export declare const ERP_MODULE: readonly [{
     readonly name: "Dokumente (DMS)";
     readonly menue: "Dokumente";
     readonly einzeln: true;
-    readonly permissions: ["dms.lesen", "dms.schreiben", "dms.verwalten"];
+    readonly permissions: ["dms.lesen", "dms.einkaufsbelege", "dms.schreiben", "dms.verwalten"];
+}, {
+    readonly key: "anfragen";
+    readonly name: "Anfragen & Entscheidungen";
+    readonly menue: "Anfragen";
+    readonly einzeln: true;
+    readonly permissions: ["anfragen.stellen", "anfragen.entscheiden", "anfragen.alle_sehen", "anfragen.regelwerk_verwalten"];
 }, {
     readonly key: "verbesserungen";
     readonly name: "Verbesserungen";
@@ -158,7 +166,7 @@ export declare const ERP_MODULE: readonly [{
     readonly key: "administration";
     readonly name: "Administration";
     readonly einzeln: true;
-    readonly permissions: ["einstellungen.verwalten", "benutzer.verwalten", "system.backup", "system.audit", "system.testdaten", "sicherheit.verwalten", "betrieb.metriken", "import.ausfuehren", "ki.nutzen", "ki.import", "ki.verwalten", "ki.assistent", "api.verwalten", "mail.postfach", "system.wartung", "betrieb.fernzugriff", "geraete.lesen", "geraete.verwalten", "druckvorgaben.verwalten"];
+    readonly permissions: ["einstellungen.verwalten", "benutzer.verwalten", "system.backup", "system.audit", "system.testdaten", "sicherheit.verwalten", "betrieb.metriken", "import.ausfuehren", "ki.nutzen", "ki.import", "ki.verwalten", "ki.assistent", "api.verwalten", "mail.postfach", "system.wartung", "betrieb.fernzugriff", "geraete.lesen", "geraete.verwalten", "druckvorgaben.verwalten", "datenhaushalt.lesen", "datenhaushalt.verwalten"];
 }];
 export type ModulKey = (typeof ERP_MODULE)[number]['key'];
 /**
@@ -701,6 +709,21 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["personal.lesen", "personal.verwalten", "projekte.planen"];
     readonly menue: true;
 }, {
+    readonly key: "personal.vertretungen";
+    readonly modul: "personal";
+    readonly label: "Vertretungen";
+    readonly titel: "Vertretungen: Übersicht, Lücken, Vertretungsregeln und Rechteübernahme";
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["personal.lesen", "personal.verwalten", "benutzer.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 68.45;
+}, {
     readonly key: "personal.kataloge";
     readonly modul: "personal";
     readonly label: "Kataloge";
@@ -820,6 +843,34 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["dms.verwalten"];
     readonly admin: "Fachbereiche";
     readonly rang: 71;
+}, {
+    readonly key: "anfragen.anfragen";
+    readonly modul: "anfragen";
+    readonly label: "Anfragen";
+    readonly titel: "Anfragen und Entscheidungen";
+    readonly short: "Anfragen";
+    readonly ziel: {
+        readonly route: "anfragen";
+    };
+    readonly permissions: ["anfragen.stellen", "anfragen.entscheiden", "anfragen.alle_sehen"];
+    readonly menue: true;
+    readonly mobil: 3.5;
+}, {
+    readonly key: "anfragen.regelwerk";
+    readonly modul: "anfragen";
+    readonly label: "Regelwerk der Geschäftsführung";
+    readonly titel: "Regelwerk der Geschäftsführung: Anfragearten, Zuständigkeiten, Fristen und Regeln";
+    readonly adminLabel: "Anfragen und Regelwerk";
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["anfragen.regelwerk_verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 66.65;
 }, {
     readonly key: "verbesserungen.stories";
     readonly modul: "verbesserungen";
@@ -1725,6 +1776,21 @@ export declare const FUNKTIONEN: readonly [{
     readonly admin: "Unternehmen";
     readonly rang: 20.5;
 }, {
+    readonly key: "administration.datenhaushalt";
+    readonly modul: "administration";
+    readonly label: "Datenhaushalt";
+    readonly titel: "Datenhaushalt: Aufbewahrungs- und Löschregeln je Datenart, Speicherbericht und Löschprotokoll";
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["datenhaushalt.lesen", "datenhaushalt.verwalten"];
+    readonly admin: "Unternehmen";
+    readonly rang: 20.6;
+}, {
     readonly key: "vertrieb.rabattgruppen";
     readonly modul: "vertrieb";
     readonly label: "Rabattgruppen";
@@ -1850,6 +1916,12 @@ export declare const ENTITAETEN: {
         readonly label: "Preisanfrage";
         readonly route: "preisanfrage";
         readonly funktion: "einkauf.preisanfragen";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
+    readonly anfrage: {
+        readonly label: "Anfrage";
+        readonly route: "anfrage";
+        readonly funktion: "anfragen.anfragen";
         readonly pfad: (id: string, q?: Query) => string;
     };
     readonly projekt: {
@@ -2161,6 +2233,12 @@ export declare const NUMMERNKREISE: {
     readonly preisanfrage: {
         readonly praefix: "PA";
         readonly sequenz: "preisanfrage_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
+    };
+    readonly anfrage: {
+        readonly praefix: "AF";
+        readonly sequenz: "anfrage_nr_seq";
         readonly stellen: 5;
         readonly jahr: true;
     };

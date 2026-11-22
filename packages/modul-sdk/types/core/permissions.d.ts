@@ -21,6 +21,7 @@ export declare const PERMISSIONS: {
     readonly 'dms.lesen': "Dokumente im DMS anzeigen";
     readonly 'dms.schreiben': "Dokumente ablegen, verschlagworten und archivieren";
     readonly 'dms.verwalten': "Dokumenttypen, Aufbewahrung, Papierkorb, Import und Export verwalten";
+    readonly 'dms.einkaufsbelege': "Einkaufsbelege im DMS sehen (Eingangsrechnungen, Bestellungen, Inventurprotokolle und eigene Typen des Einkaufs)";
     readonly 'reklamationen.lesen': "Reklamationen anzeigen";
     readonly 'reklamationen.schreiben': "Reklamationen anlegen, bearbeiten und zuweisen";
     readonly 'kommunikation.lesen': "Kundenkommunikation und Verlauf anzeigen";
@@ -29,6 +30,8 @@ export declare const PERMISSIONS: {
     readonly 'shopfloor.steuern': "NC-Programme erzeugen, freigeben und an Maschinen übertragen";
     readonly 'stories.verwalten': "User Stories priorisieren, Status setzen und löschen";
     readonly 'system.backup': "Datensicherungen erstellen, herunterladen und wiederherstellen";
+    readonly 'datenhaushalt.lesen': "Datenhaushalt anzeigen: Regeln, Speicherbericht, Vorschau, Sperrvermerke und Löschprotokoll (ohne Inhalte)";
+    readonly 'datenhaushalt.verwalten': "Datenhaushalt verwalten: Fristen anpassen, Sperrvermerke anlegen und aufheben, Lauf jetzt ausführen";
     readonly 'preise.ek': "Einkaufspreise sehen";
     readonly 'preise.vk': "Verkaufspreise sehen";
     readonly 'benutzer.verwalten': "Benutzer und Rollen verwalten";
@@ -113,5 +116,9 @@ export declare const PERMISSIONS: {
     readonly 'geraete.verwalten': "Geräte an Standort-Gateways einrichten und testen, Geräteaufträge abbrechen und erneut senden, Standorte zuordnen";
     readonly 'druckvorgaben.verwalten': "Druckzwecke, Arbeitsplätze und Druckvorgaben für Betrieb, Rollen, Standorte und Arbeitsplätze pflegen";
     readonly 'api.verwalten': "API-Zugänge für Fremdsysteme anlegen, sperren, erneuern und löschen, Rollen der Dienstkonten festlegen, Protokoll einsehen";
+    readonly 'anfragen.stellen': "Anfragen an Vorgesetzte bzw. Geschäftsführung stellen, eigene Anfragen sehen und Regeln des Regelwerks prüfen";
+    readonly 'anfragen.entscheiden': "Anfragen in der eigenen Zuständigkeit (auch als Vertretung) entscheiden oder rückfragen";
+    readonly 'anfragen.alle_sehen': "Alle Anfragen und die Übersicht der Geschäftsführung sehen (Anfragen zu Personen nur zusätzlich mit „Personalakten anzeigen“)";
+    readonly 'anfragen.regelwerk_verwalten': "Regelwerk der Geschäftsführung pflegen (Anfragearten, Zuständigkeiten, Fristen, Regeln) und Regelvorschläge übernehmen";
 };
 export type Permission = keyof typeof PERMISSIONS;

@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.0 · Modulvertrag 2.5.0 · Stand 2026-11-14
+Richtkant ERP 0.17.2 · Modulvertrag 2.7.0 · Stand 2026-11-21
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -50,6 +50,7 @@ Alle Beiträge eines Moduls
 | `freigabeRegeln` | nein | `FreigabeRegelQuelle[]` | 0.16.14 (Vertrag 2.4.0, optional): Freigabe- und Vier-Augen-Regeln für die Systemübersicht |
 | `belegbilder` | nein | `BelegbildQuelle[]` | – |
 | `feldregister` | nein | `ModulFeldregisterBeitrag[]` | 0.17.0 (Vertrag 2.5.0, optional, Paket H): Einstellungen des Moduls im Feldregister (Feldsuche der Administration, Sprung an das Feld, „Abweichend vom Standard“, Fristenübersicht, lesbare Bezeichnungen im Änderungsprotokoll). Reine Daten mit Formatversion; geprüft mit `modulFeldregisterPruefen` (`@gm/core/feldregister`), ungültige Einstellungen entfallen mit Hinweis im Protokoll. |
+| `datenarten` | nein | `DatenartBeitrag[]` | – |
 
 ## Web: WebModul (`@gm/web/sdk`)
 
@@ -61,7 +62,7 @@ Web-Teil eines Moduls
 | `seiten` | ja | `Record<string, LazyExoticComponent<ComponentType>>` | Routenschlüssel des Manifests → nachgeladene Seite |
 | `admin` | ja | `Record<string, WebAdminSeite \| (() => ReactNode)>` | Admin-Funktion des Moduls (unter Administration › Module › &lt;Modul>) → Inhalt |
 | `icons` | ja | `Record<string, ModulIcon>` | Symbole je Funktion bzw. Menübereich des Moduls |
-| `slots` | nein | `Partial<Record<WebSlot, Record<string, ComponentType<Record<string, unknown>>>>>` | – |
+| `slots` | nein | `{ [S in WebSlot]?: Record<string, WebSlotKomponente<S> \| ComponentClass<Record<st…` | Beiträge zu den Einhängepunkten: je Slot die Komponenten des Moduls unter einem Schlüssel (Bedeutung siehe WebSlotProps). 0.17.2 (externes Gesamt-Review, Befund am Typvertrag): je Slot gilt `WebSlotKomponente<S>` – eine Komponente, die die Props ihres Slots verlangt, ist ohne Typumwandlung registrierbar; eine Komponente, die Props eines anderen Slots verlangt, wird abgelehnt. Bis 0.17.1 verlangte der Typ für jeden Slot `ComponentType<Record<string, unknown>>`; solche Komponenten bleiben zuweisbar (Funktionskomponenten über die Props des Slots, Klassenkomponenten über die zweite Alternative). |
 | `hilfe` | nein | `() => Promise<Record<string, HilfeThema>>` | Hilfeartikel des Moduls (nachgeladen) |
 | `changelog` | nein | `() => Promise<readonly ModulChangelogEintrag[]>` | 0.13.1: Versionsverlauf des Moduls (eigene Versionierung), nachgeladen aus dem Subpfad `/changelog` des Kernpakets des Moduls. Der Versionsdialog zeigt ihn für installierte Module. |
 
@@ -77,6 +78,7 @@ Web-Teil eines Moduls
 | `kalkulationen.quelle` | `Record<string, never>` |
 | `aa.quelleDetail` | `{ aa: unknown; }` |
 | `lieferant.reiter` | `{ lieferantId: string \| null; entwurf: Record<string, unknown>; setzen: (feld: string, wert: unknown) => void; }` |
+| `datenuebernahme.katalogLauf` | `{ laufId: string; }` |
 
 ## Manifest: ModulManifest (`@gm/core`)
 

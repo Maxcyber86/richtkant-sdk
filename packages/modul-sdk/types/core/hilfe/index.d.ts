@@ -12,6 +12,10 @@ export declare const HILFE: {
     readonly "administration.standort_gateways.geraete.scanner": HilfeThema;
     readonly "administration.standort_gateways.treiber": HilfeThema;
     readonly "allgemein.konto.drucker": HilfeThema;
+    readonly "administration.datenhaushalt": HilfeThema;
+    readonly "administration.datenhaushalt.regeln": HilfeThema;
+    readonly "administration.datenhaushalt.sperren": HilfeThema;
+    readonly "administration.datenhaushalt.protokoll": HilfeThema;
     readonly "vertrieb.angebote.positionen.bilder": HilfeThema;
     readonly "administration.belegtexte.belegbilder": HilfeThema;
     readonly "administration.belegtexte.agb": HilfeThema;
@@ -228,6 +232,9 @@ export declare const HILFE: {
     readonly "projekte.offline": HilfeThema;
     readonly "projekte.meine_einsaetze.offline": HilfeThema;
     readonly "projekte.einsatzplanung.offline_konflikte": HilfeThema;
+    readonly "administration.import.bilder": HilfeThema;
+    readonly "administration.import.zwischenspeicher": HilfeThema;
+    readonly "administration.import.einstiege": HilfeThema;
     readonly "administration.import": HilfeThema;
     readonly "administration.import.ablage": HilfeThema;
     readonly "administration.import.fortschritt": HilfeThema;
@@ -570,6 +577,15 @@ export declare const HILFE: {
     readonly "allgemein.benachrichtigungen": HilfeThema;
     readonly "allgemein.anmeldung": HilfeThema;
     readonly "allgemein.app": HilfeThema;
+    readonly "modul.anfragen": HilfeThema;
+    readonly "anfragen.anfragen": HilfeThema;
+    readonly "anfragen.anfragen.entscheiden": HilfeThema;
+    readonly "anfragen.anfragen.belegsperre": HilfeThema;
+    readonly "anfragen.regelwerk": HilfeThema;
+    readonly "anfragen.regelwerk.regeln": HilfeThema;
+    readonly "personal.vertretungen": HilfeThema;
+    readonly "personal.vertretungen.meine": HilfeThema;
+    readonly "personal.vertretungen.rechteuebernahme": HilfeThema;
     readonly "einstieg.erste-schritte": HilfeThema;
     readonly "einstieg.bedienung": HilfeThema;
     readonly "einstieg.rollen": HilfeThema;

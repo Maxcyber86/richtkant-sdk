@@ -1,3 +1,4 @@
+import type { DatenuebernahmeModulArt } from '../../../core/datenuebernahme.js';
 import type { KiLaufZweck } from '../../../core/ki.js';
 import type { Permission } from '../../../core/permissions.js';
 import type { ImportAkteur } from '../import/index.js';
@@ -44,6 +45,22 @@ export interface KatalogArtDefinition {
      * gehört (Anfang der Datei, höchstens 1 MB), sonst null.
      */
     erkennen?: (anfang: Buffer, dateiname: string) => string | null;
+        datenuebernahme?: KatalogArtDatenuebernahme;
+}
+/** 0.17.1: Angaben einer Katalogart für den zentralen Einstieg (Typ in @gm/core: DatenuebernahmeModulArt) */
+export interface KatalogArtDatenuebernahme extends DatenuebernahmeModulArt {
+    /** Lauf anlegen; Rechte der Katalogart (`rechte`) prüft der Core vorher */
+    starten(ctx: Ctx, a: ImportAkteur, datei: {
+        pfad: string;
+        dateiname: string;
+        sha256: string;
+        groesse: number;
+    }, e: {
+        format: string;
+        felder: Record<string, string>;
+    }): Promise<{
+        id: string;
+    }>;
 }
 /** Registrierung (einmal je Prozess, beim Laden des Modulcodes) */
 export declare function katalogArtRegistrieren(d: KatalogArtDefinition): void;

@@ -1,4 +1,12 @@
 import { z } from 'zod';
+/** Größte zulässige Linienstärke (Einheiten des Ansichtsrahmens) */
+export declare const BELEG_ZEICHNUNG_STAERKE_MAX = 50;
+/**
+ * Grundlinienstärke einer Zeichnung, deren Linien als Vielfache dieser Stärke abgestuft sind: der gewünschte Wert (meist ein Anteil des
+ * größten Maßes), höchstens aber so groß, dass auch die stärkste Linie (`groessterFaktor` × Grundstärke) im Modell gültig bleibt. Ohne
+ * diese Begrenzung überschreiten sehr große Elemente die Grenze, und die ganze Grafik wird als ungültig verworfen.
+ */
+export declare const zeichnungGrundstaerke: (wunsch: number, groessterFaktor?: number) => number;
 /**
  * Zeichnungsmodell: Ansichtsrahmen (x nach rechts, y nach unten wie SVG) und Elemente. `bemassung: true` kennzeichnet
  * Elemente der Bemaßung; sie entfallen, wenn die Belegart ohne Bemaßung druckt.

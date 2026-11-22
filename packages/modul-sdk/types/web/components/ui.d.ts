@@ -1,6 +1,7 @@
 import { type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
 import { type AnyFunktionKey } from '../../core/navigation.js';
 import { type AbfrageLage } from '../lib/ladestand';
+export { Tooltip, useTooltip, type TooltipSeite } from './tooltip';
 export declare function cx(...parts: (string | false | null | undefined)[]): string;
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export declare function buttonClass(variant?: Variant, size?: 'sm' | 'md', extra?: string): string;

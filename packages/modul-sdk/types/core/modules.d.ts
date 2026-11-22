@@ -63,6 +63,14 @@ declare const NOTIFICATION_TYPES_CORE: {
     readonly auftrag_montagebereit: "Fertigung eines Auftrags vollständig (montagebereit)";
     readonly gewaehrleistung_endet: "Gewährleistung eines Projekts bzw. Auftrags endet bald";
     readonly lieferschein_entwurf: "Lieferscheinentwurf aus einem Einsatz (Liefermengen vor Ort) prüfen und ausgeben";
+    readonly datenhaushalt_hinweis: "Eigene Daten werden bald nach ihrer Löschregel entfernt";
+    readonly anfrage_neu: "Anfrage zur Entscheidung";
+    readonly anfrage_rueckfrage: "Rückfrage zu deiner Anfrage";
+    readonly anfrage_antwort: "Antwort auf eine Rückfrage";
+    readonly anfrage_entschieden: "Deine Anfrage wurde entschieden";
+    readonly anfrage_eskaliert: "Anfrage nach Fristablauf an die Geschäftsführung";
+    readonly vertretung_ausfall: "Vertretung fällt aus (Übergabe an die nächste Vertretung)";
+    readonly vertretung_luecke: "Abwesenheit ohne verfügbare Vertretung";
     readonly system: "Systemmeldung";
 };
 /** Benachrichtigungsart: Core oder (0.13.0) Art eines Moduls (manifest.kataloge.benachrichtigungsarten) */

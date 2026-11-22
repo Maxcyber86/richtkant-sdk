@@ -1,6 +1,7 @@
 import { type ImportArt } from '../../../core/stammdaten12.js';
 import { type KiLaufZweck } from '../../../core/ki.js';
 import type { DbOrTx } from '../../db/client.js';
+import type { Ctx } from '../context.js';
 export interface KiLaufZweckDefinition {
     /** Reihenfolge der Importarten beim Ausführen (Rückgängig in umgekehrter Reihenfolge) */
     reihenfolge: ImportArt[];
@@ -8,6 +9,14 @@ export interface KiLaufZweckDefinition {
     strukturVorAusfuehren?: (tx: DbOrTx, laufId: string) => Promise<void>;
     /** Zusätzlicher Anteil am Änderungssatz-Hash (z. B. Staging-Prüfsummen) */
     aenderungssatzZusatz?: (db: DbOrTx, laufId: string) => Promise<string>;
+        nachAusfuehren?: (ctx: Ctx, a: {
+        id: string | null;
+        benutzername: string;
+    }, laufId: string) => Promise<unknown>;
+        vorRueckgaengig?: (ctx: Ctx, laufId: string) => Promise<{
+        hinweise: string[];
+        wiederherstellen: () => Promise<void>;
+    }>;
     /** Rücknahme der Strukturänderungen nach dem Rückgängigmachen der Importläufe (bestmöglich, ohne Folgedaten) */
     strukturRueckgaengig?: (db: DbOrTx, laufId: string) => Promise<{
         hinweise: string[];

@@ -1,11 +1,11 @@
-import type { ComponentType, LazyExoticComponent, ReactNode } from 'react';
+import type { ComponentClass, ComponentType, LazyExoticComponent, ReactNode } from 'react';
 import type { ModulChangelogEintrag } from '../../core/modulsystem/changelog.js';
 import type { ModulManifest } from '../../core/modulsystem/vertrag.js';
 import type { HilfeThema } from '../../core/hilfe/modell.js';
 export type ModulIcon = ComponentType<{
     className?: string;
 }>;
-export type WebSlot = 'kunde.abschnitte' | 'artikel.formular' | 'fertigung.geometrie' | 'beleg.positionsHinweis' | 'beleg.quellenDialog' | 'kalkulationen.quelle' | 'aa.quelleDetail' | 'lieferant.reiter';
+export type WebSlot = 'kunde.abschnitte' | 'artikel.formular' | 'fertigung.geometrie' | 'beleg.positionsHinweis' | 'beleg.quellenDialog' | 'kalkulationen.quelle' | 'aa.quelleDetail' | 'lieferant.reiter' | 'datenuebernahme.katalogLauf';
 /**
  * Vertrag 2.0.0: Props je Slot (Teil des Vertrags; Änderungen nur additiv, neue optionale Props = Minor).
  * Der Core übergibt genau diese Props; ein Beitrag darf weitere Props ignorieren. Slots ohne Aufrufstelle im Core
@@ -42,6 +42,9 @@ export interface WebSlotProps {
         lieferantId: string | null;
         entwurf: Record<string, unknown>;
         setzen: (feld: string, wert: unknown) => void;
+    };
+        'datenuebernahme.katalogLauf': {
+        laufId: string;
     };
 }
 /** Komponente eines Slot-Beitrags mit den Props des Slots */
@@ -84,7 +87,16 @@ export interface WebModul {
     admin: Record<string, WebAdminSeite | (() => ReactNode)>;
     /** Symbole je Funktion bzw. Menübereich des Moduls */
     icons: Record<string, ModulIcon>;
-    slots?: Partial<Record<WebSlot, Record<string, ComponentType<Record<string, unknown>>>>>;
+    /**
+     * Beiträge zu den Einhängepunkten: je Slot die Komponenten des Moduls unter einem Schlüssel (Bedeutung siehe WebSlotProps).
+     * 0.17.2 (externes Gesamt-Review, Befund am Typvertrag): je Slot gilt `WebSlotKomponente<S>` – eine Komponente, die die
+     * Props ihres Slots verlangt, ist ohne Typumwandlung registrierbar; eine Komponente, die Props eines anderen Slots verlangt,
+     * wird abgelehnt. Bis 0.17.1 verlangte der Typ für jeden Slot `ComponentType<Record<string, unknown>>`; solche Komponenten
+     * bleiben zuweisbar (Funktionskomponenten über die Props des Slots, Klassenkomponenten über die zweite Alternative).
+     */
+    slots?: {
+        [S in WebSlot]?: Record<string, WebSlotKomponente<S> | ComponentClass<Record<string, unknown>>>;
+    };
     /** Hilfeartikel des Moduls (nachgeladen) */
     hilfe?: () => Promise<Record<string, HilfeThema>>;
     /**

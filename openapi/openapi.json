@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.17.0",
+    "version": "0.17.2",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent."
   },
   "components": {
@@ -923,6 +923,736 @@
           }
         },
         "operationId": "getAdminSmtp"
+      }
+    },
+    "/api/v1/anfragen": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Anfragen (neueste zuerst, Listenvertrag mit Cursor). ansicht: meine (selbst gestellt), zu_entscheiden (Zuständigkeit inkl. Vertretung), alle (alle sichtbaren). status: offen, erledigt oder ein Status.",
+        "parameters": [
+          {
+            "schema": {
+              "default": "alle",
+              "type": "string",
+              "enum": [
+                "meine",
+                "zu_entscheiden",
+                "alle"
+              ]
+            },
+            "in": "query",
+            "name": "ansicht",
+            "required": false
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "offen",
+                    "erledigt"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "offen",
+                    "rueckfrage",
+                    "genehmigt",
+                    "genehmigt_auflage",
+                    "abgelehnt",
+                    "zurueckgezogen"
+                  ]
+                }
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "in": "query",
+            "name": "art",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "keiner",
+                "beleg",
+                "kunde",
+                "projekt",
+                "einsatz",
+                "bestellung",
+                "reklamation",
+                "person"
+              ]
+            },
+            "in": "query",
+            "name": "bezugArt",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "bezugId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "in": "query",
+            "name": "ueberfaellig",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "liste",
+                "seite"
+              ]
+            },
+            "in": "query",
+            "name": "format",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "in": "query",
+            "name": "proSeite",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragen"
+      },
+      "post": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Anfrage stellen: Art, Bezug, Frage, eigener Vorschlag, Frist, Dringlichkeit, Werte. Ergibt die Regel „erlaubt“, antwortet der Server mit 409 REGEL_ERLAUBT (außer trotzErlaubt).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "art": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "bezugArt": {
+                    "default": "keiner",
+                    "type": "string",
+                    "enum": [
+                      "keiner",
+                      "beleg",
+                      "kunde",
+                      "projekt",
+                      "einsatz",
+                      "bestellung",
+                      "reklamation",
+                      "person"
+                    ]
+                  },
+                  "bezugId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "frage": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 2000
+                  },
+                  "vorschlag": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "frist": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  "dringlichkeit": {
+                    "default": "normal",
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "hoch",
+                      "sofort"
+                    ]
+                  },
+                  "werte": {
+                    "default": {},
+                    "type": "object",
+                    "properties": {
+                      "betragCent": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000000000
+                      },
+                      "rabattProzent": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "zahlungszielTage": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 730
+                      },
+                      "skontoProzent": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "stunden": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 240
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "trotzErlaubt": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "art",
+                  "frage"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postAnfragen"
+      }
+    },
+    "/api/v1/anfragen/arten": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Aktive Anfragearten mit Bezügen, Angabefeldern, Zuständigkeit und Regeln in Klartext (Standardkatalog und eigene Arten der Geschäftsführung).",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenArten"
+      }
+    },
+    "/api/v1/anfragen/beleg/{id}/pruefung": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Belegprüfung nach dem Regelwerk (Nachlass, Zahlungsziel/Skonto, Preis unter Kalkulation): „Freigabe nötig“ und deckende Genehmigung.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenBelegByIdPruefung"
+      }
+    },
+    "/api/v1/anfragen/bezug/{art}/{id}": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Anfragen zu einem Bezug (Beleg, Kunde, Projekt …), höchstens 20.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "keiner",
+                "beleg",
+                "kunde",
+                "projekt",
+                "einsatz",
+                "bestellung",
+                "reklamation",
+                "person"
+              ]
+            },
+            "in": "path",
+            "name": "art",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenBezugByArtById"
+      }
+    },
+    "/api/v1/anfragen/export": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Vollständiger Export (format=json: Regelwerk-Fassungen, Anfragen, Verlauf, Entscheidungen, Prüfprotokolle mit Zeilen-Hash; format=csv: eine Zeile je Anfrage). demo=true nur Demodaten.",
+        "parameters": [
+          {
+            "schema": {
+              "default": "json",
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ]
+            },
+            "in": "query",
+            "name": "format",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "false",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "in": "query",
+            "name": "demo",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenExport"
+      }
+    },
+    "/api/v1/anfragen/pruefung": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Regel des Regelwerks prüfen (ohne Wirkung, wird nicht gespeichert): Ergebnis „erlaubt“, „Freigabe nötig“ oder „nie automatisch“ mit Regel, Begründung und Fassung. Werte aus dem Bezug ergänzt der Server; Angaben gehen vor.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "in": "query",
+            "name": "art",
+            "required": true
+          },
+          {
+            "schema": {
+              "default": "keiner",
+              "type": "string",
+              "enum": [
+                "keiner",
+                "beleg",
+                "kunde",
+                "projekt",
+                "einsatz",
+                "bestellung",
+                "reklamation",
+                "person"
+              ]
+            },
+            "in": "query",
+            "name": "bezugArt",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "bezugId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000000000
+            },
+            "in": "query",
+            "name": "betragCent",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "in": "query",
+            "name": "rabattProzent",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 730
+            },
+            "in": "query",
+            "name": "zahlungszielTage",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "in": "query",
+            "name": "skontoProzent",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 240
+            },
+            "in": "query",
+            "name": "stunden",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenPruefung"
+      }
+    },
+    "/api/v1/anfragen/regelvorschlaege": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Regelvorschläge aus wiederholt gleich entschiedenen Anfragen (mindestens 5 Genehmigungen ohne Ablehnung in 365 Tagen).",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenRegelvorschlaege"
+      }
+    },
+    "/api/v1/anfragen/regelwerk": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Aktive Fassung des Regelwerks mit allen Arten (auch abgeschaltete), Feldern, Operatoren und Zuständigkeitsarten.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenRegelwerk"
+      }
+    },
+    "/api/v1/anfragen/regelwerk/fassungen": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Fassungen des Regelwerks (neueste zuerst, wer und wann).",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenRegelwerkFassungen"
+      }
+    },
+    "/api/v1/anfragen/regelwerk/fassungen/{fassung}": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "in": "path",
+            "name": "fassung",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenRegelwerkFassungenByFassung"
+      }
+    },
+    "/api/v1/anfragen/uebersicht": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Übersicht für die Geschäftsführung: offene, überfällige, eskalierte Anfragen, Antwortzeiten und häufigste Arten (90 Tage).",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenUebersicht"
+      }
+    },
+    "/api/v1/anfragen/{id}": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Anfrage mit Prüfung, Entscheidung, Verlauf und erlaubten Aktionen.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenById"
+      }
+    },
+    "/api/v1/anfragen/{id}/antwort": {
+      "post": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Rückfrage beantworten (fragende Person).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "text",
+                  "version"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postAnfragenByIdAntwort"
+      }
+    },
+    "/api/v1/anfragen/{id}/protokoll.pdf": {
+      "get": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Prüf- und Entscheidungsprotokoll als PDF.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAnfragenByIdProtokollPdf"
+      }
+    },
+    "/api/v1/anfragen/{id}/zurueckziehen": {
+      "post": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Eigene Anfrage zurückziehen (solange nicht entschieden).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "version"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postAnfragenByIdZurueckziehen"
       }
     },
     "/api/v1/arbeitsauftraege": {
@@ -16398,6 +17128,244 @@
         "operationId": "postCustomersByIdZusammenfuehren"
       }
     },
+    "/api/v1/datenhaushalt/datenarten": {
+      "get": {
+        "tags": [
+          "Datenhaushalt"
+        ],
+        "description": "Datenarten mit Regel (Auslöser, Frist, Mindestfrist, Aktion, Steuerrelevanz, Rechtsgrundlage), Status und Anzahl der Sperrvermerke; letzter Lauf.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getDatenhaushaltDatenarten"
+      }
+    },
+    "/api/v1/datenhaushalt/datenarten/{schluessel}/vorschau": {
+      "get": {
+        "tags": [
+          "Datenhaushalt"
+        ],
+        "description": "Vorschau „wird in N Tagen entfernt“: Anzahl und Stichprobe von höchstens 10 Kennungen mit Fälligkeit (ohne Inhalte).",
+        "parameters": [
+          {
+            "schema": {
+              "default": 30,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 365
+            },
+            "in": "query",
+            "name": "tage",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,40}(\\.[a-z0-9_]{2,40}){1,3}$"
+            },
+            "in": "path",
+            "name": "schluessel",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getDatenhaushaltDatenartenBySchluesselVorschau"
+      }
+    },
+    "/api/v1/datenhaushalt/export": {
+      "get": {
+        "tags": [
+          "Datenhaushalt"
+        ],
+        "description": "Export (ZIP): Regeln, Sperrvermerke, Läufe und Löschprotokoll als CSV und JSON mit SHA-256 je Datei.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getDatenhaushaltExport"
+      }
+    },
+    "/api/v1/datenhaushalt/laeufe": {
+      "get": {
+        "tags": [
+          "Datenhaushalt"
+        ],
+        "description": "Läufe des Datenhaushalts (neueste zuerst, Listenvertrag).",
+        "parameters": [
+          {
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "in": "query",
+            "name": "proSeite",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getDatenhaushaltLaeufe"
+      }
+    },
+    "/api/v1/datenhaushalt/protokoll": {
+      "get": {
+        "tags": [
+          "Datenhaushalt"
+        ],
+        "description": "Löschprotokoll (neueste zuerst, Listenvertrag), ohne Inhalte; Kennungen und Prüfsummen nur mit `kennungen=ja`.",
+        "parameters": [
+          {
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "in": "query",
+            "name": "proSeite",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,40}(\\.[a-z0-9_]{2,40}){1,3}$"
+            },
+            "in": "query",
+            "name": "datenart",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "laufId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ja",
+                "nein"
+              ]
+            },
+            "in": "query",
+            "name": "kennungen",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getDatenhaushaltProtokoll"
+      }
+    },
+    "/api/v1/datenhaushalt/speicherbericht": {
+      "get": {
+        "tags": [
+          "Datenhaushalt"
+        ],
+        "description": "Speicherbericht je Datenart: Anzahl, belegte Bytes, jetzt fällige Datensätze und nächste Fälligkeit (ohne Inhalte).",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getDatenhaushaltSpeicherbericht"
+      }
+    },
+    "/api/v1/datenhaushalt/sperren": {
+      "get": {
+        "tags": [
+          "Datenhaushalt"
+        ],
+        "description": "Sperrvermerke (neueste zuerst, Listenvertrag).",
+        "parameters": [
+          {
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "in": "query",
+            "name": "proSeite",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,40}(\\.[a-z0-9_]{2,40}){1,3}$"
+            },
+            "in": "query",
+            "name": "datenart",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ja",
+                "nein"
+              ]
+            },
+            "in": "query",
+            "name": "wirksam",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getDatenhaushaltSperren"
+      }
+    },
     "/api/v1/datenschutz/fristen": {
       "get": {
         "tags": [
@@ -16522,6 +17490,92 @@
         "operationId": "postDatenuebernahmeErkennen"
       }
     },
+    "/api/v1/datenuebernahme/laeufe": {
+      "get": {
+        "tags": [
+          "Datenübernahme"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "in": "query",
+            "name": "offset",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "alle",
+              "type": "string",
+              "enum": [
+                "alle",
+                "offen",
+                "ausgefuehrt",
+                "zurueckgenommen"
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getDatenuebernahmeLaeufe"
+      }
+    },
+    "/api/v1/datenuebernahme/laeufe/{id}/ruecknahme": {
+      "post": {
+        "tags": [
+          "Datenübernahme"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postDatenuebernahmeLaeufeByIdRuecknahme"
+      }
+    },
     "/api/v1/datenuebernahme/starten": {
       "post": {
         "tags": [
@@ -16586,6 +17640,24 @@
                   },
                   "vollstaendig": {
                     "type": "boolean"
+                  },
+                  "gueltigAb": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "modulFormat": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "modulFelder": {
+                    "nullable": true,
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
                   }
                 },
                 "required": [
@@ -17993,6 +19065,12 @@
                       "storno"
                     ]
                   },
+                  "belegId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
                   "positionen": {
                     "maxItems": 500,
                     "type": "array",
@@ -18010,6 +19088,12 @@
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                         },
                         "quelleId": {
+                          "nullable": true,
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "positionId": {
                           "nullable": true,
                           "type": "string",
                           "format": "uuid",
@@ -29184,6 +30268,240 @@
           }
         },
         "operationId": "postKatalogeLaeufeByIdAusfuehren"
+      }
+    },
+    "/api/v1/kataloge/laeufe/{id}/bilder": {
+      "get": {
+        "tags": [
+          "Datenübernahme"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": "alle",
+              "type": "string",
+              "enum": [
+                "alle",
+                "zugeordnet",
+                "ohne",
+                "unsicher"
+              ]
+            },
+            "in": "query",
+            "name": "filter",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "in": "query",
+            "name": "offset",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getKatalogeLaeufeByIdBilder"
+      },
+      "post": {
+        "tags": [
+          "Datenübernahme"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "uploadId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "uploadId"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postKatalogeLaeufeByIdBilder"
+      }
+    },
+    "/api/v1/kataloge/laeufe/{id}/bilder/lesen": {
+      "post": {
+        "tags": [
+          "Datenübernahme"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postKatalogeLaeufeByIdBilderLesen"
+      }
+    },
+    "/api/v1/kataloge/laeufe/{id}/bilder/{bildId}": {
+      "put": {
+        "tags": [
+          "Datenübernahme"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "artikelnummer": {
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "artikelnummer"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "bildId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putKatalogeLaeufeByIdBilderByBildId"
+      }
+    },
+    "/api/v1/kataloge/laeufe/{id}/bilder/{bildId}/datei": {
+      "get": {
+        "tags": [
+          "Datenübernahme"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": "vorschau",
+              "type": "string",
+              "enum": [
+                "vorschau",
+                "bild"
+              ]
+            },
+            "in": "query",
+            "name": "groesse",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "bildId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getKatalogeLaeufeByIdBilderByBildIdDatei"
       }
     },
     "/api/v1/kataloge/laeufe/{id}/einlesen": {
@@ -50965,6 +52283,298 @@
         "operationId": "getVerlauf"
       }
     },
+    "/api/v1/vertretungen/kandidaten": {
+      "get": {
+        "tags": [
+          "Vertretung"
+        ],
+        "description": "Auswahl möglicher Vertretungen: aktive Personalakten mit Namen (ohne weitere Personaldaten), suchbar.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getVertretungenKandidaten"
+      }
+    },
+    "/api/v1/vertretungen/meine": {
+      "get": {
+        "tags": [
+          "Vertretung"
+        ],
+        "description": "Eigene Vertretungen: wer mich vertritt (Reihenfolge, Zeitraum, heutige Lage), wen ich vertrete, Übersicht „Während Ihrer Abwesenheit“.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getVertretungenMeine"
+      }
+    },
+    "/api/v1/vertretungen/person/{id}": {
+      "get": {
+        "tags": [
+          "Vertretung"
+        ],
+        "description": "Vertretungen einer Person (Personalakte) mit heutiger Lage.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getVertretungenPersonById"
+      },
+      "post": {
+        "tags": [
+          "Vertretung"
+        ],
+        "description": "Vertretung benennen (Rang, dauerhaft oder Zeitraum). Abwesende Vertreter im Zeitraum werden abgewiesen (409 VERTRETER_ABWESEND), bei dauerhaften Einträgen gewarnt (409 VERTRETUNG_WARNUNG, mit trotzWarnung speichern).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vertreterId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "rang": {
+                    "default": 1,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "von": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "bis": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "anlass": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "trotzWarnung": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "vertreterId"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postVertretungenPersonById"
+      }
+    },
+    "/api/v1/vertretungen/regeln": {
+      "get": {
+        "tags": [
+          "Vertretung"
+        ],
+        "description": "Vertretungsregeln (Bereiche, Pflichtrollen).",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getVertretungenRegeln"
+      }
+    },
+    "/api/v1/vertretungen/rueckkehr": {
+      "get": {
+        "tags": [
+          "Vertretung"
+        ],
+        "description": "„Während Ihrer Abwesenheit“: was in Vertretung getan wurde (Audit „i. V. für“), letzte Abwesenheit (höchstens 60 Tage zurück).",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getVertretungenRueckkehr"
+      }
+    },
+    "/api/v1/vertretungen/uebersicht": {
+      "get": {
+        "tags": [
+          "Vertretung"
+        ],
+        "description": "Übersicht der Administration: aktive und geplante Vertretungen (30 Tage), Lücken, Konflikte.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getVertretungenUebersicht"
+      }
+    },
+    "/api/v1/vertretungen/vorgaenge": {
+      "get": {
+        "tags": [
+          "Vertretung"
+        ],
+        "description": "Vorgänge einer heute vertretenen Person (404, wenn Sie die Person heute nicht vertreten) – nur Bereiche, die die Vertretung mit eigenen Rechten lesen darf (Vertretungsregel „Einsicht“).",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "fuer",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getVertretungenVorgaenge"
+      }
+    },
+    "/api/v1/vertretungen/wer": {
+      "get": {
+        "tags": [
+          "Vertretung"
+        ],
+        "description": "Wer vertritt eine Person heute? (Name der aktiven Vertretung, ob ein Vertretungsfall vorliegt; nie der Grund einer Abwesenheit). Personalakte oder Benutzerkonto angeben.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "mitarbeiterId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "userId",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getVertretungenWer"
+      }
+    },
+    "/api/v1/vertretungen/{id}/beenden": {
+      "post": {
+        "tags": [
+          "Vertretung"
+        ],
+        "description": "Vertretung beenden (befristete Rechteübernahmen enden mit).",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postVertretungenByIdBeenden"
+      }
+    },
+    "/api/v1/vertretungen/{id}/rechte": {
+      "get": {
+        "tags": [
+          "Vertretung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getVertretungenByIdRechte"
+      }
+    },
     "/api/v1/vertrieb/einstellungen": {
       "get": {
         "tags": [
@@ -59104,6 +60714,9 @@
       "name": "Administration"
     },
     {
+      "name": "Anfragen"
+    },
+    {
       "name": "Anmeldung"
     },
     {
@@ -59150,6 +60763,9 @@
     },
     {
       "name": "Buchhaltung & Zahlungsverkehr"
+    },
+    {
+      "name": "Datenhaushalt"
     },
     {
       "name": "Datenimport"
@@ -59291,6 +60907,9 @@
     },
     {
       "name": "Verbesserungen"
+    },
+    {
+      "name": "Vertretung"
     },
     {
       "name": "Vertrieb"

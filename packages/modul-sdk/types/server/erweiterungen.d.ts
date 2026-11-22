@@ -3,6 +3,7 @@ import type { BelegZeichnung } from '../core/belegbilder.js';
 import type { FreigabeRegelZustand } from '../core/vieraugen.js';
 import type { FuellungsRechner } from '../core/modulsystem/fuellung.js';
 import type { KiGlossarEintrag } from '../core/ki-glossar.js';
+import type { KostenanteileJeStueck } from '../core/kalkulationsstreifen.js';
 import type { PositionInput } from '../core/schemas2.js';
 import type { DbOrTx } from './db/client.js';
 import type { Ctx } from './services/context.js';
@@ -11,6 +12,16 @@ import type { Etikett } from './services/etiketten.js';
 import type { FertigungsGenerator } from './services/shopfloor.js';
 import type { PgTable } from 'drizzle-orm/pg-core';
 import type { DemoKontext } from './services/demodaten/hilfen.js';
+import type { DatenartBeitrag } from './services/datenhaushalt/registry.js';
+/**
+ * 0.17.2 (externes Gesamt-Review, Befund am Typvertrag): Belegposition, die ein Modul liefert. Wie die Eingabe einer Belegposition
+ * des Core (`PositionInput`), aber `typ` nimmt auch den eigenen Positionstyp des Moduls (`manifest.positionstypen`,
+ * `PositionstypErweiterung.typ`) – so wie die Laufzeit ihn annimmt (Form `^[a-z][a-z0-9_]{1,39}$`; ob der Typ zulässig ist,
+ * prüft der Server über das Modulregister). Positionen mit einem Typ des Core bleiben zuweisbar.
+ */
+export type ModulPosition = Omit<PositionInput, 'typ'> & {
+    typ: string;
+};
 export interface PositionstypErweiterung {
         typ: string;
         label: string;
@@ -18,16 +29,14 @@ export interface PositionstypErweiterung {
     ekJeStueck(db: DbOrTx, quelleIds: readonly string[]): Promise<Map<string, number | null>>;
     /** Belegposition aus einer gespeicherten Quelle (Kalkulation); wirft 404, wenn die Quelle fehlt */
     positionAusQuelle(db: DbOrTx, id: string): Promise<{
-        position: PositionInput;
+        position: ModulPosition;
         kundeId: string | null;
     }>;
     /** Nummern der Quellen, die Demodaten sind (Übernahme in echte Angebote gesperrt) */
     demoQuellen(db: DbOrTx, ids: readonly string[]): Promise<string[]>;
     /** Betreff eines neuen Angebots aus Quellen dieses Typs (Standard des Core: 'Angebot') */
     angebotsBetreff?: string;
-        kostenanteileJeStueck?(db: DbOrTx, quelleIds: readonly string[]): Promise<Map<string, {
-        lohnCent: number;
-    }>>;
+        kostenanteileJeStueck?(db: DbOrTx, quelleIds: readonly string[]): Promise<Map<string, KostenanteileJeStueck>>;
 }
 export interface BedarfsQuelle {
         quellTyp: string;
@@ -268,7 +277,7 @@ export interface DemoBeitrag {
      */
     belegPositionen?(db: DbOrTx, anlass: 'hauptauftrag' | 'privatangebot'): Promise<{
         titel: string;
-        positionen: PositionInput[];
+        positionen: ModulPosition[];
     } | null>;
     /**
      * Ergänzung am Ende eines Core-Bausteins (z. B. 'dokumente'): Datensätze, die nach den Regeln des Core-Bausteins
@@ -524,6 +533,7 @@ export interface ErweiterungsSatz {
      * geprüft mit `modulFeldregisterPruefen` (`@gm/core/feldregister`), ungültige Einstellungen entfallen mit Hinweis im Protokoll.
      */
     feldregister?: ModulFeldregisterBeitrag[];
+        datenarten?: DatenartBeitrag[];
 }
 export type ErweiterungsPunkt = keyof ErweiterungsSatz;
 /** Hintergrundaufgabe eines Moduls (Spiegel von ModulHintergrundaufgabe, ohne Importzyklus auf sdk/modul.ts) */

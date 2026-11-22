@@ -1,10 +1,10 @@
 # Öffentliche API (Instanz-API /api/v1)
 
-Richtkant ERP 0.17.0 · Modulvertrag 2.5.0 · Stand 2026-11-14
+Richtkant ERP 0.17.2 · Modulvertrag 2.7.0 · Stand 2026-11-21
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Die maschinenlesbare Beschreibung aller über einen API-Zugang erreichbaren Endpunkte liegt in
-[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.17.0 ohne Module; Endpunkte, die über
+[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.17.2 ohne Module; Endpunkte, die über
 die API immer gesperrt sind, sind dort nicht enthalten). Jede Instanz liefert ihre eigene, vollständige Beschreibung unter
 `GET /api/v1/openapi.json`, einschließlich der Endpunkte ihrer installierten Module.
 
@@ -50,7 +50,9 @@ Unabhängig von den Rollen (Antwort `403`, Code `API_GESPERRT`): Anmeldung und S
 Lizenz und Fernzugriff, Wartung, Datensicherung und Wiederherstellung, Module, KI-Einstellungen und KI-Funktionen (auch die
 KI-Zuordnung von Ausschreibungen `/gaeb/vorgaenge/:id/ki-*`), Datenschutz
 (Löschläufe, Anonymisierung), Demodaten, Zugangsdaten von Schnittstellen, Portalzugänge, ab 0.16.10 Zahlungsfreigaben
-(Freigeben, Zahlungsrichtlinien, Bestätigen von Bankverbindungen; Lesen bleibt möglich). Ein Fremdsystem verwaltet die Instanz nicht.
+(Freigeben, Zahlungsrichtlinien, Bestätigen von Bankverbindungen; Lesen bleibt möglich), ab 0.17.2 Entscheidungen über Anfragen (Entscheiden,
+Rückfrage, Regelwerk der Geschäftsführung, Regelvorschläge; Lesen, Prüfen und Anfrage stellen bleiben möglich) sowie Vertretungsregeln und
+Rechteübernahme. Ein Fremdsystem verwaltet die Instanz nicht und entscheidet nie anstelle einer Person.
 
 Schritte, die eine Person persönlich bestätigen muss (Kennwort, zweiter Faktor, frische Microsoft-Anmeldung, Zustimmung zur
 Übertragung an eine KI), sind über einen API-Zugang nie möglich.
@@ -62,6 +64,9 @@ Schritte, die eine Person persönlich bestätigen muss (Kennwort, zweiter Faktor
   `API_ZUGANG_GESPERRT` (401), `API_ZUGANG_ABGELAUFEN` (401), `API_IP_NICHT_ERLAUBT` (403), `API_NUR_LESEN` (403),
   `API_GESPERRT` (403), `API_NICHT_LIZENZIERT` (403), `429` bei Überschreiten der Grenze.
 - Schreibende Aufrufe mit Versionsfeld (z. B. Belege) verlangen die aktuelle `version`; sonst `409`.
+- Ab 0.17.2: `FREIGABE_NOETIG` (409, Versand bzw. Festschreiben eines Belegs über den Grenzen des Regelwerks ohne deckende Genehmigung,
+  nur bei eingeschalteter Belegsperre der Art, `details.pruefungen`), `REGEL_ERLAUBT` (409, Anfrage nicht nötig), `ANFRAGE_VERWEIS` (409, z. B. Urlaub über den Urlaubsantrag),
+  `VERTRETER_ABWESEND`, `VERTRETUNG_WARNUNG` (409, Vertretung benennen).
 - Fachliche Codes (Auswahl, ab 0.16.11): `CURSOR_UNGUELTIG` (400, ungültige Fortsetzung einer Liste, Abschnitt 5c),
   `IMPORT_WEITERVERWENDET` (409, Rückgängig eines Imports, wenn ein zugehöriger Datensatz danach geändert oder weiterverwendet
   wurde), `UNGUELTIG` (400, z. B. dieselbe Position zweimal in einer Rechnungskorrektur). Die Codes `HERKUNFT_UNBEKANNT`,
