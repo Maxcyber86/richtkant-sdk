@@ -8,6 +8,7 @@ declare const IMPORT_ARTEN_CORE: {
     readonly lieferantenkatalog: "Lieferantenkatalog (Artikel und Preise)";
     readonly betriebsmittel: "Betriebsmittel (Fahrzeuge, Geräte, Maschinen, Werkzeuge)";
     readonly ansprechpartner: "Ansprechpartner (zu vorhandenen Kunden)";
+    readonly vertrags_lv: "Vertrags-Leistungsverzeichnis (Rahmenvertrag)";
 };
 /**
  * Importart: Schlüssel des Core oder (0.13.0) einer Importart eines Moduls (z. B. Katalogläufe eines Moduls; Bezeichnung

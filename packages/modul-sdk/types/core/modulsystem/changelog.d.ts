@@ -8,7 +8,7 @@ export interface ModulChangelogEintrag {
     neu: string[];
     verbessert: string[];
     behoben: string[];
-        betrieb?: string[];
+    betrieb?: string[];
     /** Benötigter Core-Bereich dieser Modulversion (wie Manifest `core`), zur Information */
     benoetigtCore?: string;
 }

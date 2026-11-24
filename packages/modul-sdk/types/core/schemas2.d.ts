@@ -45,6 +45,7 @@ export declare const positionInputSchema: z.ZodObject<{
         gekuerzt: z.ZodOptional<z.ZodBoolean>;
         inSumme: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strict>>>;
+    vertragPositionId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     bild: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         quelle: z.ZodEnum<{
             artikel: "artikel";

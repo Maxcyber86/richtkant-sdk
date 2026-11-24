@@ -9,19 +9,19 @@ export interface BedarfsPosition {
     artikelId: string | null;
     artikelnummer: string | null;
     bezeichnung: string;
-        spezifikation: string | null;
+    spezifikation: string | null;
     menge: number;
     einheit: string;
     lieferantId: string | null;
     lieferantenArtikelnummer: string | null;
     ekCent: number | null;
-        deckung?: {
+    deckung?: {
         bedarf: number;
         bestellt: number;
         lager: number;
     };
-        schluessel?: string;
-        bestellEinheit?: {
+    schluessel?: string;
+    bestellEinheit?: {
         id: string;
         einheit: string;
         faktor: number;
@@ -30,5 +30,5 @@ export interface BedarfsPosition {
     } | null;
     bestellMenge?: number | null;
     ekCentEinheit?: number | null;
-        gtin?: string | null;
+    gtin?: string | null;
 }

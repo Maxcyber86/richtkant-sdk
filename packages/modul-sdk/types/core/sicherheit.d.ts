@@ -11,5 +11,6 @@ export declare const BESTAETIGUNG_ZWECKE: {
     readonly sicherung_herunterladen: "Datensicherung herunterladen";
     readonly glas_auflagen: "Freigabe unter Auflagen";
     readonly benutzer_loeschen: "Benutzerkonto löschen";
+    readonly exit_herunterladen: "Exit-Paket herunterladen";
 };
 export type BestaetigungZweck = keyof typeof BESTAETIGUNG_ZWECKE;

@@ -31,10 +31,6 @@ export interface AusfuehrKontext {
     jetzt: Date;
     frist: number;
     laufId: string;
-    /**
-     * 0.17.1 (Prüfbefund M12): Fristgrenze des Laufs. Eine Aktion prüft in ihrer Transaktion erneut, dass der Datensatz noch fällig
-     * ist (Bedingung und Auslöser vor der Grenze) – zwischen Kandidatensuche und Aktion kann er geändert worden sein.
-     */
     grenze: Date;
 }
 export interface AusfuehrErgebnis {
@@ -42,7 +38,7 @@ export interface AusfuehrErgebnis {
     erledigt?: string[];
     /** freigegebene Dateien (SHA-256); die Engine entfernt sie, wenn sie nirgends sonst verwendet werden */
     dateien?: string[];
-        verwaisteDateien?: boolean;
+    verwaisteDateien?: boolean;
     /** Arbeit nach dem Abschluss der Transaktion (z. B. Dateien eines eigenen Verzeichnisses entfernen) */
     nachher?: () => Promise<void>;
 }

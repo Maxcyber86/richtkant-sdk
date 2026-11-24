@@ -13,7 +13,7 @@ export interface DemoModulDef {
     ablaeufe: string[];
     /** Demo-Module, die vorher eingespielt sein müssen */
     abhaengig: readonly string[];
-        abhaengigOptional?: readonly string[];
+    abhaengigOptional?: readonly string[];
     /** Zugehörige ERP-Module */
     erpModule: readonly ModulKey[];
     /** Abgedeckte Funktionen (Menüpunkte, Admin-Bereiche) */

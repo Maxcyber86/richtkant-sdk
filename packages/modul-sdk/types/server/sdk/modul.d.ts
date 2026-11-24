@@ -19,7 +19,7 @@ export type ServerErweiterungspunkt = keyof ErweiterungsSatz;
 /** Server-Teil eines Moduls */
 export interface ServerModul {
     manifest: ModulManifest;
-        plugin: FastifyPluginAsync | FastifyPluginAsyncZod;
+    plugin: FastifyPluginAsync | FastifyPluginAsyncZod;
     /** Idempotente Startaufgabe (z. B. Stammdaten sichern) */
     beimStart?: (ctx: Ctx) => Promise<void>;
     /**

@@ -3,7 +3,7 @@ import { FileStore } from './storage.js';
 export interface NewDmsDocument {
     /** Inhalt im Speicher; alternativ `datei` (0.13.1: Upload als temporäre Datei, nicht im Speicher) */
     buffer?: Buffer;
-        datei?: {
+    datei?: {
         pfad: string;
         groesse: number;
         sha256?: string;
@@ -23,8 +23,8 @@ export interface NewDmsDocument {
     betriebsmittelId?: string | null;
     /** 0.13.0: Ablage an einem Projekt */
     projektId?: string | null;
-        bestellungId?: string | null;
-        artikelId?: string | null;
+    bestellungId?: string | null;
+    artikelId?: string | null;
     tags?: string[];
     notiz?: string | null;
     quelle: 'upload' | 'beleg' | 'email' | 'import' | 'system';
@@ -49,6 +49,7 @@ export declare function createDmsDocument(db: DbOrTx, store: FileStore, input: N
     projektId: string | null;
     belegId: string | null;
     quelle: string;
+    mitarbeiterId: string | null;
     reklamationId: string | null;
     betriebsmittelId: string | null;
     dokumentDatum: string;
@@ -56,9 +57,11 @@ export declare function createDmsDocument(db: DbOrTx, store: FileStore, input: N
     bestellungId: string | null;
     korrespondent: string | null;
     tags: string[];
-    mitarbeiterId: string | null;
+    vorschlagStatus: string | null;
+    texterkennung: string | null;
     createdAt: Date;
     updatedAt: Date;
+    erechnung: Record<string, unknown> | null;
     isTest: boolean;
     geloeschtAm: Date | null;
     createdBy: string | null;
@@ -68,5 +71,6 @@ export declare function createDmsDocument(db: DbOrTx, store: FileStore, input: N
     aktuelleVersion: number;
     archiviertAm: Date | null;
     aufbewahrungBis: string | null;
-    erechnung: Record<string, unknown> | null;
+    eingangStatus: string | null;
+    eingangNachrichtId: string | null;
 }>;

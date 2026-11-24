@@ -21,7 +21,7 @@ export declare function TabBar<T extends string>({ tabs, value, onChange, label,
     idPrefix?: string;
     /** ID des Inhaltsbereichs (aria-controls des aktiven Reiters) */
     panelId?: string;
-        kompakt?: boolean;
+    kompakt?: boolean;
     /** Element am Ende der Leiste (z. B. Hilfeknopf); steht außerhalb der Reiterliste */
     ende?: ReactNode;
     className?: string;

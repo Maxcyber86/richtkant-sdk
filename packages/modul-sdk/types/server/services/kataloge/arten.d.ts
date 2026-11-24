@@ -45,7 +45,7 @@ export interface KatalogArtDefinition {
      * gehört (Anfang der Datei, höchstens 1 MB), sonst null.
      */
     erkennen?: (anfang: Buffer, dateiname: string) => string | null;
-        datenuebernahme?: KatalogArtDatenuebernahme;
+    datenuebernahme?: KatalogArtDatenuebernahme;
 }
 /** 0.17.1: Angaben einer Katalogart für den zentralen Einstieg (Typ in @gm/core: DatenuebernahmeModulArt) */
 export interface KatalogArtDatenuebernahme extends DatenuebernahmeModulArt {

@@ -65,13 +65,16 @@ export declare function NumberInput({ label, value, onChange, unit, digits, min,
     placeholder?: string;
     required?: boolean;
 }): import("react").JSX.Element;
-export declare function Checkbox({ label, checked, onChange, hint, disabled, busy }: {
+export declare function Checkbox({ label, checked, onChange, hint, disabled, busy, beschriebenVon, }: {
     label: ReactNode;
     checked: boolean;
     onChange: (v: boolean) => void;
     hint?: ReactNode;
-    disabled?: boolean; /** 0.16.13: Aktion läuft – fokussierbar, keine Änderung */
+    disabled?: boolean;
+    /** 0.16.13: Aktion läuft – fokussierbar, keine Änderung */
     busy?: boolean;
+    /** 0.17.7 (Nachtrag Korrekturrunde 2): Kennung einer sichtbaren Erklärung außerhalb der Beschriftung (aria-describedby) */
+    beschriebenVon?: string;
 }): import("react").JSX.Element;
 /** Ein-/Aus-Schalter (WAI-ARIA switch); Beschriftung als zugänglicher Name */
 export declare function Switch({ checked, onChange, label, disabled, title, id, ohneTooltip, busy, }: {

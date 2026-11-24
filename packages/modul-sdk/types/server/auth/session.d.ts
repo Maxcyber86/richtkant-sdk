@@ -13,9 +13,9 @@ export interface SessionUser {
     /** Ausschließlich rein lesende Rollen (Betriebsprüfung oder eigene Rollen mit Nur-Lesen-Kennzeichen): keine fachlichen Schreibaktionen */
     nurLesen: boolean;
     sessionId: string;
-        faktor: string | null;
-        zweiFaktorAktiv: boolean;
-        zweiFaktorPflicht: boolean;
+    faktor: string | null;
+    zweiFaktorAktiv: boolean;
+    zweiFaktorPflicht: boolean;
     /** 0.13.1: Sitzung der Wartungsfreigabe (Anmeldung während einer Wartung mit Recht system.wartung und zweitem Faktor) */
     wartungsfreigabe: boolean;
     /** 0.16.6 (WCAG 2.2.1): Ende der Sitzung ohne Bedienung bzw. spätestes Ende (Höchstdauer) */

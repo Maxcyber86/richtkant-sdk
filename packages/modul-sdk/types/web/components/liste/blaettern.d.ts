@@ -22,7 +22,7 @@ export declare function useNachladeListe<T>(o: {
     pfad: string;
     art?: 'cursor' | 'seite';
     enabled?: boolean;
-        holen?: (pfad: string, signal: AbortSignal) => Promise<ListenSeite<T>>;
+    holen?: (pfad: string, signal: AbortSignal) => Promise<ListenSeite<T>>;
 }): {
     abfrage: UseInfiniteQueryResult<InfiniteData<ListenSeite<T>, unknown>, Error>;
     items: T[];

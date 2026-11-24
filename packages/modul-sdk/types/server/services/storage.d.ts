@@ -10,7 +10,7 @@ export declare class FileStore {
     pathFor(sha256: string): string;
     static hash(buf: Buffer): string;
     put(db: DbOrTx, buf: Buffer, mime: string): Promise<string>;
-        putDatei(db: DbOrTx, pfad: string, mime: string, bekannt?: {
+    putDatei(db: DbOrTx, pfad: string, mime: string, bekannt?: {
         sha256?: string;
         groesse?: number;
     }): Promise<{

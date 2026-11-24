@@ -1,10 +1,10 @@
 # Öffentliche API (Instanz-API /api/v1)
 
-Richtkant ERP 0.17.2 · Modulvertrag 2.7.0 · Stand 2026-11-21
+Richtkant ERP 0.17.7 · Modulvertrag 2.7.0 · Stand 2026-11-23
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Die maschinenlesbare Beschreibung aller über einen API-Zugang erreichbaren Endpunkte liegt in
-[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.17.2 ohne Module; Endpunkte, die über
+[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.17.7 ohne Module; Endpunkte, die über
 die API immer gesperrt sind, sind dort nicht enthalten). Jede Instanz liefert ihre eigene, vollständige Beschreibung unter
 `GET /api/v1/openapi.json`, einschließlich der Endpunkte ihrer installierten Module.
 
@@ -52,7 +52,8 @@ KI-Zuordnung von Ausschreibungen `/gaeb/vorgaenge/:id/ki-*`), Datenschutz
 (Löschläufe, Anonymisierung), Demodaten, Zugangsdaten von Schnittstellen, Portalzugänge, ab 0.16.10 Zahlungsfreigaben
 (Freigeben, Zahlungsrichtlinien, Bestätigen von Bankverbindungen; Lesen bleibt möglich), ab 0.17.2 Entscheidungen über Anfragen (Entscheiden,
 Rückfrage, Regelwerk der Geschäftsführung, Regelvorschläge; Lesen, Prüfen und Anfrage stellen bleiben möglich) sowie Vertretungsregeln und
-Rechteübernahme. Ein Fremdsystem verwaltet die Instanz nicht und entscheidet nie anstelle einer Person.
+Rechteübernahme, ab 0.17.3 in der Führerscheinkontrolle die Fotos (einreichen, ansehen, KI-Auswertung – auch lesend gesperrt) sowie Bestätigen,
+Ablehnen, „am Original bestätigen“, Ändern des hinterlegten Führerscheins, die Meldung eines Fahrverbots und die Einstellungen. Ein Fremdsystem verwaltet die Instanz nicht und entscheidet nie anstelle einer Person.
 
 Schritte, die eine Person persönlich bestätigen muss (Kennwort, zweiter Faktor, frische Microsoft-Anmeldung, Zustimmung zur
 Übertragung an eine KI), sind über einen API-Zugang nie möglich.
@@ -138,6 +139,31 @@ Preisanfragen (`/api/v1/einkauf/preisanfragen`) nehmen je Artikelposition option
 dann je dieser Einheit. Exporte in offenen Formaten: `GET /api/v1/einkauf/preisanfragen/export?format=csv|json` und
 `GET /api/v1/articles/einheiten/export?format=csv|json` (jeweils `demo=true` mit Demodaten).
 
+### 5b-2. Führerscheinkontrolle (ab 0.17.3)
+
+Routen unter `/api/v1/fuehrerschein` (Tag „Führerscheinkontrolle“). Rechte der Rolle des Dienstkontos: `fuehrerschein.pruefen` für Übersicht,
+Personen, Protokoll und Export; `betriebsmittel.ausleihen`, `betriebsmittel.einplanen` oder `einsaetze.planen` für die Auskunft „darf fahren“.
+
+| Aufruf | Zweck |
+|---|---|
+| `GET /fuehrerschein/kataloge` | Dokumentarten, Klassen, Schlüsselzahlen, Status, Gründe (stabile Schlüssel) |
+| `GET /fuehrerschein/uebersicht` | Zähler je Status, Handlungsbedarf, Fahrzeuge mit dauerhafter Zuordnung ohne gültige Kontrolle |
+| `GET /fuehrerschein/personen?status=&suche=&seite=&proSeite=` | Personenliste, dringendste zuerst (höchstens 100 je Seite) |
+| `GET /fuehrerschein/personen/{id}` | Führerschein, Stand der Kontrolle, Kontrollen, Prüfprotokoll mit Prüfung der Kette |
+| `GET /fuehrerschein/fahrberechtigung?mitarbeiterId=&betriebsmittelId=&stichtag=` | `darf` ja/nein mit Grund, ohne Führerscheindaten |
+| `POST /fuehrerschein/personen/{id}/sofortpruefung` | Anlassbezogene Sofortprüfung anfordern |
+| `POST /fuehrerschein/personen/{id}/sperre` | Fahrberechtigung im Betrieb sperren (Art, Zeitraum) |
+| `GET /fuehrerschein/export?format=json|csv` | Vollständiger Export mit Prüfsummenkette und Rechenregel; ohne Fotos |
+
+Mit eingeschalteter Sperre antworten `POST /betriebsmittel/{id}/ausleihen`, `PUT /betriebsmittel/{id}` (Fahrzeug einer Person zuordnen),
+`POST`/`PUT /einsaetze` und `POST /betriebsmittel/einplanungen` (Fahrzeug in einen Einsatz) ohne gültige Kontrolle mit `409`
+`FUEHRERSCHEIN_SPERRE` (Feld `fuehrerschein.gruende`), die Ausleihe ohne Bestätigung der Person mit `409` `FUEHRERSCHEIN_BESTAETIGUNG`.
+Die Eingaben nehmen dafür das optionale Feld `fuehrerschein` an: `{ "bestaetigt": true }` bzw. – nur mit Einstellung und Recht –
+`{ "uebersteuern": { "begruendung": "…" } }`. Ohne eingeschaltete Sperre enthält die Antwort Hinweise.
+**Ab 0.17.4 (Verhaltensänderung, Entscheidung Betreiber 22.11.2026):** Diese Erklärungen (`bestaetigt: true`, `uebersteuern`, seit 0.17.3
+auch `dritte`) sind persönlich: Über API-Zugänge und KI-Zugriff antworten alle genannten Routen mit `403 NUR_PERSOENLICH`. Ohne die Angaben
+bleibt das Verhalten unverändert (mit eingeschalteter Sperre `409`); erklären kann nur eine angemeldete Person in der Anwendung.
+
 ### 5c. Listen (ab 0.16.11)
 
 Listen mit Anzeigegrenze kürzen nie still. Gemeinsamer Listenvertrag:
@@ -207,6 +233,29 @@ Listen mit Anzeigegrenze kürzen nie still. Gemeinsamer Listenvertrag:
 - **Protokoll:** Jede Änderung einer Einstellung, auch über die API, erscheint als `einstellungen.geaendert` mit geänderten Feldern
   und vorher/nachher (Geheimnisse maskiert); bisherige Einzelaktionen bleiben zusätzlich.
 
+
+### 5f. Großhandel (ab 0.17.4)
+
+Additiv, Tag „Shop-Anbindung“: `GET /shop/zugaenge` (Zugänge ohne Kennwort; Kundennummer und Benutzername erhalten nur angemeldete Personen, API-Zugänge sehen `kundennummerGesetzt`/`benutzerGesetzt`), `POST /shop/sitzungen` (Shop-Aufruf vorbereiten),
+`GET /shop/sitzungen` (eigene offene Warenkörbe, höchstens 20), `GET /shop/sitzungen/{id}` (Warenkorb mit Zuordnung und Preisen),
+`POST /shop/sitzungen/{id}/uebernehmen` (als Bestellentwurf; wiederholbar nach einem Abbruch, `katalogartikelAnlegen` wirkt nur mit dem Recht „Lieferanten bearbeiten“, bei im Shop ausgelöster Bestellung gelten immer alle Positionen), `POST /shop/sitzungen/{id}/verwerfen`. Pflege der Zugänge
+(`POST|PUT|DELETE /shop/zugaenge`) ist über API-Zugänge gesperrt (`403 API_GESPERRT`, Zugangsdaten von Schnittstellen); die Übergabe
+an den Shop braucht den Browser einer angemeldeten Person (`403 NUR_PERSOENLICH`). Der Rücksprung des Shops
+(`/shop/ruecksprung/<Kennzeichen>`) ist kein Teil der API.
+
+Tag „Kataloge“: `GET /kataloge/artikel/{id}` (Katalogartikel mit Langtext, Zusatzangaben und Gruppenbezeichnungen),
+`GET /kataloge/lieferanten/{id}/export` (Export in Seiten, `nach=<weiter>`), `GET /kataloge/lieferanten/{id}` zusätzlich mit
+`warengruppen` und `bezeichnung` je Rabatt, `GET /kataloge/lieferanten/{id}/artikel` zusätzlich mit `warengruppe` und `hatZusatz`
+(ohne Langtext). `GET /kataloge/laeufe/{id}/unterschiede` kennt die Gruppe `kondition` (Rabatt- und Warengruppen); Zeilen des
+Änderungssatzes können `nummerNeu` und `zusatzTeil` tragen.
+
+### 5g. KI-Anbindung „Richtkant KI“ (0.17.7)
+
+`GET /ki/richtkant` (Tag „KI“; wie alle KI-Einstellungen über API-Zugänge und KI-Zugriff gesperrt, Abschnitt 2): Verhalten geändert –
+`modell` ist bei eingerichteter Anbindung immer `richtkant-ki` (logischer Name; das Modell hinter dem KI-Gateway ist austauschbar und wird
+nicht genannt), sonst `null`. Additiv: `faehigkeiten` mit den wirksamen Grenzen (`kontextToken`, `maxAusgabeToken`, `denkstufe`,
+`zeichenJeToken`, `temperatur`, `topP`, `faehigkeiten`, `vomGateway`; Angaben des KI-Gateways bzw. Voreinstellungen). Gespeicherte frühere
+Modellnamen des KI-Servers erscheinen in Antworten (z. B. `GET /ki/herkunft`, Protokolle) als `richtkant-ki`.
 
 ## 6. Protokoll und Datenschutz
 

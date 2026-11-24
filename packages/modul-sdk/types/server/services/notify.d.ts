@@ -9,7 +9,7 @@ export interface NotificationInput {
     text?: string;
     /** Pfad innerhalb der Anwendung, z. B. /reklamationen/<id> */
     link?: string | null;
-        kalender?: KalenderAnhang;
+    kalender?: KalenderAnhang;
 }
 /** Termin-Anhang einer Benachrichtigung; nur Empfänger in `empfaenger` erhalten ihn (Konten ohne direkten M365-Kalender) */
 export interface KalenderAnhang {

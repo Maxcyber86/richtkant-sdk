@@ -7,7 +7,7 @@ export declare const ROUTES: {
     readonly lieferanten: "/lieferanten";
     readonly lieferant: "/lieferanten/:id";
     readonly artikel: "/artikel";
-        readonly artikelDetail: "/artikel/:id";
+    readonly artikelDetail: "/artikel/:id";
     readonly kommunikation: "/kommunikation";
     readonly belege: "/belege";
     readonly beleg: "/belege/:id";
@@ -18,6 +18,8 @@ export declare const ROUTES: {
     readonly reklamation: "/reklamationen/:id";
     readonly verbesserungen: "/verbesserungen";
     readonly verbesserung: "/verbesserungen/:id";
+    readonly fehlermeldungen: "/fehlermeldungen";
+    readonly fehlermeldung: "/fehlermeldungen/:id";
     readonly dms: "/dms";
     readonly shopfloor: "/shopfloor";
     readonly fertigungsauftrag: "/shopfloor/auftraege/:id";
@@ -30,6 +32,7 @@ export declare const ROUTES: {
     readonly bestellung: "/bestellungen/:id";
     readonly preisanfragen: "/preisanfragen";
     readonly preisanfrage: "/preisanfragen/:id";
+    readonly shopRueckgabe: "/einkauf/shop/:id";
     readonly anfragen: "/anfragen";
     readonly anfrage: "/anfragen/:id";
     readonly lager: "/lager";
@@ -39,9 +42,10 @@ export declare const ROUTES: {
     readonly personal: "/personal";
     readonly mitarbeiter: "/personal/:id";
     readonly abwesenheiten: "/abwesenheiten";
-        readonly auslastung: "/auslastung";
-        readonly kapazitaet: "/kapazitaet";
+    readonly auslastung: "/auslastung";
+    readonly kapazitaet: "/kapazitaet";
     readonly qualifikationen: "/qualifikationen";
+    readonly fuehrerschein: "/fuehrerschein";
     readonly entwicklung: "/entwicklung";
     readonly feedback: "/entwicklung/feedback/:id";
     readonly auswertungen: "/auswertungen";
@@ -66,6 +70,9 @@ export declare const ROUTES: {
     readonly nachkalkulation: "/nachkalkulation";
     readonly kundenportal: "/kundenportal";
     readonly kundenpreise: "/preise";
+    readonly rahmenvertraege: "/rahmenvertraege";
+    readonly dmsEingang: "/dms-eingang";
+    readonly rahmenvertrag: "/rahmenvertraege/:id";
     readonly inventur: "/inventur";
     readonly inventurDetail: "/inventur/:id";
     readonly etiketten: "/etiketten";
@@ -83,7 +90,7 @@ export declare const ROUTES: {
     readonly betriebsmittelPruefungen: "/betriebsmittel/pruefungen";
     readonly betriebsmittelDetail: "/betriebsmittel/:id";
     readonly betriebsmittelAusleihe: "/betriebsmittel/ausleihe";
-        readonly betriebsmittelAuslastung: "/betriebsmittel/auslastung";
+    readonly betriebsmittelAuslastung: "/betriebsmittel/auslastung";
     readonly wareneingang: "/wareneingang";
     readonly wareneingangPruefen: "/wareneingang/pruefen/:id";
     /**
@@ -106,7 +113,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "vertrieb";
     readonly name: "Vertrieb & CRM";
-    readonly permissions: ["kunden.lesen", "kunden.schreiben", "kommunikation.lesen", "kommunikation.senden", "belege.lesen", "belege.schreiben", "kalkulation.ausfuehren", "kalkulation.speichern", "preise.vk", "datenschutz.verwalten", "lieferscheine.lesen", "lieferscheine.schreiben", "preise.kundenpreise_verwalten", "portal.verwalten", "portal.freigeben", "portal.vertreten", "preise.kundenkonditionen", "einsaetze.eigene_planen"];
+    readonly permissions: ["kunden.lesen", "kunden.schreiben", "kommunikation.lesen", "kommunikation.senden", "belege.lesen", "belege.schreiben", "kalkulation.ausfuehren", "kalkulation.speichern", "preise.vk", "datenschutz.verwalten", "lieferscheine.lesen", "lieferscheine.schreiben", "preise.kundenpreise_verwalten", "portal.verwalten", "portal.freigeben", "portal.vertreten", "preise.kundenkonditionen", "einsaetze.eigene_planen", "rahmenvertraege.lesen", "rahmenvertraege.verwalten"];
 }, {
     readonly key: "einkauf";
     readonly name: "Einkauf";
@@ -136,7 +143,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "personal";
     readonly name: "Personal";
-    readonly permissions: ["personal.eigene", "zeiten.eigene", "zeiten.verwalten", "personal.lesen", "personal.verwalten", "abwesenheiten.genehmigen", "personalentwicklung.verwalten", "lohn.export"];
+    readonly permissions: ["personal.eigene", "zeiten.eigene", "zeiten.verwalten", "personal.lesen", "personal.verwalten", "abwesenheiten.genehmigen", "personalentwicklung.verwalten", "lohn.export", "fuehrerschein.pruefen", "fuehrerschein.uebersteuern"];
 }, {
     readonly key: "auswertungen";
     readonly name: "Auswertungen";
@@ -150,7 +157,7 @@ export declare const ERP_MODULE: readonly [{
     readonly name: "Dokumente (DMS)";
     readonly menue: "Dokumente";
     readonly einzeln: true;
-    readonly permissions: ["dms.lesen", "dms.einkaufsbelege", "dms.schreiben", "dms.verwalten"];
+    readonly permissions: ["dms.lesen", "dms.einkaufsbelege", "dms.schreiben", "dms.verwalten", "dms.eingang", "dms.eingaenge.verwalten"];
 }, {
     readonly key: "anfragen";
     readonly name: "Anfragen & Entscheidungen";
@@ -161,12 +168,12 @@ export declare const ERP_MODULE: readonly [{
     readonly key: "verbesserungen";
     readonly name: "Verbesserungen";
     readonly einzeln: true;
-    readonly permissions: ["stories.verwalten", "verbesserungen.angebot_anfordern"];
+    readonly permissions: ["stories.verwalten", "verbesserungen.angebot_anfordern", "fehlermeldungen.alle"];
 }, {
     readonly key: "administration";
     readonly name: "Administration";
     readonly einzeln: true;
-    readonly permissions: ["einstellungen.verwalten", "benutzer.verwalten", "system.backup", "system.audit", "system.testdaten", "sicherheit.verwalten", "betrieb.metriken", "import.ausfuehren", "ki.nutzen", "ki.import", "ki.verwalten", "ki.assistent", "api.verwalten", "mail.postfach", "system.wartung", "betrieb.fernzugriff", "geraete.lesen", "geraete.verwalten", "druckvorgaben.verwalten", "datenhaushalt.lesen", "datenhaushalt.verwalten"];
+    readonly permissions: ["einstellungen.verwalten", "benutzer.verwalten", "system.backup", "system.speicherziele", "system.exit", "system.audit", "system.testdaten", "sicherheit.verwalten", "betrieb.metriken", "import.ausfuehren", "ki.nutzen", "ki.import", "ki.verwalten", "ki.assistent", "api.verwalten", "mail.postfach", "system.wartung", "betrieb.fernzugriff", "geraete.lesen", "geraete.verwalten", "druckvorgaben.verwalten", "datenhaushalt.lesen", "datenhaushalt.verwalten"];
 }];
 export type ModulKey = (typeof ERP_MODULE)[number]['key'];
 /**
@@ -276,6 +283,17 @@ export declare const FUNKTIONEN: readonly [{
         readonly route: "lieferscheine";
     };
     readonly permissions: ["lieferscheine.lesen"];
+    readonly menue: true;
+}, {
+    readonly key: "vertrieb.rahmenvertraege";
+    readonly modul: "vertrieb";
+    readonly label: "Rahmenverträge";
+    readonly titel: "Rahmenverträge mit Leistungsverzeichnis";
+    readonly short: "Verträge";
+    readonly ziel: {
+        readonly route: "rahmenvertraege";
+    };
+    readonly permissions: ["rahmenvertraege.lesen"];
     readonly menue: true;
 }, {
     readonly key: "vertrieb.kundenpreise";
@@ -709,6 +727,32 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["personal.lesen", "personal.verwalten", "projekte.planen"];
     readonly menue: true;
 }, {
+    readonly key: "personal.fuehrerschein";
+    readonly modul: "personal";
+    readonly label: "Führerscheinkontrolle";
+    readonly titel: "Führerscheinkontrolle";
+    readonly short: "Führerschein";
+    readonly ziel: {
+        readonly route: "fuehrerschein";
+    };
+    readonly permissions: ["personal.eigene", "fuehrerschein.pruefen"];
+    readonly menue: true;
+}, {
+    readonly key: "personal.fuehrerschein_einstellungen";
+    readonly modul: "personal";
+    readonly label: "Führerscheinkontrolle";
+    readonly titel: "Führerscheinkontrolle: Prüfintervall, Erinnerungen, Sperre und Fuhrparkverantwortliche";
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["personal.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 68.47;
+}, {
     readonly key: "personal.vertretungen";
     readonly modul: "personal";
     readonly label: "Vertretungen";
@@ -829,6 +873,31 @@ export declare const FUNKTIONEN: readonly [{
     readonly menue: true;
     readonly mobil: 11;
 }, {
+    readonly key: "dokumente.eingang";
+    readonly modul: "dokumente";
+    readonly label: "Eingang";
+    readonly titel: "Eingang des Dokumentenarchivs";
+    readonly ziel: {
+        readonly route: "dmsEingang";
+    };
+    readonly permissions: ["dms.eingang"];
+    readonly menue: true;
+}, {
+    readonly key: "dokumente.eingaenge";
+    readonly modul: "dokumente";
+    readonly label: "Eingänge";
+    readonly titel: "Eingänge des Dokumentenarchivs: Empfangsadressen, Postfächer und Regeln";
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["dms.eingaenge.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 71.3;
+}, {
     readonly key: "dokumente.typen";
     readonly modul: "dokumente";
     readonly label: "Dokumenttypen";
@@ -843,6 +912,21 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["dms.verwalten"];
     readonly admin: "Fachbereiche";
     readonly rang: 71;
+}, {
+    readonly key: "dokumente.ki";
+    readonly modul: "dokumente";
+    readonly label: "KI-Vorschläge";
+    readonly titel: "KI-Vorschläge und Texterkennung im Dokumentenarchiv";
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["dms.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 71.6;
 }, {
     readonly key: "anfragen.anfragen";
     readonly modul: "anfragen";
@@ -877,6 +961,17 @@ export declare const FUNKTIONEN: readonly [{
     readonly label: "Verbesserungen";
     readonly ziel: {
         readonly route: "verbesserungen";
+    };
+    readonly menue: true;
+    readonly menueBereich: "wissen";
+}, {
+    readonly key: "verbesserungen.fehlermeldungen";
+    readonly modul: "verbesserungen";
+    readonly label: "Fehler melden";
+    readonly titel: "Fehler melden und Fehlermeldungen";
+    readonly short: "Fehler";
+    readonly ziel: {
+        readonly route: "fehlermeldungen";
     };
     readonly menue: true;
     readonly menueBereich: "wissen";
@@ -1100,6 +1195,36 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["system.backup"];
     readonly admin: "System";
     readonly rang: 40;
+}, {
+    readonly key: "administration.speicherziele";
+    readonly modul: "administration";
+    readonly label: "Speicherziele und Sicherungsrichtlinien";
+    readonly titel: "Eigene Speicher- und Sicherungsziele: S3, SFTP, verschlüsselte Sicherungen, Wiederherstellungstest";
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["system.speicherziele"];
+    readonly admin: "System";
+    readonly rang: 40.5;
+}, {
+    readonly key: "administration.exit";
+    readonly modul: "administration";
+    readonly label: "Exit-Paket";
+    readonly titel: "Exit-Paket: alle Daten in offenen Formaten mit Prüfwerkzeug";
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["system.exit"];
+    readonly admin: "System";
+    readonly rang: 40.7;
 }, {
     readonly key: "administration.protokoll";
     readonly modul: "administration";
@@ -1687,6 +1812,21 @@ export declare const FUNKTIONEN: readonly [{
     readonly admin: "Fachbereiche";
     readonly rang: 55.5;
 }, {
+    readonly key: "einkauf.shopzugaenge";
+    readonly modul: "einkauf";
+    readonly label: "Großhandels-Shops";
+    readonly titel: "Großhandels-Shops: Zugänge für IDS Connect und OCI";
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["einstellungen.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 55.6;
+}, {
     readonly key: "projekte.wartung_einstellungen";
     readonly modul: "projekte";
     readonly label: "Wartung";
@@ -1864,6 +2004,12 @@ export declare const ENTITAETEN: {
         readonly funktion: "einkauf.lieferanten";
         readonly pfad: (id: string, q?: Query) => string;
     };
+    readonly shopwarenkorb: {
+        readonly label: "Warenkorb aus dem Shop";
+        readonly route: "shopRueckgabe";
+        readonly funktion: "einkauf.bestellungen";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
     readonly beleg: {
         readonly label: "Beleg";
         readonly route: "beleg";
@@ -1900,6 +2046,12 @@ export declare const ENTITAETEN: {
         readonly funktion: "verbesserungen.stories";
         readonly pfad: (id: string, q?: Query) => string;
     };
+    readonly fehlermeldung: {
+        readonly label: "Fehlermeldung";
+        readonly route: "fehlermeldung";
+        readonly funktion: "verbesserungen.fehlermeldungen";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
     readonly eingangsrechnung: {
         readonly label: "Eingangsrechnung";
         readonly route: "eingangsrechnung";
@@ -1916,6 +2068,12 @@ export declare const ENTITAETEN: {
         readonly label: "Preisanfrage";
         readonly route: "preisanfrage";
         readonly funktion: "einkauf.preisanfragen";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
+    readonly rahmenvertrag: {
+        readonly label: "Rahmenvertrag (LV)";
+        readonly route: "rahmenvertrag";
+        readonly funktion: "vertrieb.rahmenvertraege";
         readonly pfad: (id: string, q?: Query) => string;
     };
     readonly anfrage: {
@@ -2082,7 +2240,7 @@ export interface Nummernkreis {
     sequenz: string;
     /** Mindeststellen der laufenden Nummer; 0 = ohne Auffüllen */
     stellen: number;
-        jahr: boolean;
+    jahr: boolean;
     /** Trennzeichen zwischen Präfix, Jahr und laufender Nummer; Standard „-“ */
     trenner?: string;
     /**
@@ -2241,6 +2399,12 @@ export declare const NUMMERNKREISE: {
         readonly sequenz: "anfrage_nr_seq";
         readonly stellen: 5;
         readonly jahr: true;
+    };
+    readonly fehlermeldung: {
+        readonly praefix: "FM";
+        readonly sequenz: "fehlermeldung_nr_seq";
+        readonly stellen: 4;
+        readonly jahr: false;
     };
 };
 export type NummernkreisKey = keyof typeof NUMMERNKREISE;

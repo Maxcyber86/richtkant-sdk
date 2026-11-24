@@ -22,6 +22,10 @@ export declare const PERMISSIONS: {
     readonly 'dms.schreiben': "Dokumente ablegen, verschlagworten und archivieren";
     readonly 'dms.verwalten': "Dokumenttypen, Aufbewahrung, Papierkorb, Import und Export verwalten";
     readonly 'dms.einkaufsbelege': "Einkaufsbelege im DMS sehen (Eingangsrechnungen, Bestellungen, Inventurprotokolle und eigene Typen des Einkaufs)";
+    readonly 'dms.eingang': "DMS-Eingang sichten: Eingangsdokumente prüfen, Vorschläge übernehmen oder verwerfen, Quarantäne freigeben";
+    readonly 'dms.eingaenge.verwalten': "DMS-Eingänge einrichten: Empfangsadressen und Postfächer, Absenderlisten, Regeln";
+    readonly 'system.speicherziele': "Speicherziele (S3, SFTP) und Sicherungsrichtlinien einrichten, prüfen und wiederherstellen";
+    readonly 'system.exit': "Exit-Paket (Gesamtexport aller Daten in offenen Formaten) erstellen und herunterladen";
     readonly 'reklamationen.lesen': "Reklamationen anzeigen";
     readonly 'reklamationen.schreiben': "Reklamationen anlegen, bearbeiten und zuweisen";
     readonly 'kommunikation.lesen': "Kundenkommunikation und Verlauf anzeigen";
@@ -50,7 +54,7 @@ export declare const PERMISSIONS: {
     readonly 'bestellungen.ausloesen': "Bestellungen erzeugen und an Lieferanten versenden";
     readonly 'lager.lesen': "Lagerbestand, Zulauf und Wareneingänge anzeigen";
     readonly 'wareneingang.buchen': "Wareneingänge und Lagerbewegungen buchen";
-        readonly 'lager.entnehmen': "Material aus dem Lager entnehmen (auch am Einsatz und im Arbeitsauftrag)";
+    readonly 'lager.entnehmen': "Material aus dem Lager entnehmen (auch am Einsatz und im Arbeitsauftrag)";
     readonly 'projekte.lesen': "Projekte, Zeitplan sowie Personal- und Materialplanung anzeigen";
     readonly 'projekte.planen': "Projekte anlegen und planen, Personal und Material einplanen";
     readonly 'personal.eigene': "Eigene Personalakte, Urlaubsanträge, Ziele und Feedback";
@@ -120,5 +124,10 @@ export declare const PERMISSIONS: {
     readonly 'anfragen.entscheiden': "Anfragen in der eigenen Zuständigkeit (auch als Vertretung) entscheiden oder rückfragen";
     readonly 'anfragen.alle_sehen': "Alle Anfragen und die Übersicht der Geschäftsführung sehen (Anfragen zu Personen nur zusätzlich mit „Personalakten anzeigen“)";
     readonly 'anfragen.regelwerk_verwalten': "Regelwerk der Geschäftsführung pflegen (Anfragearten, Zuständigkeiten, Fristen, Regeln) und Regelvorschläge übernehmen";
+    readonly 'fuehrerschein.pruefen': "Führerscheinkontrollen aller Mitarbeitenden sehen, prüfen und bestätigen, Fotos und Führerscheindaten einsehen, Sofortprüfung anfordern und sperren (Fuhrparkverantwortliche)";
+    readonly 'fuehrerschein.uebersteuern': "Sperre der Fahrzeugüberlassung im Einzelfall mit Begründung übersteuern (nur wenn in den Einstellungen zugelassen; wird protokolliert)";
+    readonly 'fehlermeldungen.alle': "Alle Fehlermeldungen der Instanz sehen, beantworten, bestätigen und exportieren";
+    readonly 'rahmenvertraege.lesen': "Rahmenverträge (Vertrags-Leistungsverzeichnisse der Kunden), Fassungen, Abrechnung gegen den Vertrag anzeigen und Positionen in Belege übernehmen";
+    readonly 'rahmenvertraege.verwalten': "Vertrags-Leistungsverzeichnisse anlegen, einlesen (GAEB, Datenübernahme), bearbeiten, freigeben und neue Fassungen anlegen";
 };
 export type Permission = keyof typeof PERMISSIONS;

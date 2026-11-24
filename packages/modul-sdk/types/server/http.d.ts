@@ -44,7 +44,7 @@ declare module 'fastify' {
  * (App-Hilfe › Technik und Betrieb). Die Prüfung selbst bleibt in der Funktion.
  */
 export interface Zugriffsregel {
-        art: 'angemeldet' | 'alle' | 'eines' | 'portal';
+    art: 'angemeldet' | 'alle' | 'eines' | 'portal';
     rechte: Permission[];
 }
 /**

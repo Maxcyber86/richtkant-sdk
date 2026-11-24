@@ -23,8 +23,8 @@ export interface Me {
         status: 'verfuegbar' | 'installiert_aktiv' | 'installiert_inaktiv' | 'deinstalliert';
         aktiv: boolean;
     }[];
-        zweiFaktorEinrichten?: boolean;
-        zweiFaktor?: {
+    zweiFaktorEinrichten?: boolean;
+    zweiFaktor?: {
         pflicht: boolean;
         aktiv: boolean;
         sitzungsFaktor: string | null;
@@ -40,7 +40,7 @@ export interface BenutzerEinstellungen {
     darstellung?: 'classic' | 'modern';
     /** Funktionsschlüssel aus dem Anwendungsverzeichnis */
     favoriten?: AnyFunktionKey[];
-        adminNavZu?: string[];
+    adminNavZu?: string[];
 }
 export interface Phone {
     typ: 'festnetz' | 'mobil' | 'fax' | 'zentrale';
@@ -67,15 +67,15 @@ export interface Customer {
     rechnungEmail: string | null;
     leitwegId: string | null;
     bauleistender13b: boolean;
-        lohnanteilAusweisen?: boolean;
-        terminerinnerungAus?: boolean;
+    lohnanteilAusweisen?: boolean;
+    terminerinnerungAus?: boolean;
     /** Eigenes Zahlungsziel in Tagen; null = Systemstandard */
     zahlungszielTage: number | null;
-        branche?: string | null;
+    branche?: string | null;
     kundengruppe?: string | null;
-        kreditlimitCent?: number | null;
-        datevKonto?: number | null;
-        skontoTage?: number | null;
+    kreditlimitCent?: number | null;
+    datevKonto?: number | null;
+    skontoTage?: number | null;
     skontoProzent?: number | string | null;
     skonto2Tage?: number | null;
     skonto2Prozent?: number | string | null;
@@ -92,14 +92,14 @@ export interface Customer {
     status: 'interessent' | 'kunde';
     telefone: Phone[];
     isTest: boolean;
-        betreuerId?: string | null;
+    betreuerId?: string | null;
     betreuerName?: string | null;
     betreuerAktiv?: boolean | null;
     /** Rabattgruppe für Kundenpreise */
     rabattgruppeId?: string | null;
-        phase?: 'neu' | 'kontaktiert' | 'beratung' | 'angebot' | 'verloren' | null;
+    phase?: 'neu' | 'kontaktiert' | 'beratung' | 'angebot' | 'verloren' | null;
     herkunft?: string | null;
-        hauptkontakt?: {
+    hauptkontakt?: {
         id: string;
         anrede: string | null;
         vorname: string | null;
@@ -133,7 +133,7 @@ export interface Supplier {
     zahlungszielTage: number | null;
     iban: string | null;
     bic: string | null;
-        website?: string | null;
+    website?: string | null;
     kontoinhaber: string | null;
     ibanMaskiert?: boolean;
     isTest: boolean;
@@ -152,12 +152,12 @@ export interface Article {
     lieferantenArtikelnummer: string | null;
     aktiv: boolean;
     isTest: boolean;
-        hauptbildId?: string | null;
-        barcode?: string | null;
-        standardlagerplatz?: string | null;
+    hauptbildId?: string | null;
+    barcode?: string | null;
+    standardlagerplatz?: string | null;
     mindestbestand?: number | null;
     bestellmenge?: number | null;
-        frei?: number | null;
+    frei?: number | null;
 }
 export interface Paged<T> {
     total: number;

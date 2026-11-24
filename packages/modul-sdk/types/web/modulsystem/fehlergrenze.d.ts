@@ -1,6 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 interface Props {
-        modul: string;
+    modul: string;
     /** Bereich für die Meldung, z. B. der Slot 'kunde.abschnitte' oder 'Seite' */
     bereich: string;
     children: ReactNode;

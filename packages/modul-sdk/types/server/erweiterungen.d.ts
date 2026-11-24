@@ -23,8 +23,8 @@ export type ModulPosition = Omit<PositionInput, 'typ'> & {
     typ: string;
 };
 export interface PositionstypErweiterung {
-        typ: string;
-        label: string;
+    typ: string;
+    label: string;
     /** Einkaufspreis je Stück aus der Quelle (für Positionen ohne übergebenen EK); fehlende Quellen fehlen in der Map */
     ekJeStueck(db: DbOrTx, quelleIds: readonly string[]): Promise<Map<string, number | null>>;
     /** Belegposition aus einer gespeicherten Quelle (Kalkulation); wirft 404, wenn die Quelle fehlt */
@@ -36,10 +36,10 @@ export interface PositionstypErweiterung {
     demoQuellen(db: DbOrTx, ids: readonly string[]): Promise<string[]>;
     /** Betreff eines neuen Angebots aus Quellen dieses Typs (Standard des Core: 'Angebot') */
     angebotsBetreff?: string;
-        kostenanteileJeStueck?(db: DbOrTx, quelleIds: readonly string[]): Promise<Map<string, KostenanteileJeStueck>>;
+    kostenanteileJeStueck?(db: DbOrTx, quelleIds: readonly string[]): Promise<Map<string, KostenanteileJeStueck>>;
 }
 export interface BedarfsQuelle {
-        quellTyp: string;
+    quellTyp: string;
     /** Positionstyp in Belegen, dessen `quelleId` auf diese Quelle zeigt */
     positionstyp: string;
     /** Bedarf einer Quelle; wirft EinkaufError, wenn sie fehlt */
@@ -64,7 +64,7 @@ export interface EtikettBezug {
     };
 }
 export interface EtikettenQuelle {
-        quellTyp: string;
+    quellTyp: string;
     positionstyp: string;
     /** Leserecht der Quelle zusätzlich zu „etiketten.drucken“; der Quelltyp ist zugleich Protokoll-Entität */
     recht: string;
@@ -149,7 +149,7 @@ export interface DatenschutzHook {
     kundeAnonymisieren(tx: DbOrTx, kundeId: string): Promise<void>;
 }
 export interface KalkulationsQuelle {
-        art: string;
+    art: string;
     label: string;
     /** Letzte Kalkulationen eines Kunden (neueste zuerst) */
     kundenKalkulationen(db: DbOrTx, kundeId: string, limit: number): Promise<{
@@ -170,7 +170,7 @@ export interface KalkulationsQuelle {
             vk: boolean;
             intern: boolean;
         }): Promise<KalkulationsZeile[]>;
-                seite?(db: DbOrTx, sicht: {
+        seite?(db: DbOrTx, sicht: {
             ek: boolean;
             vk: boolean;
             intern: boolean;
@@ -198,8 +198,8 @@ export interface KalkulationsSeitenAbfrage {
 }
 /** Darstellung einer Kalkulationsquelle in der Kalkulationsliste */
 export interface KalkulationsListeAnzeige {
-        reiter: string;
-        typLabel: string;
+    reiter: string;
+    typLabel: string;
     /** Reihenfolge der Reiter (aufsteigend); der erste ist voreingestellt */
     reihenfolge: number;
     /** Rechner (Funktion) für „Neue Kalkulation“ und Verweise */
@@ -242,8 +242,8 @@ export interface KalkulationsZeile {
     createdAt: Date;
 }
 export interface ArtikelErweiterung {
-        kategorie: string;
-        spalte: string;
+    kategorie: string;
+    spalte: string;
     /** Prüfung beim Anlegen bzw. Ändern; liefert eine Fehlermeldung oder null */
     pruefen(artikel: {
         kategorie: string;
@@ -335,7 +335,7 @@ export interface LohnsatzQuelle {
 export interface StammdatenFeld {
     /** 'artikel' bzw. 'lieferant' */
     entitaet: 'artikel' | 'lieferant';
-        feld: string;
+    feld: string;
     /** Prüfung und Normalisierung (Standardwerte); Fehler als Liste (Pfad relativ zum Feld, Meldung) */
     pruefen(wert: unknown): {
         ok: true;
@@ -412,8 +412,8 @@ export interface FuellungsAuswahlEintrag {
     isTest: boolean;
 }
 export interface FuellungsAnbieter {
-        art: string;
-        label: string;
+    art: string;
+    label: string;
     /** Ist der Anbieter für diesen Artikel zuständig (z. B. Grundart des Moduls)? Synchron und ohne Datenbank */
     zustaendig(artikel: Pick<FuellungsArtikel, 'id' | 'kategorie' | 'einheit'>): boolean;
     /** Berechnung für einen Artikel vorbereiten (Regeln, Preislisten laden); wirft HttpError bei unvollständigen Stammdaten */
@@ -430,7 +430,7 @@ export interface FuellungsAnbieter {
 export interface AssistentWerkzeugBeitrag {
     /** Modulschlüssel (für den Ausschluss durch die Verwaltung) */
     modul: string;
-        name: string;
+    name: string;
     /**
      * Vertrag 2.5.0 (0.17.0, optional): frühere Namen desselben Werkzeugs. Gespeicherte Aktionen des KI-Assistenten (Bestätigung
      * aus einem Chat vor der Umbenennung) mit einem früheren Namen wirken wie Aufrufe mit `name` (veralteter Alias); im Katalog
@@ -472,12 +472,12 @@ export interface AssistentWerkzeugAufruf {
 export interface KiGlossarBeitrag {
     /** Modulschlüssel */
     modul: string;
-        titel: string;
+    titel: string;
     eintraege: KiGlossarEintrag[];
 }
 export interface AufmassZiel {
-        ziel: string;
-        label: string;
+    ziel: string;
+    label: string;
     /** Funktion der Oberfläche, die die Kalkulation mit den Maßen vorbelegt */
     funktion: string;
     /** Recht zum Speichern der Kalkulation */
@@ -492,7 +492,7 @@ export interface FreigabeRegelQuelle {
     regeln(db: DbOrTx): Promise<FreigabeRegelZustand[]>;
 }
 export interface BelegbildQuelle {
-        positionstyp: string;
+    positionstyp: string;
     /** Zeichnung der Quelle; `stand` benennt die Fassung (z. B. „Revision 3“); null = keine Grafik (Quelle fehlt bzw. ohne Kontur) */
     belegbild(db: DbOrTx, quelleId: string): Promise<{
         zeichnung: BelegZeichnung;
@@ -523,17 +523,17 @@ export interface ErweiterungsSatz {
     assistentWerkzeuge?: AssistentWerkzeugBeitrag[];
     /** 0.13.2 (Vertrag 2.1.0): Fachbegriffe für das Glossar des KI-Assistenten */
     kiGlossar?: KiGlossarBeitrag[];
-        aufmassZiele?: AufmassZiel[];
+    aufmassZiele?: AufmassZiel[];
     /** 0.16.14 (Vertrag 2.4.0, optional): Freigabe- und Vier-Augen-Regeln für die Systemübersicht */
     freigabeRegeln?: FreigabeRegelQuelle[];
-        belegbilder?: BelegbildQuelle[];
+    belegbilder?: BelegbildQuelle[];
     /**
      * 0.17.0 (Vertrag 2.5.0, optional, Paket H): Einstellungen des Moduls im Feldregister (Feldsuche der Administration, Sprung an das
      * Feld, „Abweichend vom Standard“, Fristenübersicht, lesbare Bezeichnungen im Änderungsprotokoll). Reine Daten mit Formatversion;
      * geprüft mit `modulFeldregisterPruefen` (`@gm/core/feldregister`), ungültige Einstellungen entfallen mit Hinweis im Protokoll.
      */
     feldregister?: ModulFeldregisterBeitrag[];
-        datenarten?: DatenartBeitrag[];
+    datenarten?: DatenartBeitrag[];
 }
 export type ErweiterungsPunkt = keyof ErweiterungsSatz;
 /** Hintergrundaufgabe eines Moduls (Spiegel von ModulHintergrundaufgabe, ohne Importzyklus auf sdk/modul.ts) */

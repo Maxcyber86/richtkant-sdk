@@ -19,7 +19,7 @@ export declare const DEMO_NAMEN: {
     readonly kundeBehoerde: "DEMO-Kreisverwaltung Musterkreis";
     readonly kundeEu: "DEMO-Innenausbau Alpen GmbH";
     readonly kundeDrittland: "DEMO-Construction Suisse SA";
-        readonly kundeWohnbau: "DEMO-Wohnbau Taunus GmbH";
+    readonly kundeWohnbau: "DEMO-Wohnbau Taunus GmbH";
     readonly kundePrivat2Nachname: "DEMO-Beispiel";
     /** Hauptlieferant für Baustoffe und Material (Bestellungen, Eingangsrechnungen, Reklamation beim Lieferanten) */
     readonly lieferantHandel: "DEMO-Baustoffhandel Mustermann GmbH";

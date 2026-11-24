@@ -17,7 +17,7 @@ interface SessionContextValue {
     logout: () => Promise<void>;
     /** Persönliche Einstellungen (Darstellung, Favoriten) im Benutzerkonto speichern */
     saveSettings: (patch: BenutzerEinstellungen) => Promise<void>;
-        ohneVerbindung: boolean;
+    ohneVerbindung: boolean;
     /** Start ohne Verbindung nicht möglich: Grund (kein bzw. verfallener Stand, abgeschaltet, PIN nicht festgelegt) */
     startHinweis: Exclude<StartstandErgebnis, {
         art: 'ok';

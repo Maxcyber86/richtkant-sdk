@@ -51,7 +51,7 @@ export interface ModulFunktion {
     adminLabel?: string;
     rang?: number;
     mobil?: number;
-        unter?: string;
+    unter?: string;
     /**
      * Menüreihenfolge: Funktion vor dieser (Core- oder Modul-)Funktion einordnen. Ohne Angabe bzw. wenn die Funktion
      * fehlt, steht der Eintrag hinter den Core-Funktionen. Rein für die Anzeige, ohne fachliche Wirkung.
@@ -107,7 +107,7 @@ export interface ModulDaten {
         tabelle: string;
         spalte: string;
     }[];
-        migrationen: 'bestand' | 'eigen';
+    migrationen: 'bestand' | 'eigen';
     /**
      * Tabellen mit Kalkulationsunterlagen (Aufbewahrung 6 Jahre ab Jahresende, § 147 Abs. 1 Nr. 5 AO; Annahme). Sie sperren
      * das Löschen der Moduldaten, solange ein Datensatz in der Frist liegt. Ohne Angabe gelten alle Tabellen als solche.
@@ -132,8 +132,8 @@ export interface ModulKundenbezug {
 }
 /** Manifest eines Moduls (versionierter Vertrag) */
 export interface ModulManifest {
-        schluessel: string;
-        name: string;
+    schluessel: string;
+    name: string;
     /** SemVer des Moduls */
     version: string;
     /**
@@ -162,7 +162,7 @@ export interface ModulManifest {
      * gespeichert; ohne das Modul im Image erscheint der Schlüssel selbst.
      */
     protokollAktionen?: Record<string, string>;
-        protokollBereiche?: Record<string, string>;
+    protokollBereiche?: Record<string, string>;
     /** Positionstypen in Belegen; `fertigungsart` = Bezeichnung als Art eines Fertigungsauftrags (Auswertungen) */
     positionstypen?: {
         typ: string;
@@ -207,7 +207,7 @@ export interface ModulManifest {
     bezugswegVorlagen?: BezugswegVorlageBeitrag[];
     /** Grundarten des Artikelstamms, die das Modul beisteuert (Verhalten im Artikelformular, Erweiterungsfeld) */
     artikelGrundarten?: Omit<ArtikelGrundart, 'modul'>[];
-        interneWerte?: InterneWerteKennzeichnung;
+    interneWerte?: InterneWerteKennzeichnung;
 }
 /**
  * Lebenszyklus eines Moduls je Instanz: `verfuegbar` (im Image, nie installiert) → `installiert_aktiv` bzw.

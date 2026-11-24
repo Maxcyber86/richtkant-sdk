@@ -43,7 +43,7 @@ export interface WebSlotProps {
         entwurf: Record<string, unknown>;
         setzen: (feld: string, wert: unknown) => void;
     };
-        'datenuebernahme.katalogLauf': {
+    'datenuebernahme.katalogLauf': {
         laufId: string;
     };
 }

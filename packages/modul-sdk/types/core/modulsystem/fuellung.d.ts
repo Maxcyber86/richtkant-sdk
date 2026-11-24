@@ -22,7 +22,7 @@ export interface FuellungsElementKontext {
     waermeschutz?: boolean;
 }
 export interface FuellungsRechner {
-        art: string;
+    art: string;
     /** Artikel der Füllung; null bei manueller Füllung */
     artikelId: string | null;
     /** Lieferant der Füllung (Bezugsquelle); null = offen */

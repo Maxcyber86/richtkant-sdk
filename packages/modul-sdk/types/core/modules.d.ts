@@ -5,6 +5,8 @@ declare const NOTIFICATION_TYPES_CORE: {
     readonly einsatz_zugewiesen: "Einsatz geplant oder geändert";
     readonly kalender_abweichung: "Terminänderung im Kalender";
     readonly story_status: "User Story aktualisiert";
+    readonly fehlermeldung_antwort: "Antwort oder Rückfrage des Anbieters zu einer Fehlermeldung";
+    readonly fehlermeldung_status: "Fehlermeldung: Status, Zielversion oder Behebung geändert";
     readonly story_kommentar: "Kommentar zu User Story";
     readonly mail_eingang: "Antwort eines Kunden oder Partners";
     readonly eingangsrechnung_aufgabe: "Eingangsrechnung zu prüfen oder freizugeben";
@@ -71,6 +73,9 @@ declare const NOTIFICATION_TYPES_CORE: {
     readonly anfrage_eskaliert: "Anfrage nach Fristablauf an die Geschäftsführung";
     readonly vertretung_ausfall: "Vertretung fällt aus (Übergabe an die nächste Vertretung)";
     readonly vertretung_luecke: "Abwesenheit ohne verfügbare Vertretung";
+    readonly fuehrerschein_faellig: "Eigene Führerscheinkontrolle fällig, abgelaufen oder zur Nachbesserung zurück";
+    readonly fuehrerschein_ergebnis: "Eigene Führerscheinkontrolle bestätigt bzw. abgelehnt";
+    readonly fuehrerschein_pruefung: "Führerscheinkontrolle zu prüfen oder Handlungsbedarf im Fuhrpark";
     readonly system: "Systemmeldung";
 };
 /** Benachrichtigungsart: Core oder (0.13.0) Art eines Moduls (manifest.kataloge.benachrichtigungsarten) */

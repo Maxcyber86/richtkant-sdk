@@ -3,13 +3,13 @@ export type InterneWertArt = 'einkauf' | 'marge' | 'kosten' | 'lieferant' | 'bes
 export interface InternesFeld {
     feld: string;
     art: InterneWertArt;
-        bereiche?: readonly string[];
+    bereiche?: readonly string[];
     /** Kurzer Grund (Dokumentation und Übersicht in der Administration) */
     grund: string;
 }
 /** Feldgruppe, die ein Betrieb in der Administration zusätzlich ausblenden kann (nie zurücknehmen) */
 export interface AusblendbaresFeld {
-        schluessel: string;
+    schluessel: string;
     bezeichnung: string;
     beschreibung: string;
     felder: readonly string[];
