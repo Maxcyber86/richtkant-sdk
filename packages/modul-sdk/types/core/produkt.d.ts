@@ -6,10 +6,10 @@ export declare const PRODUKT: {
     /** Vollständiger Name, wo Platz ist (Titel, Versionsinformation, Handbuch) */
     readonly name: "Richtkant ERP";
     /** Kurzform für enge Stellen (App-Symbol, Smartphone-Kopfzeile) */
-    readonly kurz: "Richtkant";
+    readonly kurz: string;
     readonly domain: "richtkant.de";
     readonly url: "https://richtkant.de";
-    readonly hersteller: "Christian Heitzer";
+    readonly hersteller: string;
     readonly herstellerWeb: "www.heitzer.info";
-    readonly beschreibung: "Modulares ERP für Handwerk und Fertigung: Kalkulation, Auftragsabwicklung, Einkauf, Fertigung, Montage und Auswertungen";
+    readonly beschreibung: string;
 };

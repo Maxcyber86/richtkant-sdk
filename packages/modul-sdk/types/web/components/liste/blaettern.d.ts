@@ -1,14 +1,20 @@
 import { type InfiniteData, type QueryKey, type UseInfiniteQueryResult } from '@tanstack/react-query';
 import { type ListenSeite } from '../../../core/liste.js';
+export type ListenStand = {
+    art: 'alle' | 'teil' | 'weitere';
+    n: number;
+    gesamt: number;
+};
 /** Zählung „x von N“ und „Weitere laden“; ohne weitere Einträge nur die Zählung (bzw. nichts bei `nurBeiMehr`) */
-export declare function NachladenLeiste({ geladen, gesamt, weitere, laedt, onWeitere, einheit, nurBeiMehr, hinweis, }: {
+export declare function NachladenLeiste({ geladen, gesamt, weitere, laedt, onWeitere, text, nurBeiMehr, hinweis, }: {
     geladen: number;
     gesamt?: number;
     weitere: boolean;
     laedt?: boolean;
     /** ohne Funktion: nur Hinweis auf die Kürzung (z. B. Zahlungsvorschlag) */
     onWeitere?: () => void;
-    einheit?: readonly [string, string, string?];
+    /** ganzer Zählsatz in der Sprache der Person (Standard: „… Einträge“) */
+    text?: (z: ListenStand) => string;
     nurBeiMehr?: boolean;
     /** Erklärung, wenn nicht nachgeladen werden kann */
     hinweis?: string;

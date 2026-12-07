@@ -4,7 +4,7 @@ export { DatenuebernahmeModulArt } from './datenuebernahme.js';
 export { DemoModulDef, istDemoName } from './demodaten.js';
 export { BedarfsPosition, BedarfsQuelle } from './einkauf.js';
 export { EinstellungsAngaben, FeldAngaben, FeldEinheit, FeldKennzeichen, InternerSchluessel, ModulFeldregisterBeitrag, RegisterFeld } from './feldregister/typen.js';
-export { formatCent, formatNumber, parseEuroToCent } from './format.js';
+export { datumFormat, formatCent, formatNumber, formatSprache, parseEuroToCent, zahlFormat } from './format.js';
 export { KostenanteileJeStueck } from './kalkulationsstreifen.js';
 export { KiGlossarEintrag } from './ki-glossar.js';
 export { AusblendbaresFeld, InterneWertArt, InterneWerteKennzeichnung, InternesFeld } from './kundenansicht.js';
@@ -17,4 +17,5 @@ export { MODUL_STATUS_GESPEICHERT, MODUL_STATUS_LABEL, MODUL_VERTRAG_UNTERSTUETZ
 export { fundort, funktionsPfad, permalink, pfad } from './navigation.js';
 export { Permission } from './permissions.js';
 export { PRODUKT } from './produkt.js';
+export { TextTabelle, Textbereich, textbereich } from './sprache/texte.js';
 export { FreigabeRegelZustand, VIER_AUGEN_TEXTE, abGrenzeText } from './vieraugen.js';

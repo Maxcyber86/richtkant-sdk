@@ -31,6 +31,10 @@ export interface AusfuehrKontext {
     jetzt: Date;
     frist: number;
     laufId: string;
+    /**
+     * Fristgrenze des Laufs. Eine Aktion prüft in ihrer Transaktion erneut, dass der Datensatz noch fällig
+     * ist (Bedingung und Auslöser vor der Grenze) – zwischen Kandidatensuche und Aktion kann er geändert worden sein.
+     */
     grenze: Date;
 }
 export interface AusfuehrErgebnis {

@@ -1,6 +1,6 @@
 declare const ETIKETT_ARTEN_CORE: {
-    readonly lagerplatz: "Lagerplatz";
-    readonly artikel: "Artikel";
+    readonly lagerplatz: string;
+    readonly artikel: string;
 };
 /**
  * Etikettenart: Core (Lagerplatz, Artikel) oder (0.13.0) eine Art eines Moduls, z. B. Teile aus Kalkulationen

@@ -64,6 +64,7 @@ export interface Customer {
     ustId: string | null;
     notiz: string | null;
     rechnungFormat: ErechnungFormat | null;
+    sprache?: string | null;
     rechnungEmail: string | null;
     leitwegId: string | null;
     bauleistender13b: boolean;

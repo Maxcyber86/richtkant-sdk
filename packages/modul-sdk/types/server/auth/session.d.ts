@@ -21,4 +21,5 @@ export interface SessionUser {
     /** 0.16.6 (WCAG 2.2.1): Ende der Sitzung ohne Bedienung bzw. spätestes Ende (Höchstdauer) */
     sitzungAblauf: Date;
     sitzungEnde: Date;
+    sprache: string | null;
 }

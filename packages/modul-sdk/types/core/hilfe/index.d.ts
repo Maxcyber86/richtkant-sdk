@@ -271,6 +271,7 @@ export declare const HILFE: {
     readonly "vertrieb.rahmenvertraege": HilfeThema;
     readonly "vertrieb.rahmenvertraege.abruf": HilfeThema;
     readonly "vertrieb.angebote.gaeb": HilfeThema;
+    readonly "administration.sprachen": HilfeThema;
     readonly "administration.api_zugaenge": HilfeThema;
     readonly "vertrieb.kundenportal": HilfeThema;
     readonly "vertrieb.kundenportal.eingang": HilfeThema;

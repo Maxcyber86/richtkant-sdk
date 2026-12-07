@@ -14,8 +14,8 @@ export declare const positionInputSchema: z.ZodObject<{
     ustSatz: z.ZodDefault<z.ZodUnion<readonly [z.ZodLiteral<19>, z.ZodLiteral<7>, z.ZodLiteral<0>]>>;
     lieferscheinPositionId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     preisquelle: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
-        rabattgruppe: "rabattgruppe";
         kundenpreis: "kundenpreis";
+        rabattgruppe: "rabattgruppe";
         listenpreis: "listenpreis";
     }>>>;
     preisVorschlag: z.ZodOptional<z.ZodBoolean>;
@@ -23,6 +23,7 @@ export declare const positionInputSchema: z.ZodObject<{
     oz: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     gaeb: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         art: z.ZodEnum<{
+            los: "los";
             normal: "normal";
             grund: "grund";
             wahl: "wahl";
@@ -31,7 +32,6 @@ export declare const positionInputSchema: z.ZodObject<{
             hinweis: "hinweis";
             ausfuehrung: "ausfuehrung";
             bereich: "bereich";
-            los: "los";
         }>;
         id: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         ebene: z.ZodOptional<z.ZodNumber>;
