@@ -284,6 +284,7 @@ export declare const HILFE: {
     readonly "administration.kundenportal.online_annahme": HilfeThema;
     readonly "administration.kundenportal.verbraucher": HilfeThema;
     readonly "allgemein.konto.sicherheit": HilfeThema;
+    readonly "allgemein.konto.geraete": HilfeThema;
     readonly "administration.sicherheit": HilfeThema;
     readonly "administration.sicherheit.passkeys": HilfeThema;
     readonly "administration.sicherheit.pflicht": HilfeThema;

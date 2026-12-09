@@ -33,7 +33,7 @@ export interface Me {
     sitzung?: {
         ablaufAm: string;
         hoechstensBis: string;
-        leerlaufMinuten: number;
+        leerlaufMinuten: number;         art?: 'geraet' | 'kurz';
     };
 }
 export interface BenutzerEinstellungen {

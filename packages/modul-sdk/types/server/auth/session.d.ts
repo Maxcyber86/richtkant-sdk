@@ -1,4 +1,5 @@
 import { type Permission } from '../../core/permissions.js';
+import { type SitzungsArt } from '../../core/sitzung.js';
 export interface SessionUser {
     id: string;
     benutzername: string;
@@ -22,4 +23,19 @@ export interface SessionUser {
     sitzungAblauf: Date;
     sitzungEnde: Date;
     sprache: string | null;
+    sitzungsArt: SitzungsArt;
+    /** 0.17.9: letzte Anmeldung bzw. erneute Bestätigung */
+    authentifiziertAm: Date;
+    /**
+     * 0.17.9: Cookie neu setzen (Token erneuert, Verlängerung der Geräte-Sitzung oder Übernahme aus `gm_session`); nur für den
+     * Anfrage-Hook in app.ts, nie in Antworten.
+     */
+    cookieSetzen?: {
+        token: string;
+        maxAgeSekunden: number | null;
+    };
+    /** 0.17.9: Laufzeit des Cookies ab jetzt (Übernahme des früheren Cookies); null = Sitzungscookie */
+    cookieMaxAgeSekunden: number | null;
+    /** Lesestand veraltet (Token inzwischen erneuert bzw. vorheriges Token vorgelegt): in dieser Antwort kein Sitzungscookie setzen */
+    keinCookie?: true;
 }

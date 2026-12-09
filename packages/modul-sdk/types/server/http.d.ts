@@ -29,6 +29,7 @@ declare module 'fastify' {
         };
         /** Lesende Methode mit schreibender Wirkung (z. B. Weiterleitung, die eine Verbindung anlegt) */
         schreibend?: boolean;
+        gekapert?: boolean;
         /**
          * 0.13.1: Buchung mit GoBD- bzw. Bestandswirkung (KI-Assistent: Bestätigung mit Kennwort; MCP: immer Entwurf).
          * Core-Routen stehen in UNUMKEHRBARE_ROUTEN (@gm/core); Module kennzeichnen eigene Routen hier.

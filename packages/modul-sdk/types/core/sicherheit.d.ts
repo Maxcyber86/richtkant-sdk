@@ -12,5 +12,6 @@ export declare const BESTAETIGUNG_ZWECKE: {
     readonly glas_auflagen: string;
     readonly benutzer_loeschen: string;
     readonly exit_herunterladen: string;
+    readonly anmeldung_auffrischen: string;
 };
 export type BestaetigungZweck = keyof typeof BESTAETIGUNG_ZWECKE;
