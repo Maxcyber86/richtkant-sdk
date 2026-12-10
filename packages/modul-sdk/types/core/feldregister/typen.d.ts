@@ -7,7 +7,7 @@ export type FeldKennzeichen =
 /** Vier-Augen-Prinzip bzw. Freigabe durch eine zweite Person */
  | 'vierAugen';
 /** Einheit einer Frist bzw. Zahl (für Anzeige und Fristenübersicht) */
-export type FeldEinheit = 'Sekunden' | 'Tage' | 'Wochen' | 'Monate' | 'Jahre' | 'Stunden' | 'Minuten' | 'Prozent' | 'Cent' | 'MB' | 'Stück';
+export type FeldEinheit = 'Sekunden' | 'Tage' | 'Wochen' | 'Monate' | 'Jahre' | 'Stunden' | 'Minuten' | 'Prozent' | 'Cent' | 'MB' | 'Stück' | 'mm';
 /** Angaben zu einem Feld einer Einstellung */
 export interface FeldAngaben {
     /**

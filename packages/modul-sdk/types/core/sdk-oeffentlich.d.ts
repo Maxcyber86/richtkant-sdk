@@ -17,5 +17,7 @@ export { MODUL_STATUS_GESPEICHERT, MODUL_STATUS_LABEL, MODUL_VERTRAG_UNTERSTUETZ
 export { fundort, funktionsPfad, permalink, pfad } from './navigation.js';
 export { Permission } from './permissions.js';
 export { PRODUKT } from './produkt.js';
+export { einzelstueckMenge, materialAusArtikel, restPasst, restUeberschuss, restwert } from './restmaterial.js';
 export { TextTabelle, Textbereich, textbereich } from './sprache/texte.js';
 export { FreigabeRegelZustand, VIER_AUGEN_TEXTE, abGrenzeText } from './vieraugen.js';
+export { ZuschnittFehler, optimierePlatten, optimiereStaebe, planPruefen, schnittplanCsv, schnittplanDxf, stabGruppe, stabParameterSchema, stabplanCsv, zuschnittParameterSchema } from './zuschnitt.js';

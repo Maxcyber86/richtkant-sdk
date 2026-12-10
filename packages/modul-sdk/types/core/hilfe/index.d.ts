@@ -1,5 +1,14 @@
 import { type HilfeThema } from './modell.js';
 export declare const HILFE: {
+    readonly "material.restmaterial": HilfeThema;
+    readonly "material.restmaterial.inventur": HilfeThema;
+    readonly "material.restmaterial.bewertung": HilfeThema;
+    readonly "material.restmaterial_einstellungen": HilfeThema;
+    readonly "material.zuschnitt": HilfeThema;
+    readonly "material.zuschnitt.ergebnis": HilfeThema;
+    readonly "material.zuschnitt.geschnitten": HilfeThema;
+    readonly "material.zuschnitt_einstellungen": HilfeThema;
+    readonly "einkauf.bestellungen.anhaenge": HilfeThema;
     readonly "administration.standort_gateways": HilfeThema;
     readonly "administration.standort_gateways.geraete.cnc": HilfeThema;
     readonly "administration.standort_gateways.geraete": HilfeThema;

@@ -38,6 +38,18 @@ export interface PositionstypErweiterung {
     angebotsBetreff?: string;
     kostenanteileJeStueck?(db: DbOrTx, quelleIds: readonly string[]): Promise<Map<string, KostenanteileJeStueck>>;
 }
+/**
+ * Anfrage an `bestellAnhaenge` bzw. `bestellAnhangVerzeichnis`. 0.17.10: `revisionen` – je Quelle die bestellte Revision (aus der
+ * Bestellposition); `bestelltAm` – Anlage der Bestellung, für Positionen ohne gespeicherte Revision (Bestellungen vor dieser Version)
+ * gilt die Revision, die zu diesem Zeitpunkt aktuell war.
+ */
+export interface BestellAnhangAnfrage {
+    lieferantId: string;
+    quellIds: string[];
+    bestellnummer: string;
+    revisionen?: Record<string, number>;
+    bestelltAm?: Date;
+}
 export interface BedarfsQuelle {
     quellTyp: string;
     /** Positionstyp in Belegen, dessen `quelleId` auf diese Quelle zeigt */
@@ -52,6 +64,12 @@ export interface BedarfsQuelle {
     }, wahl: Record<string, string>): Promise<Pick<Bedarf, 'positionen' | 'technischeFehler'> | null>;
     /** Hinweis, wenn die Quelle einer Belegposition fehlt */
     fehltText: string;
+    bestellAnhaenge?(db: DbOrTx, a: BestellAnhangAnfrage): Promise<BestellAnhang[]>;
+    /**
+     * 0.17.10 (Vertrag 2.9.0, optional; unabhängige Prüfung B7): Verzeichnis der Anhänge ohne sie zu erzeugen (Name, Art, Quelle) in
+     * derselben Reihenfolge wie `bestellAnhaenge`. Ohne diese Methode erzeugt der Core für das Verzeichnis alle Anhänge.
+     */
+    bestellAnhangVerzeichnis?(db: DbOrTx, a: BestellAnhangAnfrage): Promise<Omit<BestellAnhang, 'inhalt'>[]>;
 }
 /** Bezug eines Etiketts auf einen Auftrag */
 export interface EtikettBezug {
@@ -499,8 +517,86 @@ export interface BelegbildQuelle {
         stand: string;
     } | null>;
 }
+export interface ZuschnittQuelle {
+    quellTyp: string;
+    /** Art des Zuschnitts */
+    art: '1d' | '2d';
+    titel: string;
+    /** Leserecht der Quelle zusätzlich zu „zuschnitt.optimieren“ */
+    recht: string;
+    /** Auswahl der Quellen für einen Lauf (Seite, serverseitig begrenzt; `nach` = Kennung des letzten Eintrags der vorigen Seite) */
+    auswahl(db: DbOrTx, a: {
+        q?: string;
+        limit: number;
+        nach?: string | null;
+    }): Promise<{
+        zeilen: ZuschnittQuellZeile[];
+        mehr: boolean;
+    }>;
+    /** Teile der Quellen (Maße als Hüllrechteck samt Zugaben); nicht zuschneidbare Quellen als Hinweis */
+    teile(db: DbOrTx, ids: string[]): Promise<{
+        teile: ZuschnittQuellTeil[];
+        hinweise: {
+            quelleId: string;
+            text: string;
+        }[];
+    }>;
+    /** Material zu einem Artikel (Regeln, Rohformate, Merkmale für Reststücke); null = Artikel gehört nicht zu diesem Modul */
+    material(db: DbOrTx, artikelId: string): Promise<ZuschnittMaterialInfo | null>;
+}
+export interface ZuschnittQuellZeile {
+    id: string;
+    nummer: string;
+    bezeichnung: string;
+    /** Materialschlüssel und Anzeige, z. B. „Float 6 mm“ */
+    material: string | null;
+    materialBezeichnung: string;
+    menge: number;
+    /** Maße als Text, z. B. „1200 × 800 mm“ */
+    masse: string;
+    zuschneidbar: boolean;
+    hinweis: string | null;
+}
+export interface ZuschnittQuellTeil {
+    quelleId: string;
+    bezeichnung: string;
+    material: string;
+    materialBezeichnung: string;
+    artikelId: string | null;
+    /** 2D: Breite und Höhe; 1D: Länge in `breite`, `hoehe` leer */
+    breite: number;
+    hoehe: number | null;
+    anzahl: number;
+    drehbar: boolean;
+}
+export interface ZuschnittMaterialInfo {
+    material: string;
+    bezeichnung: string;
+    artikelId: string | null;
+    art: '1d' | '2d';
+    /** Vorgaben des Moduls für die Parameter (Randabzug, Schnittzugabe, Mindestrest …) */
+    parameter: Record<string, number | boolean>;
+    /** Rohformate (Bandmaße bzw. Stangenlängen) */
+    rohformate: {
+        bezeichnung: string;
+        breite: number;
+        hoehe: number | null;
+    }[];
+    merkmale: Record<string, string | number | boolean | null>;
+    /** Drehen erlaubt (Laufrichtung, Struktur) */
+    drehbar: boolean;
+    dicke: number | null;
+}
+export interface BestellAnhang {
+    name: string;
+    mime: string;
+    inhalt: Buffer;
+    /** Quelle (Protokoll, Anzeige) */
+    quelleId: string;
+}
 /** Alle Beiträge eines Moduls */
 export interface ErweiterungsSatz {
+    zuschnittQuellen?: ZuschnittQuelle[];
     positionstypen?: PositionstypErweiterung[];
     bedarfsQuellen?: BedarfsQuelle[];
     etikettenQuellen?: EtikettenQuelle[];

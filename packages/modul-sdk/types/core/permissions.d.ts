@@ -130,5 +130,9 @@ export declare const PERMISSIONS: {
     readonly 'fehlermeldungen.alle': string;
     readonly 'rahmenvertraege.lesen': string;
     readonly 'rahmenvertraege.verwalten': string;
+    readonly 'restmaterial.buchen': string;
+    readonly 'restmaterial.entsorgen': string;
+    readonly 'zuschnitt.optimieren': string;
+    readonly 'zuschnitt.freigeben': string;
 };
 export type Permission = keyof typeof PERMISSIONS;

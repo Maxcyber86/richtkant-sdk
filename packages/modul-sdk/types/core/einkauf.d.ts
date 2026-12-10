@@ -3,6 +3,7 @@ export interface BedarfsQuelle {
     typ: BedarfsQuellTyp;
     id: string;
     bezeichnung: string;
+    revision?: number;
 }
 export interface BedarfsPosition {
     quelle: BedarfsQuelle;

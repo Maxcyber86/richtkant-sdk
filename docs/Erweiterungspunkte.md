@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.9 · Modulvertrag 2.8.0 · Stand 2026-12-09
+Richtkant ERP 0.17.10 · Modulvertrag 2.9.0 · Stand 2026-12-10
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -29,6 +29,7 @@ Alle Beiträge eines Moduls
 
 | Feld | Pflicht | Typ | Beschreibung |
 |---|---|---|---|
+| `zuschnittQuellen` | nein | `ZuschnittQuelle[]` | – |
 | `positionstypen` | nein | `PositionstypErweiterung[]` | – |
 | `bedarfsQuellen` | nein | `BedarfsQuelle[]` | – |
 | `etikettenQuellen` | nein | `EtikettenQuelle[]` | – |

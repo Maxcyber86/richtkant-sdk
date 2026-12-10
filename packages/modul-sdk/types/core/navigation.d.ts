@@ -75,6 +75,10 @@ export declare const ROUTES: {
     readonly rahmenvertrag: "/rahmenvertraege/:id";
     readonly inventur: "/inventur";
     readonly inventurDetail: "/inventur/:id";
+    readonly restmaterial: "/restmaterial";
+    readonly restmaterialDetail: "/restmaterial/:id";
+    readonly zuschnitt: "/zuschnitt";
+    readonly zuschnittLauf: "/zuschnitt/:id";
     readonly etiketten: "/etiketten";
     readonly zahlungseingaenge: "/finanzen/zahlungseingaenge";
     readonly kiImport: "/ki-import";
@@ -122,7 +126,7 @@ export declare const ERP_MODULE: readonly [{
     readonly key: "material";
     readonly name: string;
     readonly menue: string;
-    readonly permissions: ["artikel.lesen", "artikel.schreiben", "lager.lesen", "wareneingang.buchen", "inventur.durchfuehren", "inventur.abschliessen", "etiketten.drucken", "lager.entnehmen"];
+    readonly permissions: ["artikel.lesen", "artikel.schreiben", "lager.lesen", "wareneingang.buchen", "inventur.durchfuehren", "inventur.abschliessen", "etiketten.drucken", "lager.entnehmen", "restmaterial.buchen", "restmaterial.entsorgen", "zuschnitt.optimieren", "zuschnitt.freigeben"];
 }, {
     readonly key: "produktion";
     readonly name: string;
@@ -398,6 +402,27 @@ export declare const FUNKTIONEN: readonly [{
         readonly route: "etiketten";
     };
     readonly permissions: ["etiketten.drucken"];
+    readonly menue: true;
+}, {
+    readonly key: "material.restmaterial";
+    readonly modul: "material";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "restmaterial";
+    };
+    readonly permissions: ["lager.lesen"];
+    readonly menue: true;
+    readonly mobil: 6.95;
+}, {
+    readonly key: "material.zuschnitt";
+    readonly modul: "material";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "zuschnitt";
+    };
+    readonly permissions: ["zuschnitt.optimieren"];
     readonly menue: true;
 }, {
     readonly key: "material.artikelarten";
@@ -1782,6 +1807,36 @@ export declare const FUNKTIONEN: readonly [{
     readonly admin: "Fachbereiche";
     readonly rang: 57.2;
 }, {
+    readonly key: "material.restmaterial_einstellungen";
+    readonly modul: "material";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["einstellungen.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 57.21;
+}, {
+    readonly key: "material.zuschnitt_einstellungen";
+    readonly modul: "material";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["einstellungen.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 57.22;
+}, {
     readonly key: "material.lagerplaetze";
     readonly modul: "material";
     readonly label: string;
@@ -2183,6 +2238,18 @@ export declare const ENTITAETEN: {
         readonly funktion: "material.inventur";
         readonly pfad: (id: string, q?: Query) => string;
     };
+    readonly reststueck: {
+        readonly label: string;
+        readonly route: "restmaterialDetail";
+        readonly funktion: "material.restmaterial";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
+    readonly zuschnittlauf: {
+        readonly label: string;
+        readonly route: "zuschnittLauf";
+        readonly funktion: "material.zuschnitt";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
     readonly portalreaktion: {
         readonly label: string;
         readonly route: "kundenportal";
@@ -2420,6 +2487,18 @@ export declare const NUMMERNKREISE: {
         readonly sequenz: "fehlermeldung_nr_seq";
         readonly stellen: 4;
         readonly jahr: false;
+    };
+    readonly reststueck: {
+        readonly praefix: "RS";
+        readonly sequenz: "reststueck_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
+    };
+    readonly zuschnittlauf: {
+        readonly praefix: "ZL";
+        readonly sequenz: "zuschnittlauf_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
     };
 };
 export type NummernkreisKey = keyof typeof NUMMERNKREISE;

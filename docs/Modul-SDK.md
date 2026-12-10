@@ -1,6 +1,6 @@
-# Modul-SDK und Modulvertrag 2.8.0
+# Modul-SDK und Modulvertrag 2.9.0
 
-Richtkant ERP 0.17.9 · Modulvertrag 2.8.0 · Stand 2026-12-09
+Richtkant ERP 0.17.10 · Modulvertrag 2.9.0 · Stand 2026-12-10
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Versionierter Vertrag zwischen Richtkant Core und Modulen: Versionierung, Abwärtskompatibilität und Deprecation, die vollständige
@@ -15,7 +15,7 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 
 ## 1. Vertrag und Versionierung
 
-- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.8.0'` (ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
+- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.9.0'` (ab 0.17.10; 2.8.0 ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
 - **Anforderung des Moduls:** `manifest.vertrag` ist ein Semver-Bereich, in der Regel `'^2.0.0'` (Minor- und Patch-Versionen des Vertrags 2 sind zulässig). Ein Modul, das einen erst mit 2.1.0 eingeführten Punkt nutzt, erklärt `'^2.1.0'`; ein Core mit 2.0.0 lehnt es dann ab.
 - **Prüfung:** `vertragKompatibel(anforderung)` (Registry). Kompatibel, wenn `MODUL_VERTRAG_VERSION` den Bereich erfüllt. Unterstützte ältere Hauptversionen (`MODUL_VERTRAG_UNTERSTUETZT`, derzeit `[1, 2]`) werden zusätzlich angenommen; sie stehen in `MODUL_VERTRAG_VERALTET` und erzeugen einen Hinweis (`VERTRAG_VERALTET`, sichtbar in `GET /module/pakete` als `hinweise`), keinen Fehler.
 - **Abbildung der Altform:** Die bis 0.13.0 übliche Zahl `vertrag: 1` gilt als `'^1.0.0'`; eine einfache Version wie `'2.0.0'` gilt als `'^2.0.0'`.
@@ -27,6 +27,8 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 | Neuer Erweiterungspunkt, neues optionales Feld in Manifest, `ServerModul`, `WebModul` oder einem Beitrag, neue optionale Slot-Prop, neuer SDK-Export | Minor (2.x.0) |
 | Klarstellung in Dokumentation oder Typkommentar ohne Formänderung | Patch (2.0.x) |
 | Entfernen oder Umbenennen eines Punkts, Exports oder Felds, neues Pflichtfeld, geänderte Signatur oder Bedeutung | Major (3.0.0) |
+
+**Was 2.9.0 gegenüber 2.8.0 ändert – Zuschnitt und Maßbestand:** (1) Neuer optionaler Server-Erweiterungspunkt `zuschnittQuellen` (Typ `ZuschnittQuelle`, `@gm/server/sdk`; Hilfstypen `ZuschnittQuellZeile`, `ZuschnittQuellTeil`, `ZuschnittMaterialInfo`): ein Modul liefert Teile aus seinen Kalkulationen (`auswahl`, `teile`, Maße als Hüllrechteck samt Zugaben, Drehverbot, Hinweise für nicht schneidbare Quellen) und das Produktwissen zu einem Artikel (`material`: Materialschlüssel `artikel:<id>`, Parameter, Rohformate, Merkmale für Reststücke). Optimierung (C3), Läufe, Maßbestand (C2), Schnittpläne (PDF, DXF je Platte, CSV, JSON) und Etiketten liegen im Core; ein Modul baut keinen eigenen Optimierer. Optional dazu `bestellAnhangVerzeichnis(db, { lieferantId, quellIds, bestellnummer })`: Name, Art und Quelle der Anhänge ohne Inhalt, in derselben Reihenfolge; damit zeigt die Bestellung das Verzeichnis, ohne Dateien zu erzeugen, und der Abruf eines Anhangs erzeugt nur die Anhänge dieser einen Quelle (ohne die Methode erzeugt der Core für das Verzeichnis alle Anhänge). Die Anfrage (Typ `BestellAnhangAnfrage`) enthält dazu `revisionen` (je Quelle die bestellte Revision aus dem neuen optionalen Feld `revision` von `BedarfsQuelle`) und `bestelltAm` (Anlage der Bestellung, für Positionen ohne gespeicherte Revision); Anhänge entstehen aus dem bestellten Stand. (3) Neue Exporte von `@gm/core`: `optimiereStaebe`, `optimierePlatten`, `planPruefen`, `schnittplanDxf`, `schnittplanCsv`, `stabplanCsv`, `stabGruppe`, `ZuschnittFehler`, `zuschnittParameterSchema`, `stabParameterSchema`, die Schemas der Läufe sowie `materialAusArtikel`, `restPasst`, `restUeberschuss`, `einzelstueckMenge`, `restwert` und die Schemas der Reststücke. Wer einen dieser Namen bzw. Punkte nutzt, erklärt `vertrag: '^2.9.0'` und Core `>=0.17.10`.
 
 **Was 2.8.0 gegenüber 2.7.0 ändert – Textschicht für Module:** neue Exporte von `@gm/core`: `textbereich`, `Textbereich`, `TextTabelle`, `zahlFormat`, `datumFormat`, `formatSprache`. (1) `textbereich(namensraum, texteDe)` meldet die deutschen Texte eines Namensraums an und liefert die Abruffunktion `$t(schluessel, werte?, sprache?)` (ICU MessageFormat, typgeprüfte Schlüssel; Typ `Textbereich`, Texttabelle `TextTabelle`). Namensräume eines Moduls beginnen mit `modul.<schluessel>.`, die deutschen Texte liegen unter `modules/<m>/texte/de/<namensraum>.json`; Übersetzungen kommen aus Sprachpaketen, fehlt ein Text, gilt Englisch bzw. Deutsch. Bezeichnungen in Manifest, Katalogen und Protokolltexten dürfen Getter sein, damit sie je Zugriff in der Sprache der Anzeige erscheinen. (2) `zahlFormat(optionen?, sprache?)` und `datumFormat(optionen?, sprache?)` liefern zwischengespeicherte Intl-Formate der Anzeigesprache bzw. der Belegsprache, `formatSprache()` deren Code; `formatCent` und `formatNumber` folgen derselben Sprache. Exporte für Steuerberatung und Behörden formatieren Module ausdrücklich deutsch. Wer einen dieser Namen zur Laufzeit aufruft, erklärt `vertrag: '^2.8.0'` und Core `>=0.17.8`; ein Core bis 0.17.7 hat die Textschicht nicht, das Modul ließe sich dort nicht laden. Module ohne diese Namen laufen mit `'^2.0.0'` bis `'^2.7.0'` unverändert.
 
@@ -90,7 +92,7 @@ Alle Typen sind im SDK exportiert. Ein Beitrag zählt nur, solange sein Modul wi
 | Punkt | Typ | Aufrufstelle im Core |
 |---|---|---|
 | `positionstypen` | `PositionstypErweiterung` | Belege: EK je Stück, Position aus Kalkulation (`positionAusQuelle` liefert ab 2.7.0 eine `ModulPosition` mit dem eigenen `typ` des Moduls), Demo-Sperre, Angebotsbetreff; optional `kostenanteileJeStueck` – Lohnanteil des EK je Stück für den Kalkulationsstreifen (Rest Material, auf den EK begrenzt); ab 2.6.0 Typ `KostenanteileJeStueck` mit optional `materialCent`, `fremdleistungCent` (Summe der Cent-Anteile = `ekJeStueck`) und `fertigungMinuten` (Fertigungszeit je Stück außerhalb des EK, bewertet vom Core mit dem internen Stundensatz); beim Speichern an der Position festgehalten. |
-| `bedarfsQuellen` | `BedarfsQuelle` | Einkauf, Bestellvorschlag, Material bestellen |
+| `bedarfsQuellen` | `BedarfsQuelle` | Einkauf, Bestellvorschlag, Material bestellen; 0.17.10 (Vertrag 2.9.0, optional) `bestellAnhaenge` – Anhänge der Bestellung an den Lieferanten |
 | `etikettenQuellen` | `EtikettenQuelle` | Etiketten zu Kalkulation bzw. Auftrag |
 | `aaQuellen` | `AaQuelle` | Arbeitsaufträge: Material, Maße, Schritte, Detail, Blatt, Zeichnung |
 | `insightQuellen` | `InsightQuelle` | Lieferanten-Kennzahlen |
@@ -110,6 +112,7 @@ Alle Typen sind im SDK exportiert. Ein Beitrag zählt nur, solange sein Modul wi
 | `freigabeRegeln` | `FreigabeRegelQuelle` (`regeln(db)` → `FreigabeRegelZustand[]`: `key`, `bereich`, `titel`, `aktiv`, `text`, `funktion`) | 0.16.14: Zeilen des Moduls in der Übersicht „Freigaben und Vier-Augen“ der Systemübersicht; nur lesend, Texte im Muster „Vier-Augen-Prinzip: …“ (vollständiger Satz), Betragsgrenzen „ab … (einschließlich)“. Ein Fehler des Moduls lässt die Übersicht stehen. |
 | `feldregister` | `ModulFeldregisterBeitrag` (`version: 1`, `einstellungen: EinstellungsAngaben[]`) | 0.17.0 (Paket H, optional, Vertrag 2.5.0): Einstellungen des Moduls im Feldregister der Administration (Feldsuche, Sprung, „Abweichend vom Standard“ mit `EinstellungStandard`/`AufStandardKnopf` aus `@gm/web/sdk`, Fristenübersicht, Bezeichnungen im Änderungsprotokoll). Reine Daten; Prüfung mit `modulFeldregisterPruefen` (Manifest, Schema, Standards), ungültige Einstellungen entfallen. Nur aktive Module. |
 
+| `zuschnittQuellen` | `ZuschnittQuelle` (`quellTyp`, `art` 1d/2d, `titel`, `recht`, `auswahl`, `teile`, `material`) | 0.17.10: Teile, Material und Regeln für die Zuschnittoptimierung und Merkmale der Reststücke des Maßbestands; nur aktive Module. |
 | `datenarten` | `DatenartBeitrag` (`@gm/server/sdk`; Regel als Daten plus Rückrufe `kandidaten`, `ausfuehren`, `statistik`, optional `einzeln`, `frist`, `hinweis`) | 0.17.1: Datenarten des Moduls im Datenhaushalt (Abschnitt 3b). Angezeigt immer; ausgeführt nur bei wirksam aktivem Modul |
 
 **Manifest: `interneWerte`** – Kennzeichnung interner Werte, Abschnitt 3a.
