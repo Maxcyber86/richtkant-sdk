@@ -1,6 +1,6 @@
 # Beispielmodul „Prüfpunkte“
 
-Kleines, vollständiges Modul für Richtkant ERP 0.17.10 (Modulvertrag `^2.9.0`): wiederkehrende Prüfpunkte mit
+Kleines, vollständiges Modul für Richtkant ERP 0.17.11 (Modulvertrag `^2.10.0`): wiederkehrende Prüfpunkte mit
 Prüfintervall, Fälligkeit und „geprüft“-Markierung. Aufbau wie die Module des Herstellers:
 
 ```

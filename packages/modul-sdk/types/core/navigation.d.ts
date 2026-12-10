@@ -79,6 +79,11 @@ export declare const ROUTES: {
     readonly restmaterialDetail: "/restmaterial/:id";
     readonly zuschnitt: "/zuschnitt";
     readonly zuschnittLauf: "/zuschnitt/:id";
+    readonly pruefprotokolle: "/pruefprotokolle";
+    readonly pruefprotokoll: "/pruefprotokolle/:id";
+    readonly schadenfaelle: "/schadenfaelle";
+    readonly schadenfall: "/schadenfaelle/:id";
+    readonly qualitaet: "/qualitaet";
     readonly etiketten: "/etiketten";
     readonly zahlungseingaenge: "/finanzen/zahlungseingaenge";
     readonly kiImport: "/ki-import";
@@ -134,7 +139,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "projekte";
     readonly name: string;
-    readonly permissions: ["projekte.lesen", "projekte.planen", "einsaetze.lesen", "einsaetze.planen", "einsaetze.eigene", "reklamationen.lesen", "reklamationen.schreiben", "wartung.lesen", "wartung.schreiben", "nachkalkulation.lesen"];
+    readonly permissions: ["projekte.lesen", "projekte.planen", "einsaetze.lesen", "einsaetze.planen", "einsaetze.eigene", "reklamationen.lesen", "reklamationen.schreiben", "wartung.lesen", "wartung.schreiben", "nachkalkulation.lesen", "checklisten.verwalten", "checklisten.freigeben", "aufmass.formen", "schadenfaelle.lesen", "schadenfaelle.schreiben", "schadenfaelle.versicherung", "qualitaet.nachfertigung"];
 }, {
     readonly key: "betriebsmittel";
     readonly name: string;
@@ -558,6 +563,39 @@ export declare const FUNKTIONEN: readonly [{
         readonly route: "nachkalkulation";
     };
     readonly permissions: ["nachkalkulation.lesen"];
+    readonly menue: true;
+}, {
+    readonly key: "projekte.schadenfaelle";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly short: string;
+    readonly ziel: {
+        readonly route: "schadenfaelle";
+    };
+    readonly permissions: ["schadenfaelle.lesen"];
+    readonly menue: true;
+    readonly mobil: 7.5;
+}, {
+    readonly key: "projekte.pruefprotokolle";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly short: string;
+    readonly ziel: {
+        readonly route: "pruefprotokolle";
+    };
+    readonly permissions: ["checklisten.verwalten", "checklisten.freigeben", "einsaetze.planen", "arbeitsauftraege.planen", "reklamationen.lesen"];
+    readonly menue: true;
+}, {
+    readonly key: "projekte.qualitaet";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "qualitaet";
+    };
+    readonly permissions: ["reklamationen.lesen"];
     readonly menue: true;
 }, {
     readonly key: "projekte.offline";
@@ -1747,6 +1785,36 @@ export declare const FUNKTIONEN: readonly [{
     readonly admin: "Fachbereiche";
     readonly rang: 63.6;
 }, {
+    readonly key: "projekte.checklisten_vorlagen";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["checklisten.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 63.65;
+}, {
+    readonly key: "projekte.erstattungslisten";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["schadenfaelle.versicherung"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 63.66;
+}, {
     readonly key: "administration.vvt";
     readonly modul: "administration";
     readonly label: string;
@@ -2250,6 +2318,18 @@ export declare const ENTITAETEN: {
         readonly funktion: "material.zuschnitt";
         readonly pfad: (id: string, q?: Query) => string;
     };
+    readonly pruefprotokoll: {
+        readonly label: string;
+        readonly route: "pruefprotokoll";
+        readonly funktion: "projekte.pruefprotokolle";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
+    readonly schadenfall: {
+        readonly label: string;
+        readonly route: "schadenfall";
+        readonly funktion: "projekte.schadenfaelle";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
     readonly portalreaktion: {
         readonly label: string;
         readonly route: "kundenportal";
@@ -2497,6 +2577,18 @@ export declare const NUMMERNKREISE: {
     readonly zuschnittlauf: {
         readonly praefix: "ZL";
         readonly sequenz: "zuschnittlauf_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
+    };
+    readonly pruefprotokoll: {
+        readonly praefix: "PP";
+        readonly sequenz: "pruefprotokoll_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
+    };
+    readonly schadenfall: {
+        readonly praefix: "SF";
+        readonly sequenz: "schadenfall_nr_seq";
         readonly stellen: 5;
         readonly jahr: true;
     };

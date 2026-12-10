@@ -134,5 +134,12 @@ export declare const PERMISSIONS: {
     readonly 'restmaterial.entsorgen': string;
     readonly 'zuschnitt.optimieren': string;
     readonly 'zuschnitt.freigeben': string;
+    readonly 'checklisten.verwalten': string;
+    readonly 'checklisten.freigeben': string;
+    readonly 'aufmass.formen': string;
+    readonly 'schadenfaelle.lesen': string;
+    readonly 'schadenfaelle.schreiben': string;
+    readonly 'schadenfaelle.versicherung': string;
+    readonly 'qualitaet.nachfertigung': string;
 };
 export type Permission = keyof typeof PERMISSIONS;

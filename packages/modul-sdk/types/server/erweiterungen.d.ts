@@ -594,8 +594,141 @@ export interface BestellAnhang {
     /** Quelle (Protokoll, Anzeige) */
     quelleId: string;
 }
+export interface ChecklistenVorlageBeitrag {
+    schluessel: string;
+    /** Vorlage (wird mit `checklistenVorlageSchema` geprüft; ungültige Beiträge entfallen mit Protokolleintrag) */
+    vorlage: unknown;
+}
+export interface AufmassFormBeitrag {
+    modul: string;
+    /** Aufmaßziel (`aufmassZiele`), in das Positionen mit dieser Form übernommen werden */
+    ziel: string;
+    /** Formdefinitionen in der Sprache der Anfrage (Funktion, damit Bezeichnungen je Aufruf übersetzt werden) */
+    formen(): AufmassFormDefinition[];
+    /** Hülle der Form in mm (Breite und Höhe der Position); Fehler (eigene Fehlerklasse) = ungültige Parameter */
+    huelle(form: AufmassFormWert): {
+        breiteMm: number;
+        hoeheMm: number;
+    };
+    /** Plausibilitätshinweise des Moduls (z. B. Geometrie nicht schließbar) */
+    pruefen?(form: AufmassFormWert): string[];
+    /** Sollwinkel der Form je Ecke (Ecke 1 … n) für den Vergleich mit gemessenen Winkeln; null = Form mit Bögen */
+    eckWinkel?(form: AufmassFormWert): Record<string, number> | null;
+    /** Form ist rechteckig (Diagonalen gegen Breite × Höhe prüfen, Abzug je System anwendbar) */
+    rechteckig?(form: AufmassFormWert): boolean;
+    /** DXF der Form samt Bohrungen und Ausschnitten (gleiche Ausgabe wie die Kalkulation des Moduls) */
+    dxf?(db: DbOrTx, position: AufmassDxfPosition, titel: string): Promise<string>;
+}
+/** Maße einer Aufmaßposition für das DXF (ohne Form: Rechteck aus Breite und Höhe; Abzug je System aus den Kontrollmaßen) */
+export interface AufmassDxfPosition {
+    breiteMm: number;
+    hoeheMm: number;
+    anzahl: number;
+    form: AufmassFormWert | null;
+    kontrolle: {
+        abzugBreiteMm?: number | null;
+        abzugHoeheMm?: number | null;
+    } | null;
+}
+export interface AufmassFormDefinition {
+    /** Formart, z. B. 'schraege' */
+    art: string;
+    label: string;
+    parameter: {
+        key: string;
+        label: string;
+        einheit: 'mm' | '°';
+        min?: number;
+        max?: number;
+        optional?: boolean;
+    }[];
+}
+export interface AufmassFormWert {
+    modul: string;
+    art: string;
+    parameter: Record<string, number>;
+    bohrungen?: {
+        x: number;
+        y: number;
+        durchmesser: number;
+        ecke?: 'ul' | 'ur' | 'ol' | 'or';
+    }[];
+    ausschnitte?: {
+        art: 'rechteck' | 'kreis';
+        x: number;
+        y: number;
+        breite?: number;
+        hoehe?: number;
+        durchmesser?: number;
+        ecke?: 'ul' | 'ur' | 'ol' | 'or';
+    }[];
+}
+export interface KalkulationsKopie {
+    positionstyp: string;
+    /** Recht zum Anlegen einer Kalkulation */
+    recht: string;
+    kopieren(db: DbOrTx, quelleId: string, o: {
+        art: 'kopie' | 'revision';
+        bezeichnung: string;
+        grund: string;
+        userId: string;
+        menge?: number;
+        kundeId?: string | null;
+    }): Promise<{
+        id: string;
+        nummer: string;
+        revision: number | null;
+        originalRevision: number | null;
+        ekJeStueckCent: number | null;
+    }>;
+    /** Neue Kalkulation aus einer Aufmaßposition (Form, Maße) – optional */
+    ausAufmass?(db: DbOrTx, aufmassId: string, o: {
+        bezeichnung: string;
+        userId: string;
+        kundeId: string | null;
+        vorlageQuelleId?: string | null;
+    }): Promise<{
+        id: string;
+        nummer: string;
+    }>;
+}
+export interface FehlerkatalogBeitrag {
+    modul: string;
+    eintraege: {
+        key: string;
+        label: string;
+        gruppe?: string;
+    }[];
+}
+export interface SchadenfallBeitrag {
+    modul: string;
+    schadenarten: {
+        key: string;
+        label: string;
+    }[];
+    notmassnahmen: {
+        key: string;
+        label: string;
+        positionen: {
+            bezeichnung: string;
+            einheit: string;
+            menge: number;
+            merkmale?: Record<string, string>;
+        }[];
+    }[];
+    erstattungsMerkmale?(db: DbOrTx, positionstyp: string, quelleId: string): Promise<{
+        merkmale: Record<string, string | number | boolean>;
+        mengeM2: number | null;
+        stueck: number;
+    } | null>;
+}
 /** Alle Beiträge eines Moduls */
 export interface ErweiterungsSatz {
+    checklistenVorlagen?: ChecklistenVorlageBeitrag[];
+    aufmassFormen?: AufmassFormBeitrag[];
+    kalkulationsKopien?: KalkulationsKopie[];
+    fehlerkataloge?: FehlerkatalogBeitrag[];
+    schadenfallBeitraege?: SchadenfallBeitrag[];
     zuschnittQuellen?: ZuschnittQuelle[];
     positionstypen?: PositionstypErweiterung[];
     bedarfsQuellen?: BedarfsQuelle[];

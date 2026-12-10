@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.10 · Modulvertrag 2.9.0 · Stand 2026-12-10
+Richtkant ERP 0.17.11 · Modulvertrag 2.10.0 · Stand 2026-12-10
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -29,6 +29,11 @@ Alle Beiträge eines Moduls
 
 | Feld | Pflicht | Typ | Beschreibung |
 |---|---|---|---|
+| `checklistenVorlagen` | nein | `ChecklistenVorlageBeitrag[]` | – |
+| `aufmassFormen` | nein | `AufmassFormBeitrag[]` | – |
+| `kalkulationsKopien` | nein | `KalkulationsKopie[]` | – |
+| `fehlerkataloge` | nein | `FehlerkatalogBeitrag[]` | – |
+| `schadenfallBeitraege` | nein | `SchadenfallBeitrag[]` | – |
 | `zuschnittQuellen` | nein | `ZuschnittQuelle[]` | – |
 | `positionstypen` | nein | `PositionstypErweiterung[]` | – |
 | `bedarfsQuellen` | nein | `BedarfsQuelle[]` | – |

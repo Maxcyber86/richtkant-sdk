@@ -25,9 +25,10 @@ export interface NewDmsDocument {
     projektId?: string | null;
     bestellungId?: string | null;
     artikelId?: string | null;
+    schadenfallId?: string | null;
     tags?: string[];
     notiz?: string | null;
-    quelle: 'upload' | 'beleg' | 'email' | 'import' | 'system';
+    quelle: 'upload' | 'beleg' | 'email' | 'import' | 'system' | 'portal';
     archivieren?: boolean;
     userId: string | null;
     isTest?: boolean;
@@ -66,6 +67,8 @@ export declare function createDmsDocument(db: DbOrTx, store: FileStore, input: N
     geloeschtAm: Date | null;
     createdBy: string | null;
     erechnungPruefung: import("../db/schema.js").ErechnungPruefungKurz | null;
+    schadenfallId: string | null;
+    ausSchadenfallGeloeschtAm: Date | null;
     mitarbeiterSichtbar: boolean;
     volltext: string | null;
     aktuelleVersion: number;

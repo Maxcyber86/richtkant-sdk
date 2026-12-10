@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.17.10",
+    "version": "0.17.11",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent."
   },
   "components": {
@@ -4826,6 +4826,54 @@
           }
         },
         "operationId": "putArticlesByIdMerkmale"
+      }
+    },
+    "/api/v1/aufmass/formen": {
+      "get": {
+        "tags": [
+          "Einsatzplanung"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAufmassFormen"
+      }
+    },
+    "/api/v1/aufmass/kalkulation": {
+      "get": {
+        "tags": [
+          "Einsatzplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "in": "query",
+            "name": "ziel",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "zielId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAufmassKalkulation"
       }
     },
     "/api/v1/aufmass/ziele": {
@@ -15241,6 +15289,2183 @@
         "operationId": "postBuchhaltungWebhookLexwareByToken"
       }
     },
+    "/api/v1/checklisten/bezug/{art}/{id}": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "einsatz",
+                "arbeitsauftrag",
+                "reklamation",
+                "wareneingang",
+                "betriebsmittelpruefung"
+              ]
+            },
+            "in": "path",
+            "name": "art",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenBezugByArtById"
+      }
+    },
+    "/api/v1/checklisten/protokolle": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "offen",
+                "abgeschlossen"
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bestanden",
+                "maengel",
+                "nicht_bestanden"
+              ]
+            },
+            "in": "query",
+            "name": "ergebnis",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "einsatz",
+                "arbeitsauftrag",
+                "reklamation",
+                "wareneingang",
+                "betriebsmittelpruefung"
+              ]
+            },
+            "in": "query",
+            "name": "bezugArt",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "vorlage",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "in": "query",
+            "name": "proSeite",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenProtokolle"
+      },
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vorlageId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "bezugArt": {
+                    "type": "string",
+                    "enum": [
+                      "einsatz",
+                      "arbeitsauftrag",
+                      "reklamation",
+                      "wareneingang",
+                      "betriebsmittelpruefung"
+                    ]
+                  },
+                  "bezugId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "antworten": {
+                    "default": {},
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "ja": {
+                          "nullable": true,
+                          "type": "boolean"
+                        },
+                        "entfaellt": {
+                          "type": "boolean"
+                        },
+                        "auswahl": {
+                          "maxItems": 30,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40,
+                            "pattern": "^[a-z0-9_-]+$"
+                          }
+                        },
+                        "wert": {
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "wertQuelle": {
+                          "type": "string",
+                          "enum": [
+                            "hand",
+                            "tastatur",
+                            "bluetooth"
+                          ]
+                        },
+                        "text": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 4000
+                        },
+                        "bemerkung": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "fotos": {
+                          "maxItems": 12,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        },
+                        "neueFotos": {
+                          "maxItems": 12,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "inhalt": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 8388616
+                              },
+                              "mime": {
+                                "type": "string",
+                                "enum": [
+                                  "image/jpeg",
+                                  "image/png",
+                                  "image/webp"
+                                ]
+                              },
+                              "dateiname": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              }
+                            },
+                            "required": [
+                              "inhalt",
+                              "mime",
+                              "dateiname"
+                            ]
+                          }
+                        },
+                        "unterschrift": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "dmsId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 160
+                            },
+                            "am": {
+                              "type": "string",
+                              "maxLength": 40
+                            }
+                          },
+                          "required": [
+                            "dmsId",
+                            "name",
+                            "am"
+                          ]
+                        },
+                        "neueUnterschrift": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "bild": {
+                              "type": "string",
+                              "maxLength": 2000000,
+                              "format": "starts_with",
+                              "pattern": "^data:image\\/png;base64,.*"
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 160
+                            }
+                          },
+                          "required": [
+                            "bild",
+                            "name"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "bemerkung": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "clientUuid": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  },
+                  "abschliessen": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "vorlageId",
+                  "bezugArt",
+                  "bezugId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenProtokolle"
+      }
+    },
+    "/api/v1/checklisten/protokolle/{id}": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenProtokolleById"
+      },
+      "put": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "antworten": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "ja": {
+                          "nullable": true,
+                          "type": "boolean"
+                        },
+                        "entfaellt": {
+                          "type": "boolean"
+                        },
+                        "auswahl": {
+                          "maxItems": 30,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40,
+                            "pattern": "^[a-z0-9_-]+$"
+                          }
+                        },
+                        "wert": {
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "wertQuelle": {
+                          "type": "string",
+                          "enum": [
+                            "hand",
+                            "tastatur",
+                            "bluetooth"
+                          ]
+                        },
+                        "text": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 4000
+                        },
+                        "bemerkung": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "fotos": {
+                          "maxItems": 12,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        },
+                        "neueFotos": {
+                          "maxItems": 12,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "inhalt": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 8388616
+                              },
+                              "mime": {
+                                "type": "string",
+                                "enum": [
+                                  "image/jpeg",
+                                  "image/png",
+                                  "image/webp"
+                                ]
+                              },
+                              "dateiname": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              }
+                            },
+                            "required": [
+                              "inhalt",
+                              "mime",
+                              "dateiname"
+                            ]
+                          }
+                        },
+                        "unterschrift": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "dmsId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 160
+                            },
+                            "am": {
+                              "type": "string",
+                              "maxLength": 40
+                            }
+                          },
+                          "required": [
+                            "dmsId",
+                            "name",
+                            "am"
+                          ]
+                        },
+                        "neueUnterschrift": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "bild": {
+                              "type": "string",
+                              "maxLength": 2000000,
+                              "format": "starts_with",
+                              "pattern": "^data:image\\/png;base64,.*"
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 160
+                            }
+                          },
+                          "required": [
+                            "bild",
+                            "name"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "bemerkung": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "abschliessen": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "version",
+                  "antworten"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putChecklistenProtokolleById"
+      },
+      "delete": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "deleteChecklistenProtokolleById"
+      }
+    },
+    "/api/v1/checklisten/protokolle/{id}/abschliessen": {
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "antworten": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "ja": {
+                          "nullable": true,
+                          "type": "boolean"
+                        },
+                        "entfaellt": {
+                          "type": "boolean"
+                        },
+                        "auswahl": {
+                          "maxItems": 30,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40,
+                            "pattern": "^[a-z0-9_-]+$"
+                          }
+                        },
+                        "wert": {
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "wertQuelle": {
+                          "type": "string",
+                          "enum": [
+                            "hand",
+                            "tastatur",
+                            "bluetooth"
+                          ]
+                        },
+                        "text": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 4000
+                        },
+                        "bemerkung": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "fotos": {
+                          "maxItems": 12,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        },
+                        "neueFotos": {
+                          "maxItems": 12,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "inhalt": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 8388616
+                              },
+                              "mime": {
+                                "type": "string",
+                                "enum": [
+                                  "image/jpeg",
+                                  "image/png",
+                                  "image/webp"
+                                ]
+                              },
+                              "dateiname": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              }
+                            },
+                            "required": [
+                              "inhalt",
+                              "mime",
+                              "dateiname"
+                            ]
+                          }
+                        },
+                        "unterschrift": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "dmsId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 160
+                            },
+                            "am": {
+                              "type": "string",
+                              "maxLength": 40
+                            }
+                          },
+                          "required": [
+                            "dmsId",
+                            "name",
+                            "am"
+                          ]
+                        },
+                        "neueUnterschrift": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "bild": {
+                              "type": "string",
+                              "maxLength": 2000000,
+                              "format": "starts_with",
+                              "pattern": "^data:image\\/png;base64,.*"
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 160
+                            }
+                          },
+                          "required": [
+                            "bild",
+                            "name"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "bemerkung": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "version"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenProtokolleByIdAbschliessen"
+      }
+    },
+    "/api/v1/checklisten/protokolle/{id}/export": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenProtokolleByIdExport"
+      }
+    },
+    "/api/v1/checklisten/protokolle/{id}/freigabe": {
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "freigegeben": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "freigegeben"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenProtokolleByIdFreigabe"
+      }
+    },
+    "/api/v1/checklisten/protokolle/{id}/pdf": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "boolean"
+            },
+            "in": "query",
+            "name": "download",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenProtokolleByIdPdf"
+      }
+    },
+    "/api/v1/checklisten/protokolle/{id}/reklamation": {
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "titel": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "fehlerart": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenProtokolleByIdReklamation"
+      }
+    },
+    "/api/v1/checklisten/vorlagen": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenVorlagen"
+      },
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "titel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "beschreibung": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "zweck": {
+                    "default": "sonstiges",
+                    "type": "string",
+                    "enum": [
+                      "montage",
+                      "abnahme",
+                      "endkontrolle",
+                      "wareneingang",
+                      "pruefung",
+                      "sonstiges"
+                    ]
+                  },
+                  "bezuege": {
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "einsatz",
+                        "arbeitsauftrag",
+                        "reklamation",
+                        "wareneingang",
+                        "betriebsmittelpruefung"
+                      ]
+                    }
+                  },
+                  "einsatzarten": {
+                    "default": [],
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  },
+                  "artikelgruppen": {
+                    "default": [],
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  },
+                  "pruefarten": {
+                    "default": [],
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  },
+                  "pflichtVorErledigt": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "kundeSichtbar": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "felder": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "abschnitt"
+                              ]
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "art",
+                            "titel"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "hinweis"
+                              ]
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 2000
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "art",
+                            "text"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "janein"
+                              ]
+                            },
+                            "soll": {
+                              "default": "ja",
+                              "type": "string",
+                              "enum": [
+                                "ja",
+                                "nein",
+                                "keine"
+                              ]
+                            },
+                            "kritisch": {
+                              "default": false,
+                              "type": "boolean"
+                            },
+                            "entfaelltMoeglich": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "auswahl"
+                              ]
+                            },
+                            "mehrfach": {
+                              "default": false,
+                              "type": "boolean"
+                            },
+                            "optionen": {
+                              "minItems": 2,
+                              "maxItems": 30,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  },
+                                  "abweichung": {
+                                    "default": false,
+                                    "type": "boolean"
+                                  },
+                                  "kritisch": {
+                                    "default": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "label"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art",
+                            "optionen"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "messwert"
+                              ]
+                            },
+                            "einheit": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 20
+                            },
+                            "nachkommastellen": {
+                              "default": 1,
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 4
+                            },
+                            "min": {
+                              "nullable": true,
+                              "type": "number"
+                            },
+                            "max": {
+                              "nullable": true,
+                              "type": "number"
+                            },
+                            "grenzwertHerkunft": {
+                              "nullable": true,
+                              "type": "string",
+                              "enum": [
+                                "quelle",
+                                "betrieb",
+                                null
+                              ]
+                            },
+                            "kritisch": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art",
+                            "einheit"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "foto"
+                              ]
+                            },
+                            "mindestens": {
+                              "default": 1,
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 12
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "text"
+                              ]
+                            },
+                            "mehrzeilig": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "unterschrift"
+                              ]
+                            },
+                            "rolle": {
+                              "default": "kunde",
+                              "type": "string",
+                              "enum": [
+                                "kunde",
+                                "monteur",
+                                "pruefer",
+                                "sonstige"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "quellen": {
+                    "default": [],
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40,
+                          "pattern": "^[a-z0-9_-]+$"
+                        },
+                        "herausgeber": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "titel": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "ausgabe": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "fundstelle": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "url": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 500,
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "herausgeber",
+                        "titel",
+                        "ausgabe",
+                        "fundstelle"
+                      ]
+                    }
+                  },
+                  "kurzname": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 60,
+                    "pattern": "^[a-z0-9_-]+$"
+                  }
+                },
+                "required": [
+                  "titel",
+                  "bezuege",
+                  "felder",
+                  "kurzname"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenVorlagen"
+      }
+    },
+    "/api/v1/checklisten/vorlagen/export": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenVorlagenExport"
+      }
+    },
+    "/api/v1/checklisten/vorlagen/{schluessel}/aktiv": {
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "aktiv": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "aktiv"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 100
+            },
+            "in": "path",
+            "name": "schluessel",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenVorlagenBySchluesselAktiv"
+      }
+    },
+    "/api/v1/checklisten/vorlagen/{schluessel}/versionen": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 100
+            },
+            "in": "path",
+            "name": "schluessel",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenVorlagenBySchluesselVersionen"
+      },
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "titel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "beschreibung": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "zweck": {
+                    "default": "sonstiges",
+                    "type": "string",
+                    "enum": [
+                      "montage",
+                      "abnahme",
+                      "endkontrolle",
+                      "wareneingang",
+                      "pruefung",
+                      "sonstiges"
+                    ]
+                  },
+                  "bezuege": {
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "einsatz",
+                        "arbeitsauftrag",
+                        "reklamation",
+                        "wareneingang",
+                        "betriebsmittelpruefung"
+                      ]
+                    }
+                  },
+                  "einsatzarten": {
+                    "default": [],
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  },
+                  "artikelgruppen": {
+                    "default": [],
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  },
+                  "pruefarten": {
+                    "default": [],
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  },
+                  "pflichtVorErledigt": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "kundeSichtbar": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "felder": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "abschnitt"
+                              ]
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "art",
+                            "titel"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "hinweis"
+                              ]
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 2000
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "art",
+                            "text"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "janein"
+                              ]
+                            },
+                            "soll": {
+                              "default": "ja",
+                              "type": "string",
+                              "enum": [
+                                "ja",
+                                "nein",
+                                "keine"
+                              ]
+                            },
+                            "kritisch": {
+                              "default": false,
+                              "type": "boolean"
+                            },
+                            "entfaelltMoeglich": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "auswahl"
+                              ]
+                            },
+                            "mehrfach": {
+                              "default": false,
+                              "type": "boolean"
+                            },
+                            "optionen": {
+                              "minItems": 2,
+                              "maxItems": 30,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  },
+                                  "abweichung": {
+                                    "default": false,
+                                    "type": "boolean"
+                                  },
+                                  "kritisch": {
+                                    "default": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "key",
+                                  "label"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art",
+                            "optionen"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "messwert"
+                              ]
+                            },
+                            "einheit": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 20
+                            },
+                            "nachkommastellen": {
+                              "default": 1,
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 4
+                            },
+                            "min": {
+                              "nullable": true,
+                              "type": "number"
+                            },
+                            "max": {
+                              "nullable": true,
+                              "type": "number"
+                            },
+                            "grenzwertHerkunft": {
+                              "nullable": true,
+                              "type": "string",
+                              "enum": [
+                                "quelle",
+                                "betrieb",
+                                null
+                              ]
+                            },
+                            "kritisch": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art",
+                            "einheit"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "foto"
+                              ]
+                            },
+                            "mindestens": {
+                              "default": 1,
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 12
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "text"
+                              ]
+                            },
+                            "mehrzeilig": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "unterschrift"
+                              ]
+                            },
+                            "rolle": {
+                              "default": "kunde",
+                              "type": "string",
+                              "enum": [
+                                "kunde",
+                                "monteur",
+                                "pruefer",
+                                "sonstige"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "quellen": {
+                    "default": [],
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40,
+                          "pattern": "^[a-z0-9_-]+$"
+                        },
+                        "herausgeber": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "titel": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "ausgabe": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "fundstelle": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "url": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 500,
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "herausgeber",
+                        "titel",
+                        "ausgabe",
+                        "fundstelle"
+                      ]
+                    }
+                  },
+                  "aenderungsgrund": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "titel",
+                  "bezuege",
+                  "felder",
+                  "aenderungsgrund"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 100
+            },
+            "in": "path",
+            "name": "schluessel",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenVorlagenBySchluesselVersionen"
+      }
+    },
     "/api/v1/customers": {
       "get": {
         "tags": [
@@ -15705,6 +17930,17 @@
                   },
                   "terminerinnerungAus": {
                     "type": "boolean"
+                  },
+                  "kontaktRollen": {
+                    "maxItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "versicherer",
+                        "gutachter"
+                      ]
+                    }
                   },
                   "hauptkontakt": {
                     "nullable": true,
@@ -16571,6 +18807,17 @@
                   },
                   "terminerinnerungAus": {
                     "type": "boolean"
+                  },
+                  "kontaktRollen": {
+                    "maxItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "versicherer",
+                        "gutachter"
+                      ]
+                    }
                   },
                   "hauptkontakt": {
                     "nullable": true,
@@ -18889,6 +21136,9 @@
                       ]
                     },
                     "personal": {
+                      "type": "boolean"
+                    },
+                    "schadenfall": {
                       "type": "boolean"
                     }
                   },
@@ -25522,12 +27772,14 @@
                     "maxLength": 160
                   },
                   "breiteMm": {
+                    "nullable": true,
                     "type": "number",
                     "minimum": 0,
                     "exclusiveMinimum": true,
                     "maximum": 100000
                   },
                   "hoeheMm": {
+                    "nullable": true,
                     "type": "number",
                     "minimum": 0,
                     "exclusiveMinimum": true,
@@ -25566,12 +27818,278 @@
                     "type": "string",
                     "minLength": 8,
                     "maxLength": 80
+                  },
+                  "form": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "modul": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40,
+                        "pattern": "^[a-z][a-zA-Z0-9_]*$"
+                      },
+                      "art": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40,
+                        "pattern": "^[a-z][a-zA-Z0-9_]*$"
+                      },
+                      "parameter": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "minimum": -100000,
+                          "maximum": 100000
+                        }
+                      },
+                      "bohrungen": {
+                        "maxItems": 100,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000
+                            },
+                            "durchmesser": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 2000
+                            },
+                            "ecke": {
+                              "type": "string",
+                              "enum": [
+                                "ul",
+                                "ur",
+                                "ol",
+                                "or"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "durchmesser"
+                          ]
+                        }
+                      },
+                      "ausschnitte": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "rechteck",
+                                "kreis"
+                              ]
+                            },
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000
+                            },
+                            "breite": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 100000
+                            },
+                            "hoehe": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 100000
+                            },
+                            "durchmesser": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 100000
+                            },
+                            "ecke": {
+                              "type": "string",
+                              "enum": [
+                                "ul",
+                                "ur",
+                                "ol",
+                                "or"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "art",
+                            "x",
+                            "y"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "modul",
+                      "art",
+                      "parameter"
+                    ]
+                  },
+                  "kontrolle": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "diagonale1Mm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "diagonale2Mm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "breiteObenMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "breiteUntenMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "hoeheLinksMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "hoeheRechtsMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "lotLinksMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": -1000,
+                        "maximum": 1000
+                      },
+                      "lotRechtsMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": -1000,
+                        "maximum": 1000
+                      },
+                      "falzBreiteMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "falzTiefeMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "abzugBreiteMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000
+                      },
+                      "abzugHoeheMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000
+                      },
+                      "winkel": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 360,
+                          "exclusiveMaximum": true
+                        }
+                      }
+                    }
+                  },
+                  "messwerte": {
+                    "nullable": true,
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "quelle": {
+                          "type": "string",
+                          "enum": [
+                            "hand",
+                            "tastatur"
+                          ]
+                        },
+                        "geraet": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 80
+                        }
+                      },
+                      "required": [
+                        "quelle"
+                      ]
+                    }
+                  },
+                  "fotoDmsIds": {
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "skizzeDmsId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "aenderungsgrund": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 500
                   }
                 },
                 "required": [
-                  "bezeichnung",
-                  "breiteMm",
-                  "hoeheMm"
+                  "bezeichnung"
                 ]
               }
             }
@@ -25618,6 +28136,41 @@
           }
         },
         "operationId": "deleteEinsaetzeAufmassById"
+      }
+    },
+    "/api/v1/einsaetze/aufmass/{id}/dxf": {
+      "get": {
+        "tags": [
+          "Einsatzplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "in": "query",
+            "name": "modul",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getEinsaetzeAufmassByIdDxf"
       }
     },
     "/api/v1/einsaetze/aufmass/{id}/uebernahme": {
@@ -26754,12 +29307,14 @@
                     "maxLength": 160
                   },
                   "breiteMm": {
+                    "nullable": true,
                     "type": "number",
                     "minimum": 0,
                     "exclusiveMinimum": true,
                     "maximum": 100000
                   },
                   "hoeheMm": {
+                    "nullable": true,
                     "type": "number",
                     "minimum": 0,
                     "exclusiveMinimum": true,
@@ -26798,12 +29353,278 @@
                     "type": "string",
                     "minLength": 8,
                     "maxLength": 80
+                  },
+                  "form": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "modul": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40,
+                        "pattern": "^[a-z][a-zA-Z0-9_]*$"
+                      },
+                      "art": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40,
+                        "pattern": "^[a-z][a-zA-Z0-9_]*$"
+                      },
+                      "parameter": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "minimum": -100000,
+                          "maximum": 100000
+                        }
+                      },
+                      "bohrungen": {
+                        "maxItems": 100,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000
+                            },
+                            "durchmesser": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 2000
+                            },
+                            "ecke": {
+                              "type": "string",
+                              "enum": [
+                                "ul",
+                                "ur",
+                                "ol",
+                                "or"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "durchmesser"
+                          ]
+                        }
+                      },
+                      "ausschnitte": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "rechteck",
+                                "kreis"
+                              ]
+                            },
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000
+                            },
+                            "breite": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 100000
+                            },
+                            "hoehe": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 100000
+                            },
+                            "durchmesser": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 100000
+                            },
+                            "ecke": {
+                              "type": "string",
+                              "enum": [
+                                "ul",
+                                "ur",
+                                "ol",
+                                "or"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "art",
+                            "x",
+                            "y"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "modul",
+                      "art",
+                      "parameter"
+                    ]
+                  },
+                  "kontrolle": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "diagonale1Mm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "diagonale2Mm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "breiteObenMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "breiteUntenMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "hoeheLinksMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "hoeheRechtsMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "lotLinksMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": -1000,
+                        "maximum": 1000
+                      },
+                      "lotRechtsMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": -1000,
+                        "maximum": 1000
+                      },
+                      "falzBreiteMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "falzTiefeMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 100000
+                      },
+                      "abzugBreiteMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000
+                      },
+                      "abzugHoeheMm": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000
+                      },
+                      "winkel": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 360,
+                          "exclusiveMaximum": true
+                        }
+                      }
+                    }
+                  },
+                  "messwerte": {
+                    "nullable": true,
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "quelle": {
+                          "type": "string",
+                          "enum": [
+                            "hand",
+                            "tastatur"
+                          ]
+                        },
+                        "geraet": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 80
+                        }
+                      },
+                      "required": [
+                        "quelle"
+                      ]
+                    }
+                  },
+                  "fotoDmsIds": {
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "skizzeDmsId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "aenderungsgrund": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 500
                   }
                 },
                 "required": [
-                  "bezeichnung",
-                  "breiteMm",
-                  "hoeheMm"
+                  "bezeichnung"
                 ]
               }
             }
@@ -26827,6 +29648,45 @@
           }
         },
         "operationId": "postEinsaetzeByIdAufmass"
+      }
+    },
+    "/api/v1/einsaetze/{id}/aufmass/export": {
+      "get": {
+        "tags": [
+          "Einsatzplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": "json",
+              "type": "string",
+              "enum": [
+                "json",
+                "csv",
+                "pdf"
+              ]
+            },
+            "in": "query",
+            "name": "format",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getEinsaetzeByIdAufmassExport"
       }
     },
     "/api/v1/einsaetze/{id}/erinnerungen": {
@@ -27779,6 +30639,180 @@
           }
         },
         "operationId": "getEreignisse"
+      }
+    },
+    "/api/v1/erstattungslisten": {
+      "get": {
+        "tags": [
+          "Erstattungslisten"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "versichererId",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getErstattungslisten"
+      },
+      "post": {
+        "tags": [
+          "Erstattungslisten"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postErstattungslisten"
+      }
+    },
+    "/api/v1/erstattungslisten/{id}": {
+      "delete": {
+        "tags": [
+          "Erstattungslisten"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "deleteErstattungslistenById"
+      }
+    },
+    "/api/v1/erstattungslisten/{id}/aktiv": {
+      "post": {
+        "tags": [
+          "Erstattungslisten"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "aktiv": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "aktiv"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postErstattungslistenByIdAktiv"
+      }
+    },
+    "/api/v1/erstattungslisten/{id}/export": {
+      "get": {
+        "tags": [
+          "Erstattungslisten"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getErstattungslistenByIdExport"
+      }
+    },
+    "/api/v1/erstattungslisten/{id}/positionen": {
+      "get": {
+        "tags": [
+          "Erstattungslisten"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "in": "query",
+            "name": "nach",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 100,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getErstattungslistenByIdPositionen"
       }
     },
     "/api/v1/etiketten/pdf": {
@@ -39094,6 +42128,14 @@
                                   "nullable": true,
                                   "type": "string",
                                   "maxLength": 500
+                                },
+                                "aufmass": {
+                                  "type": "string",
+                                  "minLength": 8,
+                                  "maxLength": 80
+                                },
+                                "skizze": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -39414,6 +42456,247 @@
                               },
                               "required": [
                                 "positionen"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "clientUuid",
+                            "einsatzId",
+                            "erfasstAm",
+                            "basisVersion",
+                            "art",
+                            "daten"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "clientUuid": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "einsatzId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "erfasstAm": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "basisVersion": {
+                              "nullable": true,
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "aufmass"
+                              ]
+                            },
+                            "daten": {
+                              "type": "object",
+                              "additionalProperties": {}
+                            }
+                          },
+                          "required": [
+                            "clientUuid",
+                            "einsatzId",
+                            "erfasstAm",
+                            "basisVersion",
+                            "art",
+                            "daten"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "clientUuid": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "einsatzId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "erfasstAm": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "basisVersion": {
+                              "nullable": true,
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "checkliste"
+                              ]
+                            },
+                            "daten": {
+                              "type": "object",
+                              "properties": {
+                                "vorlageId": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "antworten": {
+                                  "default": {},
+                                  "type": "object",
+                                  "additionalProperties": {
+                                    "type": "object",
+                                    "properties": {
+                                      "ja": {
+                                        "nullable": true,
+                                        "type": "boolean"
+                                      },
+                                      "entfaellt": {
+                                        "type": "boolean"
+                                      },
+                                      "auswahl": {
+                                        "maxItems": 30,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 40,
+                                          "pattern": "^[a-z0-9_-]+$"
+                                        }
+                                      },
+                                      "wert": {
+                                        "nullable": true,
+                                        "type": "number"
+                                      },
+                                      "wertQuelle": {
+                                        "type": "string",
+                                        "enum": [
+                                          "hand",
+                                          "tastatur",
+                                          "bluetooth"
+                                        ]
+                                      },
+                                      "text": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "maxLength": 4000
+                                      },
+                                      "bemerkung": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "maxLength": 1000
+                                      },
+                                      "fotos": {
+                                        "maxItems": 12,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "format": "uuid",
+                                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                        }
+                                      },
+                                      "neueFotos": {
+                                        "maxItems": 12,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "inhalt": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 8388616
+                                            },
+                                            "mime": {
+                                              "type": "string",
+                                              "enum": [
+                                                "image/jpeg",
+                                                "image/png",
+                                                "image/webp"
+                                              ]
+                                            },
+                                            "dateiname": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 200
+                                            }
+                                          },
+                                          "required": [
+                                            "inhalt",
+                                            "mime",
+                                            "dateiname"
+                                          ]
+                                        }
+                                      },
+                                      "unterschrift": {
+                                        "nullable": true,
+                                        "type": "object",
+                                        "properties": {
+                                          "dmsId": {
+                                            "type": "string",
+                                            "format": "uuid",
+                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 160
+                                          },
+                                          "am": {
+                                            "type": "string",
+                                            "maxLength": 40
+                                          }
+                                        },
+                                        "required": [
+                                          "dmsId",
+                                          "name",
+                                          "am"
+                                        ]
+                                      },
+                                      "neueUnterschrift": {
+                                        "nullable": true,
+                                        "type": "object",
+                                        "properties": {
+                                          "bild": {
+                                            "type": "string",
+                                            "maxLength": 2000000,
+                                            "format": "starts_with",
+                                            "pattern": "^data:image\\/png;base64,.*"
+                                          },
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 160
+                                          }
+                                        },
+                                        "required": [
+                                          "bild",
+                                          "name"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                },
+                                "bemerkung": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "maxLength": 2000
+                                },
+                                "abschliessen": {
+                                  "default": false,
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "vorlageId"
                               ]
                             }
                           },
@@ -44476,6 +47759,17 @@
                           },
                           "terminerinnerungAus": {
                             "type": "boolean"
+                          },
+                          "kontaktRollen": {
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "versicherer",
+                                "gutachter"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -46150,6 +49444,78 @@
         "operationId": "postProjekteByIdVorgaenge"
       }
     },
+    "/api/v1/qualitaet/fehlerkatalog": {
+      "get": {
+        "tags": [
+          "Qualität"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getQualitaetFehlerkatalog"
+      }
+    },
+    "/api/v1/qualitaet/kennzahlen": {
+      "get": {
+        "tags": [
+          "Qualität"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "in": "query",
+            "name": "von",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "in": "query",
+            "name": "bis",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "echt",
+              "type": "string",
+              "enum": [
+                "echt",
+                "demo"
+              ]
+            },
+            "in": "query",
+            "name": "daten",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getQualitaetKennzahlen"
+      }
+    },
+    "/api/v1/qualitaet/stationen": {
+      "get": {
+        "tags": [
+          "Qualität"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getQualitaetStationen"
+      }
+    },
     "/api/v1/rabattgruppen": {
       "get": {
         "tags": [
@@ -47438,6 +50804,22 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 10000
+                  },
+                  "fehlerart": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,39}\\.[a-z0-9_]{1,60}$"
+                  },
+                  "maschineId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "arbeitsplatz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 120
                   }
                 },
                 "required": [
@@ -47602,6 +50984,22 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 10000
+                  },
+                  "fehlerart": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,39}\\.[a-z0-9_]{1,60}$"
+                  },
+                  "maschineId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "arbeitsplatz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 120
                   }
                 },
                 "required": [
@@ -47822,6 +51220,215 @@
           }
         },
         "operationId": "postReklamationenByIdKommentare"
+      }
+    },
+    "/api/v1/reklamationen/{id}/nachfertigungen": {
+      "get": {
+        "tags": [
+          "Qualität"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getReklamationenByIdNachfertigungen"
+      },
+      "post": {
+        "tags": [
+          "Qualität"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "positionId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "positionstyp": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                  },
+                  "quelleId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "art": {
+                    "default": "kopie",
+                    "type": "string",
+                    "enum": [
+                      "kopie",
+                      "revision"
+                    ]
+                  },
+                  "menge": {
+                    "default": 1,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  },
+                  "arbeitsauftrag": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "nachbestellung": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "grund": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  },
+                  "clientSchluessel": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{8,80}$"
+                  }
+                },
+                "required": [
+                  "grund",
+                  "clientSchluessel"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postReklamationenByIdNachfertigungen"
+      }
+    },
+    "/api/v1/reklamationen/{id}/nachfertigungen/{nid}/nachbestellung": {
+      "post": {
+        "tags": [
+          "Qualität"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "nid",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postReklamationenByIdNachfertigungenByNidNachbestellung"
+      }
+    },
+    "/api/v1/reklamationen/{id}/nachfertigungen/{nid}/status": {
+      "post": {
+        "tags": [
+          "Qualität"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "erledigt",
+                      "storniert"
+                    ]
+                  },
+                  "grund": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "nid",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postReklamationenByIdNachfertigungenByNidStatus"
       }
     },
     "/api/v1/reklamationen/{id}/status": {
@@ -49006,6 +52613,1101 @@
           }
         },
         "operationId": "getScanAufloesen"
+      }
+    },
+    "/api/v1/schadenfaelle": {
+      "get": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gemeldet",
+                "notmassnahme",
+                "kv_erstellt",
+                "kv_eingereicht",
+                "freigegeben",
+                "abgelehnt",
+                "in_ausfuehrung",
+                "abgerechnet",
+                "geschlossen",
+                "offen"
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "faellig"
+              ]
+            },
+            "in": "query",
+            "name": "frist",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "kundeId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "in": "query",
+            "name": "proSeite",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getSchadenfaelle"
+      },
+      "post": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "titel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "beschreibung": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "schadenart": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9_]{1,60}$"
+                  },
+                  "kundeId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "adresseId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "schadenort": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "schadentag": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "quelle": {
+                    "default": "telefon",
+                    "type": "string",
+                    "enum": [
+                      "telefon",
+                      "monteur",
+                      "email",
+                      "intern"
+                    ]
+                  },
+                  "gefahr": {
+                    "default": "keine",
+                    "type": "string",
+                    "enum": [
+                      "keine",
+                      "gering",
+                      "hoch"
+                    ]
+                  },
+                  "portalSichtbar": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "bearbeiterId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "fristAm": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "fristText": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "clientSchluessel": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "titel",
+                  "schadenart",
+                  "kundeId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postSchadenfaelle"
+      }
+    },
+    "/api/v1/schadenfaelle/kataloge": {
+      "get": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getSchadenfaelleKataloge"
+      }
+    },
+    "/api/v1/schadenfaelle/kontakte": {
+      "get": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "versicherer",
+                "gutachter"
+              ]
+            },
+            "in": "query",
+            "name": "rolle",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getSchadenfaelleKontakte"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}": {
+      "get": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getSchadenfaelleById"
+      },
+      "put": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "titel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "beschreibung": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "schadenart": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9_]{1,60}$"
+                  },
+                  "adresseId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "schadenort": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "schadentag": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "gefahr": {
+                    "type": "string",
+                    "enum": [
+                      "keine",
+                      "gering",
+                      "hoch"
+                    ]
+                  },
+                  "bearbeiterId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "fristAm": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "fristText": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "titel",
+                  "beschreibung",
+                  "schadenart",
+                  "adresseId",
+                  "schadentag",
+                  "gefahr",
+                  "bearbeiterId",
+                  "fristAm",
+                  "version"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putSchadenfaelleById"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/dateien": {
+      "post": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postSchadenfaelleByIdDateien"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/ereignisse": {
+      "post": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "art": {
+                    "type": "string",
+                    "enum": [
+                      "notiz",
+                      "frist"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "kundeSichtbar": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "fristAm": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  }
+                },
+                "required": [
+                  "art",
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postSchadenfaelleByIdEreignisse"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/ersatzteile": {
+      "post": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "herkunft": {
+                        "type": "string",
+                        "enum": [
+                          "original"
+                        ]
+                      },
+                      "positionstyp": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 40
+                      },
+                      "quelleId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "menge": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1000
+                      }
+                    },
+                    "required": [
+                      "herkunft",
+                      "positionstyp",
+                      "quelleId"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "herkunft": {
+                        "type": "string",
+                        "enum": [
+                          "aufmass"
+                        ]
+                      },
+                      "positionstyp": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 40
+                      },
+                      "aufmassId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "vorlageQuelleId": {
+                        "nullable": true,
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      }
+                    },
+                    "required": [
+                      "herkunft",
+                      "positionstyp",
+                      "aufmassId"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postSchadenfaelleByIdErsatzteile"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/export": {
+      "get": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getSchadenfaelleByIdExport"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/kv": {
+      "post": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "notmassnahmen": {
+                    "default": [],
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 80
+                    }
+                  },
+                  "ersatzteile": {
+                    "default": [],
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "nachErstattungsliste": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postSchadenfaelleByIdKv"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/kv/vorschau": {
+      "post": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "notmassnahmen": {
+                    "default": [],
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 80
+                    }
+                  },
+                  "ersatzteile": {
+                    "default": [],
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "nachErstattungsliste": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postSchadenfaelleByIdKvVorschau"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/notmassnahme": {
+      "post": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vorlage": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 80
+                  },
+                  "beginn": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  "dauerMinuten": {
+                    "default": 120,
+                    "type": "integer",
+                    "minimum": 15,
+                    "maximum": 1440
+                  },
+                  "mitarbeiter": {
+                    "default": [],
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "trotzKonflikt": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "vorlage",
+                  "beginn"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postSchadenfaelleByIdNotmassnahme"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/pdf": {
+      "get": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getSchadenfaelleByIdPdf"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/portal": {
+      "put": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "portalSichtbar": {
+                    "type": "boolean"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "portalSichtbar",
+                  "version"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putSchadenfaelleByIdPortal"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/rechnungen": {
+      "post": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "datum": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  }
+                },
+                "required": [
+                  "datum"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postSchadenfaelleByIdRechnungen"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/status": {
+      "post": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "gemeldet",
+                      "notmassnahme",
+                      "kv_erstellt",
+                      "kv_eingereicht",
+                      "freigegeben",
+                      "abgelehnt",
+                      "in_ausfuehrung",
+                      "abgerechnet",
+                      "geschlossen"
+                    ]
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "notizKundeSichtbar": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "status",
+                  "version"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postSchadenfaelleByIdStatus"
+      }
+    },
+    "/api/v1/schadenfaelle/{id}/versicherung": {
+      "put": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "versichererId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "versichererAnsprechpartnerId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "gutachterId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "policennummer": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "schadennummer": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "versicherungsnehmer": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "abtretung": {
+                    "type": "boolean"
+                  },
+                  "abrechnung": {
+                    "type": "string",
+                    "enum": [
+                      "kunde",
+                      "versicherer",
+                      "geteilt"
+                    ]
+                  },
+                  "selbstbeteiligungCent": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "kostenuebernahme": {
+                    "type": "string",
+                    "enum": [
+                      "offen",
+                      "angefragt",
+                      "zugesagt",
+                      "teilweise",
+                      "abgelehnt"
+                    ]
+                  },
+                  "kostenuebernahmeCent": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "kostenuebernahmeAm": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "kostenuebernahmeReferenz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "erstattungslisteId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "versichererId",
+                  "gutachterId",
+                  "abtretung",
+                  "abrechnung",
+                  "selbstbeteiligungCent",
+                  "kostenuebernahme",
+                  "kostenuebernahmeCent",
+                  "kostenuebernahmeAm",
+                  "erstattungslisteId",
+                  "version"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putSchadenfaelleByIdVersicherung"
       }
     },
     "/api/v1/scratchpad": {
@@ -66377,6 +71079,9 @@
       "name": "Einstellungen"
     },
     {
+      "name": "Erstattungslisten"
+    },
+    {
       "name": "Etiketten"
     },
     {
@@ -66464,6 +71169,12 @@
       "name": "Projekte"
     },
     {
+      "name": "Prüfprotokolle"
+    },
+    {
+      "name": "Qualität"
+    },
+    {
       "name": "Rahmenverträge"
     },
     {
@@ -66471,6 +71182,9 @@
     },
     {
       "name": "Restmaterial"
+    },
+    {
+      "name": "Schadenfälle"
     },
     {
       "name": "Scratchpad"
