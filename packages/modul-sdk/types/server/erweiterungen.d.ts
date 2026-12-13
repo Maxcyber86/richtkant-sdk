@@ -111,6 +111,8 @@ export interface AaAusPosition {
         beschreibung: string | null;
         sollMinuten: number | null;
         maschineId: string | null;
+        prozess?: string | null;
+        extern?: boolean;
     }[];
     sollMinuten: number | null;
 }
@@ -722,8 +724,50 @@ export interface SchadenfallBeitrag {
         stueck: number;
     } | null>;
 }
+export interface BearbeitungsartBeitrag {
+    modul: string;
+    arten: {
+        key: string;
+        label: string;
+        /** Fremdbearbeitung beim Lieferanten (Lohnbearbeitung mit Rücklauf), z. B. Vorspannen */
+        extern?: boolean;
+        /** Station des Produktionsmonitors (Standard true) */
+        station?: boolean;
+        /** Zeitansatz je Stück in Minuten aus den Merkmalen des Fertigungsteils */
+        zeitansatz?(merkmale: Record<string, string>): number | null;
+    }[];
+}
+export interface FertigungsteilQuelle {
+    positionstyp: string;
+    teile(db: DbOrTx, p: {
+        positionId: string;
+        quelleId: string;
+        menge: number;
+        bezeichnung: string;
+        pos: number;
+    }): Promise<{
+        bezeichnung: string;
+        anzahl: number;
+        merkmale: Record<string, string>;
+        kennwerte?: Record<string, number>;
+        routeSchluessel: string | null;
+        artikelId?: string | null;
+    } | null>;
+}
+export interface EtikettenFeldBeitrag {
+    modul: string;
+    felder: {
+        key: string;
+        label: string;
+        beispiel: string;
+        arten?: string[];
+    }[];
+}
 /** Alle Beiträge eines Moduls */
 export interface ErweiterungsSatz {
+    bearbeitungsarten?: BearbeitungsartBeitrag[];
+    fertigungsteilQuellen?: FertigungsteilQuelle[];
+    etikettenFelder?: EtikettenFeldBeitrag[];
     checklistenVorlagen?: ChecklistenVorlageBeitrag[];
     aufmassFormen?: AufmassFormBeitrag[];
     kalkulationsKopien?: KalkulationsKopie[];

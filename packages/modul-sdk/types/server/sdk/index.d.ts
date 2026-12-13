@@ -25,3 +25,4 @@ export { laufZweckRegistrieren } from '../services/ki-import/lauf.js';
 export { funktionAktiv } from '../services/module.js';
 export { fuellungsAuswahl, fuellungVorbereiten, fuellungsArt } from '../services/fuellung.js';
 export { fuellungAusArtikel, fuellungFrei, FUELLUNG_STANDARD_GEWICHT_KG_M2, type FuellungsRechner, type FuellungsTeil, type FuellungsBefund, type FuellungFrei, type FuellungsElementKontext } from '../../core/modulsystem/fuellung.js';
+export { routenAktuell, maschinenprofileAktuell, routeSpeichern, maschinenprofilSpeichern, profilLetzteDaten, routeVersionen, profilVersionen, RoutenFehler, type RoutenEintrag, type VersionsZeile } from '../services/arbeitsplanung/routen.js';

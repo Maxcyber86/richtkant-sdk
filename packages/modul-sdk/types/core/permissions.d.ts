@@ -141,5 +141,7 @@ export declare const PERMISSIONS: {
     readonly 'schadenfaelle.schreiben': string;
     readonly 'schadenfaelle.versicherung': string;
     readonly 'qualitaet.nachfertigung': string;
+    readonly 'fertigung.planen': string;
+    readonly 'fertigung.rueckmelden': string;
 };
 export type Permission = keyof typeof PERMISSIONS;

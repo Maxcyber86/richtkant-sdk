@@ -1,5 +1,10 @@
 import { type HilfeThema } from './modell.js';
 export declare const HILFE: {
+    readonly "produktion.arbeitsplanung": HilfeThema;
+    readonly "produktion.arbeitsplanung.fremdbearbeitung": HilfeThema;
+    readonly "produktion.fertigungsrouten": HilfeThema;
+    readonly "produktion.fertigungsverfolgung": HilfeThema;
+    readonly "produktion.produktionsmonitor": HilfeThema;
     readonly "projekte.pruefprotokolle": HilfeThema;
     readonly "projekte.pruefprotokolle.ausfuellen": HilfeThema;
     readonly "projekte.checklisten_vorlagen": HilfeThema;
@@ -149,6 +154,7 @@ export declare const HILFE: {
     readonly "modul.betriebsmittel": HilfeThema;
     readonly "betriebsmittel.uebersicht": HilfeThema;
     readonly "betriebsmittel.uebersicht.verlauf": HilfeThema;
+    readonly "betriebsmittel.uebersicht.gestelle": HilfeThema;
     readonly "betriebsmittel.pruefungen": HilfeThema;
     readonly "betriebsmittel.uebersicht.produktbild": HilfeThema;
     readonly "betriebsmittel.uebersicht.kosten": HilfeThema;
@@ -245,6 +251,7 @@ export declare const HILFE: {
     readonly "material.etiketten": HilfeThema;
     readonly "material.etiketten.codes": HilfeThema;
     readonly "material.etiketten.vorlagen": HilfeThema;
+    readonly "material.etiketten.vorlagen.layout": HilfeThema;
     readonly "projekte.offline": HilfeThema;
     readonly "projekte.meine_einsaetze.offline": HilfeThema;
     readonly "projekte.einsatzplanung.offline_konflikte": HilfeThema;

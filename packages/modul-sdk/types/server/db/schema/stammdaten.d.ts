@@ -1344,6 +1344,40 @@ export declare const suppliers: import("drizzle-orm/pg-core").PgTableWithColumns
             identity: undefined;
             generated: undefined;
         }, {}, {}>;
+        gestellMietfreiTage: import("drizzle-orm/pg-core").PgColumn<{
+            name: "gestell_mietfrei_tage";
+            tableName: "suppliers";
+            dataType: "number";
+            columnType: "PgInteger";
+            data: number;
+            driverParam: string | number;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
+        gestellGebuehrCentTag: import("drizzle-orm/pg-core").PgColumn<{
+            name: "gestell_gebuehr_cent_tag";
+            tableName: "suppliers";
+            dataType: "number";
+            columnType: "PgInteger";
+            data: number;
+            driverParam: string | number;
+            notNull: false;
+            hasDefault: false;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {}>;
         isTest: import("drizzle-orm/pg-core").PgColumn<{
             name: "is_test";
             tableName: "suppliers";

@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.17.11",
+    "version": "0.17.12",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent."
   },
   "components": {
@@ -2275,6 +2275,14 @@
                           "type": "string",
                           "format": "uuid",
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "prozess": {
+                          "nullable": true,
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                        },
+                        "extern": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -2819,6 +2827,14 @@
                           "type": "string",
                           "format": "uuid",
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "prozess": {
+                          "nullable": true,
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                        },
+                        "extern": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -3748,6 +3764,933 @@
           }
         },
         "operationId": "postArbeitsplaetzeByIdBrowser"
+      }
+    },
+    "/api/v1/arbeitsplanung/auslastung": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "in": "query",
+            "name": "von",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "in": "query",
+            "name": "bis",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "maschineId",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungAuslastung"
+      }
+    },
+    "/api/v1/arbeitsplanung/bearbeitungsarten": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungBearbeitungsarten"
+      }
+    },
+    "/api/v1/arbeitsplanung/fremd/vorrat": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungFremdVorrat"
+      }
+    },
+    "/api/v1/arbeitsplanung/lose": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "offen",
+                "bestellt",
+                "versendet",
+                "zurueck",
+                "storniert"
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "lieferantId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungLose"
+      },
+      "post": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lieferantId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "prozess": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                  },
+                  "schrittIds": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "rueckErwartetAm": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "lieferantId",
+                  "prozess",
+                  "schrittIds"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postArbeitsplanungLose"
+      }
+    },
+    "/api/v1/arbeitsplanung/lose/export": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungLoseExport"
+      }
+    },
+    "/api/v1/arbeitsplanung/lose/{id}": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungLoseById"
+      }
+    },
+    "/api/v1/arbeitsplanung/lose/{id}/bestellen": {
+      "post": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "liefertermin": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "ekCentJeStueck": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "hinweis": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postArbeitsplanungLoseByIdBestellen"
+      }
+    },
+    "/api/v1/arbeitsplanung/lose/{id}/stornieren": {
+      "post": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "grund": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "grund"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postArbeitsplanungLoseByIdStornieren"
+      }
+    },
+    "/api/v1/arbeitsplanung/lose/{id}/versendet": {
+      "post": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postArbeitsplanungLoseByIdVersendet"
+      }
+    },
+    "/api/v1/arbeitsplanung/lose/{id}/zurueck": {
+      "post": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "wareneingang": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postArbeitsplanungLoseByIdZurueck"
+      }
+    },
+    "/api/v1/arbeitsplanung/maschinenprofile": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungMaschinenprofile"
+      }
+    },
+    "/api/v1/arbeitsplanung/maschinenprofile/{maschineId}": {
+      "put": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "prozesse": {
+                    "maxItems": 40,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                    }
+                  },
+                  "hinweis": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  "aktiv": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "aenderungsgrund": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "prozesse"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "maschineId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putArbeitsplanungMaschinenprofileByMaschineId"
+      }
+    },
+    "/api/v1/arbeitsplanung/maschinenprofile/{maschineId}/versionen": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "maschineId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungMaschinenprofileByMaschineIdVersionen"
+      }
+    },
+    "/api/v1/arbeitsplanung/plan": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "in": "query",
+            "name": "von",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "in": "query",
+            "name": "bis",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "maschineId",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungPlan"
+      }
+    },
+    "/api/v1/arbeitsplanung/plan/export": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "in": "query",
+            "name": "von",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "in": "query",
+            "name": "bis",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "maschineId",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "csv",
+              "type": "string",
+              "enum": [
+                "csv",
+                "pdf"
+              ]
+            },
+            "in": "query",
+            "name": "format",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungPlanExport"
+      }
+    },
+    "/api/v1/arbeitsplanung/reihenfolge": {
+      "put": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "maschineId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "planDatum": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "schrittIds": {
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  }
+                },
+                "required": [
+                  "maschineId",
+                  "planDatum",
+                  "schrittIds"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putArbeitsplanungReihenfolge"
+      }
+    },
+    "/api/v1/arbeitsplanung/reihenfolge/vorschlag": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "maschineId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "in": "query",
+            "name": "datum",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungReihenfolgeVorschlag"
+      }
+    },
+    "/api/v1/arbeitsplanung/routen": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,39}$"
+            },
+            "in": "query",
+            "name": "modul",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungRouten"
+      },
+      "post": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "daten": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9_.-]{1,59}$"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 80
+                      },
+                      "produktgruppen": {
+                        "nullable": true,
+                        "maxItems": 30,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9][a-z0-9_.-]{1,59}$"
+                        }
+                      },
+                      "schritte": {
+                        "minItems": 1,
+                        "maxItems": 30,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "prozess": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                            },
+                            "maschineId": {
+                              "nullable": true,
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "extern": {
+                              "type": "boolean"
+                            },
+                            "bezeichnung": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 80
+                            }
+                          },
+                          "required": [
+                            "prozess",
+                            "maschineId"
+                          ]
+                        }
+                      },
+                      "aktiv": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "name",
+                      "produktgruppen",
+                      "schritte",
+                      "aktiv"
+                    ]
+                  },
+                  "modul": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                  },
+                  "aktiv": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "aenderungsgrund": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "daten"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postArbeitsplanungRouten"
+      }
+    },
+    "/api/v1/arbeitsplanung/routen/export": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungRoutenExport"
+      }
+    },
+    "/api/v1/arbeitsplanung/routen/{schluessel}/versionen": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 60
+            },
+            "in": "path",
+            "name": "schluessel",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungRoutenBySchluesselVersionen"
+      }
+    },
+    "/api/v1/arbeitsplanung/schritte/{id}": {
+      "patch": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "maschineId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "planDatum": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "planReihenfolge": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  },
+                  "sollMinuten": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "patchArbeitsplanungSchritteById"
+      }
+    },
+    "/api/v1/arbeitsplanung/schritte/{id}/vorschlag": {
+      "get": {
+        "tags": [
+          "Arbeitsplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsplanungSchritteByIdVorschlag"
       }
     },
     "/api/v1/articles": {
@@ -9567,7 +10510,8 @@
                 "geraet",
                 "maschine",
                 "werkzeug",
-                "sonstiges"
+                "sonstiges",
+                "ladungstraeger"
               ]
             },
             "in": "query",
@@ -9737,7 +10681,8 @@
                       "geraet",
                       "maschine",
                       "werkzeug",
-                      "sonstiges"
+                      "sonstiges",
+                      "ladungstraeger"
                     ]
                   },
                   "produktbezeichnung": {
@@ -11314,7 +12259,8 @@
                       "geraet",
                       "maschine",
                       "werkzeug",
-                      "sonstiges"
+                      "sonstiges",
+                      "ladungstraeger"
                     ]
                   },
                   "name": {
@@ -11378,7 +12324,8 @@
                       "geraet",
                       "maschine",
                       "werkzeug",
-                      "sonstiges"
+                      "sonstiges",
+                      "ladungstraeger"
                     ]
                   },
                   "name": {
@@ -11510,7 +12457,8 @@
                         "geraet",
                         "maschine",
                         "werkzeug",
-                        "sonstiges"
+                        "sonstiges",
+                        "ladungstraeger"
                       ]
                     }
                   },
@@ -11580,7 +12528,8 @@
                         "geraet",
                         "maschine",
                         "werkzeug",
-                        "sonstiges"
+                        "sonstiges",
+                        "ladungstraeger"
                       ]
                     }
                   },
@@ -12138,7 +13087,8 @@
                       "geraet",
                       "maschine",
                       "werkzeug",
-                      "sonstiges"
+                      "sonstiges",
+                      "ladungstraeger"
                     ]
                   },
                   "produktbezeichnung": {
@@ -21140,6 +22090,15 @@
                     },
                     "schadenfall": {
                       "type": "boolean"
+                    },
+                    "reklamation": {
+                      "type": "boolean"
+                    },
+                    "einsatz": {
+                      "type": "boolean"
+                    },
+                    "betriebsmittel": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
@@ -24995,6 +25954,84 @@
                                             "type": "string",
                                             "enum": [
                                               "zuschnittlauf"
+                                            ]
+                                          },
+                                          "id": {
+                                            "type": "string",
+                                            "format": "uuid",
+                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                          }
+                                        },
+                                        "required": [
+                                          "typ",
+                                          "id"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "typ": {
+                                            "type": "string",
+                                            "enum": [
+                                              "fertigungsteil"
+                                            ]
+                                          },
+                                          "ids": {
+                                            "minItems": 1,
+                                            "maxItems": 200,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "format": "uuid",
+                                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                            }
+                                          },
+                                          "ereignis": {
+                                            "default": "teil",
+                                            "type": "string",
+                                            "enum": [
+                                              "teil",
+                                              "station"
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "typ",
+                                          "ids"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "typ": {
+                                            "type": "string",
+                                            "enum": [
+                                              "ladungstraeger"
+                                            ]
+                                          },
+                                          "ids": {
+                                            "minItems": 1,
+                                            "maxItems": 200,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "format": "uuid",
+                                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "typ",
+                                          "ids"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "typ": {
+                                            "type": "string",
+                                            "enum": [
+                                              "lieferschein"
                                             ]
                                           },
                                           "id": {
@@ -30968,6 +32005,84 @@
                               "typ",
                               "id"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "typ": {
+                                "type": "string",
+                                "enum": [
+                                  "fertigungsteil"
+                                ]
+                              },
+                              "ids": {
+                                "minItems": 1,
+                                "maxItems": 200,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                }
+                              },
+                              "ereignis": {
+                                "default": "teil",
+                                "type": "string",
+                                "enum": [
+                                  "teil",
+                                  "station"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "typ",
+                              "ids"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "typ": {
+                                "type": "string",
+                                "enum": [
+                                  "ladungstraeger"
+                                ]
+                              },
+                              "ids": {
+                                "minItems": 1,
+                                "maxItems": 200,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                }
+                              }
+                            },
+                            "required": [
+                              "typ",
+                              "ids"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "typ": {
+                                "type": "string",
+                                "enum": [
+                                  "lieferschein"
+                                ]
+                              },
+                              "id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              }
+                            },
+                            "required": [
+                              "typ",
+                              "id"
+                            ]
                           }
                         ]
                       },
@@ -31160,6 +32275,300 @@
                             "randObenMm",
                             "randLinksMm"
                           ]
+                        },
+                        "layout": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "elemente": {
+                              "maxItems": 40,
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "typ": {
+                                        "type": "string",
+                                        "enum": [
+                                          "feld"
+                                        ]
+                                      },
+                                      "feld": {
+                                        "type": "string",
+                                        "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                                      },
+                                      "beschriftung": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      },
+                                      "x": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 420
+                                      },
+                                      "y": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 420
+                                      },
+                                      "breite": {
+                                        "type": "number",
+                                        "minimum": 0.2,
+                                        "maximum": 420
+                                      },
+                                      "hoehe": {
+                                        "type": "number",
+                                        "minimum": 0.2,
+                                        "maximum": 420
+                                      },
+                                      "schriftPt": {
+                                        "default": 9,
+                                        "type": "number",
+                                        "minimum": 4,
+                                        "maximum": 72
+                                      },
+                                      "fett": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      },
+                                      "ausrichtung": {
+                                        "default": "L",
+                                        "type": "string",
+                                        "enum": [
+                                          "L",
+                                          "C",
+                                          "R"
+                                        ]
+                                      },
+                                      "zeilen": {
+                                        "default": 1,
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 10
+                                      }
+                                    },
+                                    "required": [
+                                      "typ",
+                                      "feld",
+                                      "x",
+                                      "y",
+                                      "breite",
+                                      "hoehe"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "typ": {
+                                        "type": "string",
+                                        "enum": [
+                                          "text"
+                                        ]
+                                      },
+                                      "text": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 120
+                                      },
+                                      "x": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 420
+                                      },
+                                      "y": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 420
+                                      },
+                                      "breite": {
+                                        "type": "number",
+                                        "minimum": 0.2,
+                                        "maximum": 420
+                                      },
+                                      "hoehe": {
+                                        "type": "number",
+                                        "minimum": 0.2,
+                                        "maximum": 420
+                                      },
+                                      "schriftPt": {
+                                        "default": 9,
+                                        "type": "number",
+                                        "minimum": 4,
+                                        "maximum": 72
+                                      },
+                                      "fett": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      },
+                                      "ausrichtung": {
+                                        "default": "L",
+                                        "type": "string",
+                                        "enum": [
+                                          "L",
+                                          "C",
+                                          "R"
+                                        ]
+                                      },
+                                      "zeilen": {
+                                        "default": 1,
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 10
+                                      }
+                                    },
+                                    "required": [
+                                      "typ",
+                                      "text",
+                                      "x",
+                                      "y",
+                                      "breite",
+                                      "hoehe"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "typ": {
+                                        "type": "string",
+                                        "enum": [
+                                          "code"
+                                        ]
+                                      },
+                                      "code": {
+                                        "type": "string",
+                                        "enum": [
+                                          "qr",
+                                          "code128"
+                                        ]
+                                      },
+                                      "inhalt": {
+                                        "default": "verweis",
+                                        "type": "string",
+                                        "enum": [
+                                          "verweis",
+                                          "kennung"
+                                        ]
+                                      },
+                                      "x": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 420
+                                      },
+                                      "y": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 420
+                                      },
+                                      "breite": {
+                                        "type": "number",
+                                        "minimum": 0.2,
+                                        "maximum": 420
+                                      },
+                                      "hoehe": {
+                                        "type": "number",
+                                        "minimum": 0.2,
+                                        "maximum": 420
+                                      }
+                                    },
+                                    "required": [
+                                      "typ",
+                                      "code",
+                                      "x",
+                                      "y",
+                                      "breite",
+                                      "hoehe"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "typ": {
+                                        "type": "string",
+                                        "enum": [
+                                          "linie"
+                                        ]
+                                      },
+                                      "x": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 420
+                                      },
+                                      "y": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 420
+                                      },
+                                      "breite": {
+                                        "type": "number",
+                                        "minimum": 0.2,
+                                        "maximum": 420
+                                      },
+                                      "hoehe": {
+                                        "type": "number",
+                                        "minimum": 0.2,
+                                        "maximum": 420
+                                      }
+                                    },
+                                    "required": [
+                                      "typ",
+                                      "x",
+                                      "y",
+                                      "breite",
+                                      "hoehe"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "typ": {
+                                        "type": "string",
+                                        "enum": [
+                                          "rahmen"
+                                        ]
+                                      },
+                                      "staerkeMm": {
+                                        "default": 0.3,
+                                        "type": "number",
+                                        "minimum": 0.1,
+                                        "maximum": 5
+                                      },
+                                      "x": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 420
+                                      },
+                                      "y": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 420
+                                      },
+                                      "breite": {
+                                        "type": "number",
+                                        "minimum": 0.2,
+                                        "maximum": 420
+                                      },
+                                      "hoehe": {
+                                        "type": "number",
+                                        "minimum": 0.2,
+                                        "maximum": 420
+                                      }
+                                    },
+                                    "required": [
+                                      "typ",
+                                      "x",
+                                      "y",
+                                      "breite",
+                                      "hoehe"
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "elemente"
+                          ]
                         }
                       },
                       "required": [
@@ -31191,6 +32600,520 @@
           }
         },
         "operationId": "putEtikettenVorlagen"
+      }
+    },
+    "/api/v1/etiketten/vorlagen/export": {
+      "get": {
+        "tags": [
+          "Etiketten"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getEtikettenVorlagenExport"
+      }
+    },
+    "/api/v1/etiketten/vorlagen/import": {
+      "post": {
+        "tags": [
+          "Etiketten"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "daten": {},
+                  "modus": {
+                    "default": "ergaenzen",
+                    "type": "string",
+                    "enum": [
+                      "ergaenzen",
+                      "ersetzen"
+                    ]
+                  },
+                  "nurPruefen": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "daten"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postEtikettenVorlagenImport"
+      }
+    },
+    "/api/v1/etiketten/vorlagen/vorschau": {
+      "post": {
+        "tags": [
+          "Etiketten"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vorlage": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_-]{2,40}$"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 80
+                      },
+                      "breiteMm": {
+                        "type": "number",
+                        "minimum": 20,
+                        "maximum": 210
+                      },
+                      "hoeheMm": {
+                        "type": "number",
+                        "minimum": 15,
+                        "maximum": 297
+                      },
+                      "randMm": {
+                        "default": 2,
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 15
+                      },
+                      "code": {
+                        "default": "qr",
+                        "type": "string",
+                        "enum": [
+                          "qr",
+                          "code128",
+                          "ean"
+                        ]
+                      },
+                      "bogen": {
+                        "default": null,
+                        "nullable": true,
+                        "type": "object",
+                        "properties": {
+                          "seiteBreiteMm": {
+                            "type": "number",
+                            "minimum": 50,
+                            "maximum": 420
+                          },
+                          "seiteHoeheMm": {
+                            "type": "number",
+                            "minimum": 50,
+                            "maximum": 420
+                          },
+                          "spalten": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 10
+                          },
+                          "zeilen": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 30
+                          },
+                          "randObenMm": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 50
+                          },
+                          "randLinksMm": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 50
+                          },
+                          "abstandXMm": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 30
+                          },
+                          "abstandYMm": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 30
+                          }
+                        },
+                        "required": [
+                          "seiteBreiteMm",
+                          "seiteHoeheMm",
+                          "spalten",
+                          "zeilen",
+                          "randObenMm",
+                          "randLinksMm"
+                        ]
+                      },
+                      "layout": {
+                        "nullable": true,
+                        "type": "object",
+                        "properties": {
+                          "elemente": {
+                            "maxItems": 40,
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "typ": {
+                                      "type": "string",
+                                      "enum": [
+                                        "feld"
+                                      ]
+                                    },
+                                    "feld": {
+                                      "type": "string",
+                                      "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                                    },
+                                    "beschriftung": {
+                                      "default": false,
+                                      "type": "boolean"
+                                    },
+                                    "x": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 420
+                                    },
+                                    "y": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 420
+                                    },
+                                    "breite": {
+                                      "type": "number",
+                                      "minimum": 0.2,
+                                      "maximum": 420
+                                    },
+                                    "hoehe": {
+                                      "type": "number",
+                                      "minimum": 0.2,
+                                      "maximum": 420
+                                    },
+                                    "schriftPt": {
+                                      "default": 9,
+                                      "type": "number",
+                                      "minimum": 4,
+                                      "maximum": 72
+                                    },
+                                    "fett": {
+                                      "default": false,
+                                      "type": "boolean"
+                                    },
+                                    "ausrichtung": {
+                                      "default": "L",
+                                      "type": "string",
+                                      "enum": [
+                                        "L",
+                                        "C",
+                                        "R"
+                                      ]
+                                    },
+                                    "zeilen": {
+                                      "default": 1,
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 10
+                                    }
+                                  },
+                                  "required": [
+                                    "typ",
+                                    "feld",
+                                    "x",
+                                    "y",
+                                    "breite",
+                                    "hoehe"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "typ": {
+                                      "type": "string",
+                                      "enum": [
+                                        "text"
+                                      ]
+                                    },
+                                    "text": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 120
+                                    },
+                                    "x": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 420
+                                    },
+                                    "y": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 420
+                                    },
+                                    "breite": {
+                                      "type": "number",
+                                      "minimum": 0.2,
+                                      "maximum": 420
+                                    },
+                                    "hoehe": {
+                                      "type": "number",
+                                      "minimum": 0.2,
+                                      "maximum": 420
+                                    },
+                                    "schriftPt": {
+                                      "default": 9,
+                                      "type": "number",
+                                      "minimum": 4,
+                                      "maximum": 72
+                                    },
+                                    "fett": {
+                                      "default": false,
+                                      "type": "boolean"
+                                    },
+                                    "ausrichtung": {
+                                      "default": "L",
+                                      "type": "string",
+                                      "enum": [
+                                        "L",
+                                        "C",
+                                        "R"
+                                      ]
+                                    },
+                                    "zeilen": {
+                                      "default": 1,
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 10
+                                    }
+                                  },
+                                  "required": [
+                                    "typ",
+                                    "text",
+                                    "x",
+                                    "y",
+                                    "breite",
+                                    "hoehe"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "typ": {
+                                      "type": "string",
+                                      "enum": [
+                                        "code"
+                                      ]
+                                    },
+                                    "code": {
+                                      "type": "string",
+                                      "enum": [
+                                        "qr",
+                                        "code128"
+                                      ]
+                                    },
+                                    "inhalt": {
+                                      "default": "verweis",
+                                      "type": "string",
+                                      "enum": [
+                                        "verweis",
+                                        "kennung"
+                                      ]
+                                    },
+                                    "x": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 420
+                                    },
+                                    "y": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 420
+                                    },
+                                    "breite": {
+                                      "type": "number",
+                                      "minimum": 0.2,
+                                      "maximum": 420
+                                    },
+                                    "hoehe": {
+                                      "type": "number",
+                                      "minimum": 0.2,
+                                      "maximum": 420
+                                    }
+                                  },
+                                  "required": [
+                                    "typ",
+                                    "code",
+                                    "x",
+                                    "y",
+                                    "breite",
+                                    "hoehe"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "typ": {
+                                      "type": "string",
+                                      "enum": [
+                                        "linie"
+                                      ]
+                                    },
+                                    "x": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 420
+                                    },
+                                    "y": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 420
+                                    },
+                                    "breite": {
+                                      "type": "number",
+                                      "minimum": 0.2,
+                                      "maximum": 420
+                                    },
+                                    "hoehe": {
+                                      "type": "number",
+                                      "minimum": 0.2,
+                                      "maximum": 420
+                                    }
+                                  },
+                                  "required": [
+                                    "typ",
+                                    "x",
+                                    "y",
+                                    "breite",
+                                    "hoehe"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "typ": {
+                                      "type": "string",
+                                      "enum": [
+                                        "rahmen"
+                                      ]
+                                    },
+                                    "staerkeMm": {
+                                      "default": 0.3,
+                                      "type": "number",
+                                      "minimum": 0.1,
+                                      "maximum": 5
+                                    },
+                                    "x": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 420
+                                    },
+                                    "y": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 420
+                                    },
+                                    "breite": {
+                                      "type": "number",
+                                      "minimum": 0.2,
+                                      "maximum": 420
+                                    },
+                                    "hoehe": {
+                                      "type": "number",
+                                      "minimum": 0.2,
+                                      "maximum": 420
+                                    }
+                                  },
+                                  "required": [
+                                    "typ",
+                                    "x",
+                                    "y",
+                                    "breite",
+                                    "hoehe"
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "elemente"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "name",
+                      "breiteMm",
+                      "hoeheMm"
+                    ]
+                  },
+                  "art": {
+                    "default": "artikel",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                  },
+                  "format": {
+                    "default": "pdf",
+                    "type": "string",
+                    "enum": [
+                      "pdf",
+                      "zpl"
+                    ]
+                  },
+                  "dpi": {
+                    "default": 203,
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "enum": [
+                          203
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          300
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          600
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "vorlage"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postEtikettenVorlagenVorschau"
       }
     },
     "/api/v1/faktura/auftraege/{id}/abrechnungsstand": {
@@ -32377,6 +34300,516 @@
           }
         },
         "operationId": "postFehlermeldungenByIdGelesen"
+      }
+    },
+    "/api/v1/fertigungsverfolgung/auftraege/{id}": {
+      "get": {
+        "tags": [
+          "Fertigungsverfolgung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFertigungsverfolgungAuftraegeById"
+      }
+    },
+    "/api/v1/fertigungsverfolgung/auftraege/{id}/teile": {
+      "post": {
+        "tags": [
+          "Fertigungsverfolgung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postFertigungsverfolgungAuftraegeByIdTeile"
+      }
+    },
+    "/api/v1/fertigungsverfolgung/code": {
+      "get": {
+        "tags": [
+          "Fertigungsverfolgung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "in": "query",
+            "name": "code",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFertigungsverfolgungCode"
+      }
+    },
+    "/api/v1/fertigungsverfolgung/export": {
+      "get": {
+        "tags": [
+          "Fertigungsverfolgung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "offen",
+                "in_arbeit",
+                "fertig",
+                "bruch",
+                "storniert",
+                "aktiv",
+                "alle"
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "auftragId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 80
+            },
+            "in": "query",
+            "name": "station",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ja"
+              ]
+            },
+            "in": "query",
+            "name": "verzoegert",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "teile",
+              "type": "string",
+              "enum": [
+                "teile",
+                "rueckmeldungen"
+              ]
+            },
+            "in": "query",
+            "name": "art",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFertigungsverfolgungExport"
+      }
+    },
+    "/api/v1/fertigungsverfolgung/meine-rueckmeldungen/export": {
+      "get": {
+        "tags": [
+          "Fertigungsverfolgung"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFertigungsverfolgungMeineRueckmeldungenExport"
+      }
+    },
+    "/api/v1/fertigungsverfolgung/monitor": {
+      "get": {
+        "tags": [
+          "Fertigungsverfolgung"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFertigungsverfolgungMonitor"
+      }
+    },
+    "/api/v1/fertigungsverfolgung/personen/{id}/rueckmeldungen/export": {
+      "get": {
+        "tags": [
+          "Fertigungsverfolgung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFertigungsverfolgungPersonenByIdRueckmeldungenExport"
+      }
+    },
+    "/api/v1/fertigungsverfolgung/rueckmeldungen": {
+      "post": {
+        "tags": [
+          "Fertigungsverfolgung"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "teilId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "art": {
+                    "type": "string",
+                    "enum": [
+                      "start",
+                      "fertig",
+                      "bruch",
+                      "ausschuss",
+                      "zurueck",
+                      "notiz"
+                    ]
+                  },
+                  "station": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 200
+                  },
+                  "stationSchluessel": {
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 80
+                  },
+                  "quelle": {
+                    "default": "hand",
+                    "type": "string",
+                    "enum": [
+                      "kamera",
+                      "scanner",
+                      "hand",
+                      "gateway"
+                    ]
+                  },
+                  "clientUuid": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{8,64}$"
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "bruch": {
+                    "default": {
+                      "nachfertigung": true,
+                      "kalkulationKopieren": true
+                    },
+                    "type": "object",
+                    "properties": {
+                      "fehlerart": {
+                        "nullable": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "nachfertigung": {
+                        "default": true,
+                        "type": "boolean"
+                      },
+                      "kalkulationKopieren": {
+                        "default": true,
+                        "type": "boolean"
+                      },
+                      "bruchstueck": {
+                        "nullable": true,
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "art": {
+                                "type": "string",
+                                "enum": [
+                                  "rest"
+                                ]
+                              },
+                              "laenge": {
+                                "type": "number",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 100000
+                              },
+                              "breite": {
+                                "type": "number",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 100000
+                              },
+                              "lagerort": {
+                                "nullable": true,
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 40
+                              },
+                              "gestell": {
+                                "nullable": true,
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 60
+                              },
+                              "artikelId": {
+                                "nullable": true,
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              }
+                            },
+                            "required": [
+                              "art",
+                              "laenge",
+                              "breite"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "art": {
+                                "type": "string",
+                                "enum": [
+                                  "entsorgung"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "art"
+                            ]
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "art",
+                  "clientUuid"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postFertigungsverfolgungRueckmeldungen"
+      }
+    },
+    "/api/v1/fertigungsverfolgung/stationen": {
+      "get": {
+        "tags": [
+          "Fertigungsverfolgung"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFertigungsverfolgungStationen"
+      }
+    },
+    "/api/v1/fertigungsverfolgung/teile": {
+      "get": {
+        "tags": [
+          "Fertigungsverfolgung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "offen",
+                "in_arbeit",
+                "fertig",
+                "bruch",
+                "storniert",
+                "aktiv",
+                "alle"
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "auftragId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 80
+            },
+            "in": "query",
+            "name": "station",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ja"
+              ]
+            },
+            "in": "query",
+            "name": "verzoegert",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "in": "query",
+            "name": "proSeite",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFertigungsverfolgungTeile"
+      }
+    },
+    "/api/v1/fertigungsverfolgung/teile/{id}": {
+      "get": {
+        "tags": [
+          "Fertigungsverfolgung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFertigungsverfolgungTeileById"
       }
     },
     "/api/v1/fuehrerschein/auswahl/personen": {
@@ -38185,6 +40618,1382 @@
           }
         },
         "operationId": "postKundenpreiseByIdBeenden"
+      }
+    },
+    "/api/v1/ladungstraeger": {
+      "get": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "a_bock",
+                "l_bock",
+                "kistengestell",
+                "palette",
+                "trommel",
+                "sonstiges"
+              ]
+            },
+            "in": "query",
+            "name": "typ",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "eigen",
+                "fremd"
+              ]
+            },
+            "in": "query",
+            "name": "eigentum",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "lager",
+                "beim_kunden",
+                "abholbereit",
+                "beim_lieferanten",
+                "unterwegs",
+                "zurueckgegeben"
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bald",
+                "ueberfaellig",
+                "faellig"
+              ]
+            },
+            "in": "query",
+            "name": "frist",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "standortId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "kundeId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "lieferantId",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 1,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "in": "query",
+            "name": "seite",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "in": "query",
+            "name": "proSeite",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLadungstraeger"
+      },
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "produktbezeichnung": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "inventarnummer": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "etikettennummer": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "typ": {
+                    "type": "string",
+                    "enum": [
+                      "a_bock",
+                      "l_bock",
+                      "kistengestell",
+                      "palette",
+                      "trommel",
+                      "sonstiges"
+                    ]
+                  },
+                  "eigentum": {
+                    "default": "eigen",
+                    "type": "string",
+                    "enum": [
+                      "eigen",
+                      "fremd"
+                    ]
+                  },
+                  "lieferantId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "fremdnummer": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "plaetze": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  },
+                  "tragkraftKg": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  },
+                  "pfandCent": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "mieteCentTag": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "mietfreiTage": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3650
+                  },
+                  "gebuehrCentTag": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "standortId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "produktbezeichnung",
+                  "typ"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraeger"
+      }
+    },
+    "/api/v1/ladungstraeger/abholmeldung.pdf": {
+      "get": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "lieferantId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLadungstraegerAbholmeldungPdf"
+      }
+    },
+    "/api/v1/ladungstraeger/belegung": {
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "aktion": {
+                    "type": "string",
+                    "enum": [
+                      "aufladen",
+                      "abladen"
+                    ]
+                  },
+                  "traeger": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "teile": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    }
+                  },
+                  "platz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "standortId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "quelle": {
+                    "default": "scan",
+                    "type": "string",
+                    "enum": [
+                      "scan",
+                      "hand"
+                    ]
+                  },
+                  "clientUuid": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "aktion",
+                  "teile"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraegerBelegung"
+      }
+    },
+    "/api/v1/ladungstraeger/eingang": {
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lieferantId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "wareneingangId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "datum": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "fristBis": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "gebuehrCentTag": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "standortId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "gestelle": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "fremdnummer": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "typ": {
+                          "default": "sonstiges",
+                          "type": "string",
+                          "enum": [
+                            "a_bock",
+                            "l_bock",
+                            "kistengestell",
+                            "palette",
+                            "trommel",
+                            "sonstiges"
+                          ]
+                        },
+                        "plaetze": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10000
+                        }
+                      },
+                      "required": [
+                        "fremdnummer"
+                      ]
+                    }
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "clientUuid": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "lieferantId",
+                  "gestelle"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraegerEingang"
+      }
+    },
+    "/api/v1/ladungstraeger/export.csv": {
+      "get": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "a_bock",
+                "l_bock",
+                "kistengestell",
+                "palette",
+                "trommel",
+                "sonstiges"
+              ]
+            },
+            "in": "query",
+            "name": "typ",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "eigen",
+                "fremd"
+              ]
+            },
+            "in": "query",
+            "name": "eigentum",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "lager",
+                "beim_kunden",
+                "abholbereit",
+                "beim_lieferanten",
+                "unterwegs",
+                "zurueckgegeben"
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bald",
+                "ueberfaellig",
+                "faellig"
+              ]
+            },
+            "in": "query",
+            "name": "frist",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "standortId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "kundeId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "lieferantId",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "bestand",
+              "type": "string",
+              "enum": [
+                "bestand",
+                "bewegungen"
+              ]
+            },
+            "in": "query",
+            "name": "art",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "von",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "bis",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "id",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLadungstraegerExportCsv"
+      }
+    },
+    "/api/v1/ladungstraeger/inventur": {
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "standortId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "codes": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    }
+                  },
+                  "clientUuid": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "standortId",
+                  "codes"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraegerInventur"
+      }
+    },
+    "/api/v1/ladungstraeger/mahnung": {
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kundeId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "ids": {
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "kundeId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraegerMahnung"
+      }
+    },
+    "/api/v1/ladungstraeger/mahnung.pdf": {
+      "get": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "kundeId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLadungstraegerMahnungPdf"
+      }
+    },
+    "/api/v1/ladungstraeger/meine-buchungen/export": {
+      "get": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLadungstraegerMeineBuchungenExport"
+      }
+    },
+    "/api/v1/ladungstraeger/personen/{id}/export": {
+      "get": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLadungstraegerPersonenByIdExport"
+      }
+    },
+    "/api/v1/ladungstraeger/ruecklaeufe": {
+      "get": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 365
+            },
+            "in": "query",
+            "name": "horizontTage",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLadungstraegerRuecklaeufe"
+      }
+    },
+    "/api/v1/ladungstraeger/zaehler": {
+      "get": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLadungstraegerZaehler"
+      }
+    },
+    "/api/v1/ladungstraeger/{id}": {
+      "get": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLadungstraegerById"
+      },
+      "put": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "typ": {
+                    "type": "string",
+                    "enum": [
+                      "a_bock",
+                      "l_bock",
+                      "kistengestell",
+                      "palette",
+                      "trommel",
+                      "sonstiges"
+                    ]
+                  },
+                  "fremdnummer": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "plaetze": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  },
+                  "tragkraftKg": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  },
+                  "pfandCent": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "mieteCentTag": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "mietfreiTage": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3650
+                  },
+                  "gebuehrCentTag": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "stand": {
+                    "type": "string",
+                    "maxLength": 40
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putLadungstraegerById"
+      }
+    },
+    "/api/v1/ladungstraeger/{id}/abholbereit": {
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "datum": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "clientUuid": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraegerByIdAbholbereit"
+      }
+    },
+    "/api/v1/ladungstraeger/{id}/abholung": {
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "datum": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "clientUuid": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraegerByIdAbholung"
+      }
+    },
+    "/api/v1/ladungstraeger/{id}/abrechnung": {
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "art": {
+                    "type": "string",
+                    "enum": [
+                      "pfand",
+                      "rueckgabe"
+                    ]
+                  },
+                  "ausgabeId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "ustSatz": {
+                    "default": 19,
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "enum": [
+                          19
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          7
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "art"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraegerByIdAbrechnung"
+      }
+    },
+    "/api/v1/ladungstraeger/{id}/ausgabe": {
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kundeId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "datum": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "fristBis": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "pfandCent": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "mieteCentTag": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "mietfreiTage": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3650
+                  },
+                  "lieferscheinId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "ortText": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "pfandBerechnen": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "clientUuid": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "kundeId",
+                  "fristBis"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraegerByIdAusgabe"
+      }
+    },
+    "/api/v1/ladungstraeger/{id}/rueckgabe": {
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "datum": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "standortId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "abrechnen": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "clientUuid": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraegerByIdRueckgabe"
+      }
+    },
+    "/api/v1/ladungstraeger/{id}/rueckversand": {
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "datum": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "clientUuid": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraegerByIdRueckversand"
+      }
+    },
+    "/api/v1/ladungstraeger/{id}/standort": {
+      "post": {
+        "tags": [
+          "Ladungsträger"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "standortId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "ortText": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "clientUuid": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLadungstraegerByIdStandort"
       }
     },
     "/api/v1/lager": {
@@ -50820,6 +54629,9 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 120
+                  },
+                  "portalSichtbar": {
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -51000,6 +54812,9 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 120
+                  },
+                  "portalSichtbar": {
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -51429,6 +55244,49 @@
           }
         },
         "operationId": "postReklamationenByIdNachfertigungenByNidStatus"
+      }
+    },
+    "/api/v1/reklamationen/{id}/portal": {
+      "put": {
+        "tags": [
+          "Reklamationen"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "portalSichtbar": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "portalSichtbar"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putReklamationenByIdPortal"
       }
     },
     "/api/v1/reklamationen/{id}/status": {
@@ -71010,6 +74868,9 @@
       "name": "Arbeitsaufträge"
     },
     {
+      "name": "Arbeitsplanung"
+    },
+    {
       "name": "Arbeitszeit"
     },
     {
@@ -71091,6 +74952,9 @@
       "name": "Fehlermeldungen"
     },
     {
+      "name": "Fertigungsverfolgung"
+    },
+    {
       "name": "Führerscheinkontrolle"
     },
     {
@@ -71128,6 +74992,9 @@
     },
     {
       "name": "Kundenpreise"
+    },
+    {
+      "name": "Ladungsträger"
     },
     {
       "name": "Lager"

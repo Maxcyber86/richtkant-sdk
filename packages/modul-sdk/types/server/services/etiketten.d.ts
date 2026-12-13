@@ -11,4 +11,5 @@ export interface Etikett {
     marke?: string | null;
     isTest: boolean;
     gtin?: string | null;
+    felder?: Record<string, string | null | undefined> | null;
 }

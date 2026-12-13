@@ -53,8 +53,8 @@ export declare function createDmsDocument(db: DbOrTx, store: FileStore, input: N
     mitarbeiterId: string | null;
     reklamationId: string | null;
     betriebsmittelId: string | null;
-    dokumentDatum: string;
     einsatzId: string | null;
+    dokumentDatum: string;
     bestellungId: string | null;
     korrespondent: string | null;
     tags: string[];

@@ -84,6 +84,10 @@ export declare const ROUTES: {
     readonly schadenfaelle: "/schadenfaelle";
     readonly schadenfall: "/schadenfaelle/:id";
     readonly qualitaet: "/qualitaet";
+    readonly fertigungsverfolgung: "/fertigungsverfolgung";
+    readonly fertigungsteil: "/fertigungsverfolgung/teile/:id";
+    readonly produktionsmonitor: "/produktionsmonitor";
+    readonly arbeitsplanung: "/arbeitsplanung";
     readonly etiketten: "/etiketten";
     readonly zahlungseingaenge: "/finanzen/zahlungseingaenge";
     readonly kiImport: "/ki-import";
@@ -135,7 +139,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "produktion";
     readonly name: string;
-    readonly permissions: ["shopfloor.lesen", "shopfloor.steuern", "arbeitsauftraege.eigene", "arbeitsauftraege.adhoc", "arbeitsauftraege.planen"];
+    readonly permissions: ["shopfloor.lesen", "shopfloor.steuern", "arbeitsauftraege.eigene", "arbeitsauftraege.adhoc", "arbeitsauftraege.planen", "fertigung.planen", "fertigung.rueckmelden"];
 }, {
     readonly key: "projekte";
     readonly name: string;
@@ -470,6 +474,21 @@ export declare const FUNKTIONEN: readonly [{
     readonly admin: "Fachbereiche";
     readonly rang: 61;
 }, {
+    readonly key: "produktion.fertigungsrouten";
+    readonly modul: "produktion";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["einstellungen.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 61.1;
+}, {
     readonly key: "produktion.arbeitsauftraege";
     readonly modul: "produktion";
     readonly label: string;
@@ -491,6 +510,39 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["arbeitsauftraege.eigene", "arbeitsauftraege.adhoc"];
     readonly menue: true;
     readonly mobil: 1.5;
+}, {
+    readonly key: "produktion.arbeitsplanung";
+    readonly modul: "produktion";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "arbeitsplanung";
+    };
+    readonly permissions: ["fertigung.planen"];
+    readonly menue: true;
+}, {
+    readonly key: "produktion.fertigungsverfolgung";
+    readonly modul: "produktion";
+    readonly label: string;
+    readonly titel: string;
+    readonly short: string;
+    readonly ziel: {
+        readonly route: "fertigungsverfolgung";
+    };
+    readonly permissions: ["shopfloor.lesen"];
+    readonly menue: true;
+    readonly mobil: 10.5;
+}, {
+    readonly key: "produktion.produktionsmonitor";
+    readonly modul: "produktion";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "produktionsmonitor";
+    };
+    readonly permissions: ["shopfloor.lesen"];
+    readonly menue: true;
+    readonly unter: "produktion.fertigungsverfolgung";
 }, {
     readonly key: "projekte.projekte";
     readonly modul: "projekte";
@@ -2330,6 +2382,18 @@ export declare const ENTITAETEN: {
         readonly funktion: "projekte.schadenfaelle";
         readonly pfad: (id: string, q?: Query) => string;
     };
+    readonly fremdlos: {
+        readonly label: string;
+        readonly route: "arbeitsplanung";
+        readonly funktion: "produktion.arbeitsplanung";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
+    readonly fertigungsteil: {
+        readonly label: string;
+        readonly route: "fertigungsteil";
+        readonly funktion: "produktion.fertigungsverfolgung";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
     readonly portalreaktion: {
         readonly label: string;
         readonly route: "kundenportal";
@@ -2589,6 +2653,18 @@ export declare const NUMMERNKREISE: {
     readonly schadenfall: {
         readonly praefix: "SF";
         readonly sequenz: "schadenfall_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
+    };
+    readonly fertigungsteil: {
+        readonly praefix: "FT";
+        readonly sequenz: "fertigungsteil_nr_seq";
+        readonly stellen: 6;
+        readonly jahr: true;
+    };
+    readonly fremdlos: {
+        readonly praefix: "FL";
+        readonly sequenz: "fremdlos_nr_seq";
         readonly stellen: 5;
         readonly jahr: true;
     };
