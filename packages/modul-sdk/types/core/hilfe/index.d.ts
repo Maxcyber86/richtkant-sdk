@@ -1,5 +1,8 @@
 import { type HilfeThema } from './modell.js';
 export declare const HILFE: {
+    readonly "material.preislisten": HilfeThema;
+    readonly "material.nachweis_pflichten": HilfeThema;
+    readonly "vertrieb.auftraege.produktnachweise": HilfeThema;
     readonly "produktion.arbeitsplanung": HilfeThema;
     readonly "produktion.arbeitsplanung.fremdbearbeitung": HilfeThema;
     readonly "produktion.fertigungsrouten": HilfeThema;

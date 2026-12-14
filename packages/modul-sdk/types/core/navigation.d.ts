@@ -1867,6 +1867,36 @@ export declare const FUNKTIONEN: readonly [{
     readonly admin: "Fachbereiche";
     readonly rang: 63.66;
 }, {
+    readonly key: "material.preislisten";
+    readonly modul: "material";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["preise.ek", "preise.vk", "schadenfaelle.versicherung"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 57.26;
+}, {
+    readonly key: "material.nachweis_pflichten";
+    readonly modul: "material";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["einstellungen.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 57.27;
+}, {
     readonly key: "administration.vvt";
     readonly modul: "administration";
     readonly label: string;

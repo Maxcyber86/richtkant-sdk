@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.12 · Modulvertrag 2.11.0 · Stand 2026-12-12
+Richtkant ERP 0.17.13 · Modulvertrag 2.12.0 · Stand 2026-12-13
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -82,7 +82,7 @@ Web-Teil eines Moduls
 | `kunde.abschnitte` | `Record<string, never>` |
 | `artikel.formular` | `{ wert: unknown; setzen: (wert: unknown) => void; offen: boolean; gueltigMelden: (gueltig: boolean) => void; }` |
 | `fertigung.geometrie` | `{ daten: unknown; }` |
-| `beleg.positionsHinweis` | `{ positionen: readonly unknown[]; }` |
+| `beleg.positionsHinweis` | `{ positionen: readonly unknown[]; /** 0.17.13 (Vertrag 2.12.0, optional): Kunde des Belegs (Preisvorschläge) */ kundeId?: string \| null…` |
 | `beleg.quellenDialog` | `Record<string, never>` |
 | `kalkulationen.quelle` | `Record<string, never>` |
 | `aa.quelleDetail` | `{ aa: unknown; }` |

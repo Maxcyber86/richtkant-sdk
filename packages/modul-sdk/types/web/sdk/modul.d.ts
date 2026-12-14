@@ -28,6 +28,14 @@ export interface WebSlotProps {
     /** Hinweis unter den Positionen eines Belegs */
     'beleg.positionsHinweis': {
         positionen: readonly unknown[];
+        /** 0.17.13 (Vertrag 2.12.0, optional): Kunde des Belegs (Preisvorschläge) */
+        kundeId?: string | null;
+        /** 0.17.13 (Vertrag 2.12.0, optional): Belegdatum (Stichtag der Preisvorschläge) */
+        datum?: string | null;
+        /** 0.17.13 (Vertrag 2.12.0, optional): Positionen dürfen ergänzt werden (Entwurf, Schreibrecht) */
+        bearbeitbar?: boolean;
+        /** 0.17.13 (Vertrag 2.12.0, optional): Positionen an den Entwurf anhängen (gespeichert wird über den Beleg) */
+        hinzufuegen?: (positionen: readonly Record<string, unknown>[]) => void;
     };
     /** reserviert (Beleg › Kalkulationen übernehmen; heute generisch über KalkulationsQuelle.liste) */
     'beleg.quellenDialog': Record<string, never>;

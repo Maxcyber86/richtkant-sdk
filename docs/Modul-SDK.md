@@ -1,6 +1,6 @@
-# Modul-SDK und Modulvertrag 2.11.0
+# Modul-SDK und Modulvertrag 2.12.0
 
-Richtkant ERP 0.17.12 · Modulvertrag 2.11.0 · Stand 2026-12-12
+Richtkant ERP 0.17.13 · Modulvertrag 2.12.0 · Stand 2026-12-13
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Versionierter Vertrag zwischen Richtkant Core und Modulen: Versionierung, Abwärtskompatibilität und Deprecation, die vollständige
@@ -95,7 +95,7 @@ Alle Typen sind im SDK exportiert. Ein Beitrag zählt nur, solange sein Modul wi
 
 | Punkt | Typ | Aufrufstelle im Core |
 |---|---|---|
-| `positionstypen` | `PositionstypErweiterung` | Belege: EK je Stück, Position aus Kalkulation (`positionAusQuelle` liefert ab 2.7.0 eine `ModulPosition` mit dem eigenen `typ` des Moduls), Demo-Sperre, Angebotsbetreff; optional `kostenanteileJeStueck` – Lohnanteil des EK je Stück für den Kalkulationsstreifen (Rest Material, auf den EK begrenzt); ab 2.6.0 Typ `KostenanteileJeStueck` mit optional `materialCent`, `fremdleistungCent` (Summe der Cent-Anteile = `ekJeStueck`) und `fertigungMinuten` (Fertigungszeit je Stück außerhalb des EK, bewertet vom Core mit dem internen Stundensatz); beim Speichern an der Position festgehalten. |
+| `positionstypen` | `PositionstypErweiterung` | Belege: EK je Stück, Position aus Kalkulation (`positionAusQuelle` liefert ab 2.7.0 eine `ModulPosition` mit dem eigenen `typ` des Moduls), Demo-Sperre, Angebotsbetreff; optional `kostenanteileJeStueck` – Lohnanteil des EK je Stück für den Kalkulationsstreifen (Rest Material, auf den EK begrenzt); ab 2.6.0 Typ `KostenanteileJeStueck` mit optional `materialCent`, `fremdleistungCent` (Summe der Cent-Anteile = `ekJeStueck`) und `fertigungMinuten` (Fertigungszeit je Stück außerhalb des EK, bewertet vom Core mit dem internen Stundensatz); beim Speichern an der Position festgehalten. optional (2.12.0, 0.17.13, additiv) `artikelDerQuellen(db, quelleIds)` – Artikel des Produkts je Quelle mit Lieferant der Beschaffung (`null` = Lieferant des Artikels) für die Vererbung der Produktnachweise (Artikel, Lieferant, Wareneingang, Pflichtnachweise der Warengruppe); |
 | `bedarfsQuellen` | `BedarfsQuelle` | Einkauf, Bestellvorschlag, Material bestellen; 0.17.10 (Vertrag 2.9.0, optional) `bestellAnhaenge` – Anhänge der Bestellung an den Lieferanten |
 | `etikettenQuellen` | `EtikettenQuelle` | Etiketten zu Kalkulation bzw. Auftrag |
 | `aaQuellen` | `AaQuelle` | Arbeitsaufträge: Material, Maße, Schritte, Detail, Blatt, Zeichnung |

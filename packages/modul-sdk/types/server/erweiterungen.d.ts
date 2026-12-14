@@ -37,6 +37,10 @@ export interface PositionstypErweiterung {
     /** Betreff eines neuen Angebots aus Quellen dieses Typs (Standard des Core: 'Angebot') */
     angebotsBetreff?: string;
     kostenanteileJeStueck?(db: DbOrTx, quelleIds: readonly string[]): Promise<Map<string, KostenanteileJeStueck>>;
+    artikelDerQuellen?(db: DbOrTx, quelleIds: readonly string[]): Promise<Map<string, {
+        artikelId: string;
+        lieferantId: string | null;
+    }[]>>;
 }
 /**
  * Anfrage an `bestellAnhaenge` bzw. `bestellAnhangVerzeichnis`. 0.17.10: `revisionen` – je Quelle die bestellte Revision (aus der
