@@ -232,7 +232,8 @@ export declare function ConfirmDialog({ open, title, children, confirmLabel, onC
 }): import("react").JSX.Element;
 interface Toast {
     id: number;
-    tone: 'ok' | 'err';
+    /** 0.17.14 (Restpunkt 0.17.13): `warn` = Hinweis (z. B. abweichende Einheit), nicht rot wie ein Fehler */
+    tone: 'ok' | 'warn' | 'err';
     text: string;
     /** Anzahl gleicher Meldungen, die zusammengefasst wurden */
     anzahl: number;

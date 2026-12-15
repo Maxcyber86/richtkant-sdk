@@ -79,6 +79,10 @@ export declare const ROUTES: {
     readonly restmaterialDetail: "/restmaterial/:id";
     readonly zuschnitt: "/zuschnitt";
     readonly zuschnittLauf: "/zuschnitt/:id";
+    readonly leistungskalkulationen: "/leistungskalkulationen";
+    readonly leistungskalkulation: "/leistungskalkulationen/:id";
+    readonly stuecklisten: "/stuecklisten";
+    readonly stueckliste: "/stuecklisten/:id";
     readonly pruefprotokolle: "/pruefprotokolle";
     readonly pruefprotokoll: "/pruefprotokolle/:id";
     readonly schadenfaelle: "/schadenfaelle";
@@ -288,6 +292,17 @@ export declare const FUNKTIONEN: readonly [{
     readonly menue: true;
     readonly mobil: 8;
 }, {
+    readonly key: "vertrieb.leistungskalkulationen";
+    readonly modul: "vertrieb";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "leistungskalkulationen";
+    };
+    readonly permissions: ["kalkulation.ausfuehren"];
+    readonly menue: true;
+    readonly unter: "vertrieb.kalkulationen";
+}, {
     readonly key: "vertrieb.lieferscheine";
     readonly modul: "vertrieb";
     readonly label: string;
@@ -432,6 +447,16 @@ export declare const FUNKTIONEN: readonly [{
         readonly route: "zuschnitt";
     };
     readonly permissions: ["zuschnitt.optimieren"];
+    readonly menue: true;
+}, {
+    readonly key: "material.stuecklisten";
+    readonly modul: "material";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "stuecklisten";
+    };
+    readonly permissions: ["kalkulation.ausfuehren"];
     readonly menue: true;
 }, {
     readonly key: "material.artikelarten";
@@ -1897,6 +1922,36 @@ export declare const FUNKTIONEN: readonly [{
     readonly admin: "Fachbereiche";
     readonly rang: 57.27;
 }, {
+    readonly key: "vertrieb.leistungskatalog";
+    readonly modul: "vertrieb";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["einstellungen.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 57.28;
+}, {
+    readonly key: "vertrieb.kalkulationsschemata";
+    readonly modul: "vertrieb";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["einstellungen.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 57.29;
+}, {
     readonly key: "administration.vvt";
     readonly modul: "administration";
     readonly label: string;
@@ -2412,6 +2467,18 @@ export declare const ENTITAETEN: {
         readonly funktion: "projekte.schadenfaelle";
         readonly pfad: (id: string, q?: Query) => string;
     };
+    readonly leistungskalkulation: {
+        readonly label: string;
+        readonly route: "leistungskalkulation";
+        readonly funktion: "vertrieb.leistungskalkulationen";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
+    readonly stueckliste: {
+        readonly label: string;
+        readonly route: "stueckliste";
+        readonly funktion: "material.stuecklisten";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
     readonly fremdlos: {
         readonly label: string;
         readonly route: "arbeitsplanung";
@@ -2695,6 +2762,12 @@ export declare const NUMMERNKREISE: {
     readonly fremdlos: {
         readonly praefix: "FL";
         readonly sequenz: "fremdlos_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
+    };
+    readonly leistungskalkulation: {
+        readonly praefix: "LK";
+        readonly sequenz: "leistungskalkulation_nr_seq";
         readonly stellen: 5;
         readonly jahr: true;
     };
