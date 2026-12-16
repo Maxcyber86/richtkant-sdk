@@ -83,6 +83,8 @@ export declare const ROUTES: {
     readonly leistungskalkulation: "/leistungskalkulationen/:id";
     readonly stuecklisten: "/stuecklisten";
     readonly stueckliste: "/stuecklisten/:id";
+    readonly objekte: "/objekte";
+    readonly objekt: "/objekte/:id";
     readonly pruefprotokolle: "/pruefprotokolle";
     readonly pruefprotokoll: "/pruefprotokolle/:id";
     readonly schadenfaelle: "/schadenfaelle";
@@ -147,7 +149,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "projekte";
     readonly name: string;
-    readonly permissions: ["projekte.lesen", "projekte.planen", "einsaetze.lesen", "einsaetze.planen", "einsaetze.eigene", "reklamationen.lesen", "reklamationen.schreiben", "wartung.lesen", "wartung.schreiben", "nachkalkulation.lesen", "checklisten.verwalten", "checklisten.freigeben", "aufmass.formen", "schadenfaelle.lesen", "schadenfaelle.schreiben", "schadenfaelle.versicherung", "qualitaet.nachfertigung"];
+    readonly permissions: ["projekte.lesen", "projekte.planen", "einsaetze.lesen", "einsaetze.planen", "einsaetze.eigene", "reklamationen.lesen", "reklamationen.schreiben", "wartung.lesen", "wartung.schreiben", "nachkalkulation.lesen", "checklisten.verwalten", "checklisten.freigeben", "aufmass.formen", "schadenfaelle.lesen", "schadenfaelle.schreiben", "schadenfaelle.versicherung", "qualitaet.nachfertigung", "objekte.lesen", "objekte.schreiben", "objekte.melden"];
 }, {
     readonly key: "betriebsmittel";
     readonly name: string;
@@ -621,6 +623,17 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["reklamationen.lesen"];
     readonly menue: true;
     readonly mobil: 7;
+}, {
+    readonly key: "projekte.objekte";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "objekte";
+    };
+    readonly permissions: ["objekte.lesen"];
+    readonly menue: true;
+    readonly mobil: 5.5;
 }, {
     readonly key: "projekte.wartung";
     readonly modul: "projekte";
@@ -2431,6 +2444,12 @@ export declare const ENTITAETEN: {
         readonly funktion: "finanzen.mahnwesen";
         readonly pfad: (id: string, q?: Query) => string;
     };
+    readonly objekt: {
+        readonly label: string;
+        readonly route: "objekt";
+        readonly funktion: "projekte.objekte";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
     readonly wartungsvertrag: {
         readonly label: string;
         readonly route: "wartungsvertrag";
@@ -2770,6 +2789,12 @@ export declare const NUMMERNKREISE: {
         readonly sequenz: "leistungskalkulation_nr_seq";
         readonly stellen: 5;
         readonly jahr: true;
+    };
+    readonly objekt: {
+        readonly praefix: "OB";
+        readonly sequenz: "objekt_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: false;
     };
 };
 export type NummernkreisKey = keyof typeof NUMMERNKREISE;

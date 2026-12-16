@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.14 · Modulvertrag 2.13.0 · Stand 2026-12-15
+Richtkant ERP 0.17.15 · Modulvertrag 2.14.0 · Stand 2026-12-16
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -25,10 +25,12 @@ Server-Teil eines Moduls
 
 ## Server: Erweiterungspunkte (`ErweiterungsSatz`, Feld `erweiterungen`)
 
-Alle Beiträge eines Moduls
+
 
 | Feld | Pflicht | Typ | Beschreibung |
 |---|---|---|---|
+| `objektArten` | nein | `ObjektArtBeitrag[]` | – |
+| `aufmassAngaben` | nein | `AufmassAngabenBeitrag[]` | – |
 | `bearbeitungsarten` | nein | `BearbeitungsartBeitrag[]` | – |
 | `fertigungsteilQuellen` | nein | `FertigungsteilQuelle[]` | – |
 | `etikettenFelder` | nein | `EtikettenFeldBeitrag[]` | – |

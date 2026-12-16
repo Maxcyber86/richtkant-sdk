@@ -5,6 +5,7 @@ import type { FuellungsRechner } from '../core/modulsystem/fuellung.js';
 import type { KiGlossarEintrag } from '../core/ki-glossar.js';
 import type { KostenanteileJeStueck } from '../core/kalkulationsstreifen.js';
 import type { PositionInput } from '../core/schemas2.js';
+import type { MerkmalDefinition, ObjektArtDefinition } from '../core/objekte.js';
 import type { DbOrTx } from './db/client.js';
 import type { Ctx } from './services/context.js';
 import type { Bedarf } from './services/einkauf.js';
@@ -768,7 +769,18 @@ export interface EtikettenFeldBeitrag {
     }[];
 }
 /** Alle Beiträge eines Moduls */
+export interface ObjektArtBeitrag {
+    modul: string;
+    arten(): ObjektArtDefinition[];
+}
+export interface AufmassAngabenBeitrag {
+    modul: string;
+    label: string;
+    felder(): MerkmalDefinition[];
+}
 export interface ErweiterungsSatz {
+    objektArten?: ObjektArtBeitrag[];
+    aufmassAngaben?: AufmassAngabenBeitrag[];
     bearbeitungsarten?: BearbeitungsartBeitrag[];
     fertigungsteilQuellen?: FertigungsteilQuelle[];
     etikettenFelder?: EtikettenFeldBeitrag[];

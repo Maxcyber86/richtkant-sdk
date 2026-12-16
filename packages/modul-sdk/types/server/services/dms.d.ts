@@ -26,6 +26,7 @@ export interface NewDmsDocument {
     bestellungId?: string | null;
     artikelId?: string | null;
     schadenfallId?: string | null;
+    objektId?: string | null;
     tags?: string[];
     notiz?: string | null;
     quelle: 'upload' | 'beleg' | 'email' | 'import' | 'system' | 'portal';
@@ -60,6 +61,7 @@ export declare function createDmsDocument(db: DbOrTx, store: FileStore, input: N
     tags: string[];
     vorschlagStatus: string | null;
     texterkennung: string | null;
+    objektId: string | null;
     createdAt: Date;
     updatedAt: Date;
     erechnung: Record<string, unknown> | null;

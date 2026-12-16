@@ -143,5 +143,8 @@ export declare const PERMISSIONS: {
     readonly 'qualitaet.nachfertigung': string;
     readonly 'fertigung.planen': string;
     readonly 'fertigung.rueckmelden': string;
+    readonly 'objekte.lesen': string;
+    readonly 'objekte.schreiben': string;
+    readonly 'objekte.melden': string;
 };
 export type Permission = keyof typeof PERMISSIONS;

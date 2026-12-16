@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.17.14",
+    "version": "0.17.15",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent."
   },
   "components": {
@@ -5769,6 +5769,19 @@
           }
         },
         "operationId": "putArticlesByIdMerkmale"
+      }
+    },
+    "/api/v1/aufmass/angaben": {
+      "get": {
+        "tags": [
+          "Einsatzplanung"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAufmassAngaben"
       }
     },
     "/api/v1/aufmass/formen": {
@@ -21589,6 +21602,16 @@
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
             },
             "in": "query",
+            "name": "objektId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
             "name": "projektId",
             "required": false
           },
@@ -26158,6 +26181,39 @@
                                           "typ",
                                           "id"
                                         ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "typ": {
+                                            "type": "string",
+                                            "enum": [
+                                              "objekt"
+                                            ]
+                                          },
+                                          "ids": {
+                                            "minItems": 1,
+                                            "maxItems": 200,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "format": "uuid",
+                                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                            }
+                                          },
+                                          "ereignis": {
+                                            "default": "element",
+                                            "type": "string",
+                                            "enum": [
+                                              "element",
+                                              "typenschild"
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "typ",
+                                          "ids"
+                                        ]
                                       }
                                     ]
                                   },
@@ -29237,6 +29293,46 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 500
+                  },
+                  "objektId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "angaben": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "modul": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_]{0,31}$"
+                      },
+                      "werte": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 500,
+                              "nullable": true
+                            },
+                            {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            {
+                              "type": "boolean",
+                              "nullable": true
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "modul",
+                      "werte"
+                    ]
                   }
                 },
                 "required": [
@@ -30772,6 +30868,46 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 500
+                  },
+                  "objektId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "angaben": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "modul": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_]{0,31}$"
+                      },
+                      "werte": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 500,
+                              "nullable": true
+                            },
+                            {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            {
+                              "type": "boolean",
+                              "nullable": true
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "modul",
+                      "werte"
+                    ]
                   }
                 },
                 "required": [
@@ -32196,6 +32332,39 @@
                             "required": [
                               "typ",
                               "id"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "typ": {
+                                "type": "string",
+                                "enum": [
+                                  "objekt"
+                                ]
+                              },
+                              "ids": {
+                                "minItems": 1,
+                                "maxItems": 200,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                }
+                              },
+                              "ereignis": {
+                                "default": "element",
+                                "type": "string",
+                                "enum": [
+                                  "element",
+                                  "typenschild"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "typ",
+                              "ids"
                             ]
                           }
                         ]
@@ -36846,7 +37015,6 @@
                     "type": "object",
                     "properties": {
                       "dubletten": {
-                        "default": "ueberspringen",
                         "type": "string",
                         "enum": [
                           "ueberspringen",
@@ -36855,7 +37023,6 @@
                         ]
                       },
                       "richtung": {
-                        "default": "einkauf",
                         "type": "string",
                         "enum": [
                           "einkauf",
@@ -36863,7 +37030,6 @@
                         ]
                       },
                       "demo": {
-                        "default": false,
                         "type": "boolean"
                       }
                     }
@@ -43627,6 +43793,27 @@
             "in": "query",
             "name": "limit",
             "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "leistung",
+                "paket"
+              ]
+            },
+            "in": "query",
+            "name": "art",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 3800
+            },
+            "in": "query",
+            "name": "ids",
+            "required": false
           }
         ],
         "responses": {
@@ -43670,6 +43857,258 @@
                           "format": "uuid",
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                         },
+                        "entwurf": {
+                          "type": "object",
+                          "properties": {
+                            "art": {
+                              "default": "leistung",
+                              "type": "string",
+                              "enum": [
+                                "leistung",
+                                "paket"
+                              ]
+                            },
+                            "nummer": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "kurztext": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            },
+                            "langtext": {
+                              "default": "",
+                              "type": "string",
+                              "maxLength": 8000
+                            },
+                            "einheit": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 20
+                            },
+                            "gruppe": {
+                              "default": "",
+                              "type": "string",
+                              "maxLength": 120
+                            },
+                            "zeitwerte": {
+                              "default": [],
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "lohngruppe": {
+                                    "type": "string",
+                                    "pattern": "^[a-z][a-z0-9_]{0,31}$"
+                                  },
+                                  "minuten": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  }
+                                },
+                                "required": [
+                                  "lohngruppe",
+                                  "minuten"
+                                ]
+                              }
+                            },
+                            "materialien": {
+                              "default": [],
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "artikelId": {
+                                    "default": null,
+                                    "nullable": true,
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                  },
+                                  "bezeichnung": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  },
+                                  "formel": {
+                                    "default": "1",
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  },
+                                  "einheit": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 20
+                                  },
+                                  "ekCent": {
+                                    "default": null,
+                                    "nullable": true,
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000000
+                                  },
+                                  "rohstoffKg": {
+                                    "default": null,
+                                    "nullable": true,
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  }
+                                },
+                                "required": [
+                                  "bezeichnung",
+                                  "einheit"
+                                ]
+                              }
+                            },
+                            "geraete": {
+                              "default": [],
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "bezeichnung": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  },
+                                  "formel": {
+                                    "default": "1",
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  },
+                                  "einheit": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 20
+                                  },
+                                  "kostenCent": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000000
+                                  }
+                                },
+                                "required": [
+                                  "bezeichnung",
+                                  "einheit",
+                                  "kostenCent"
+                                ]
+                              }
+                            },
+                            "fremdleistungen": {
+                              "default": [],
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "bezeichnung": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  },
+                                  "formel": {
+                                    "default": "1",
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  },
+                                  "einheit": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 20
+                                  },
+                                  "kostenCent": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000000
+                                  }
+                                },
+                                "required": [
+                                  "bezeichnung",
+                                  "einheit",
+                                  "kostenCent"
+                                ]
+                              }
+                            },
+                            "erschwernisse": {
+                              "default": [],
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "schluessel": {
+                                    "type": "string",
+                                    "pattern": "^[a-z][a-z0-9_]{0,31}$"
+                                  },
+                                  "bezeichnung": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                  },
+                                  "prozent": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 500
+                                  },
+                                  "wenn": {
+                                    "default": null,
+                                    "nullable": true,
+                                    "type": "string",
+                                    "pattern": "^[a-zäöüß_][a-zäöüß0-9_]{0,39}$"
+                                  }
+                                },
+                                "required": [
+                                  "schluessel",
+                                  "bezeichnung",
+                                  "prozent"
+                                ]
+                              }
+                            },
+                            "paketteile": {
+                              "default": [],
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "leistungId": {
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                  },
+                                  "formel": {
+                                    "default": "1",
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  }
+                                },
+                                "required": [
+                                  "leistungId"
+                                ]
+                              }
+                            },
+                            "aktiv": {
+                              "default": true,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "nummer",
+                            "kurztext",
+                            "einheit"
+                          ]
+                        },
                         "variablen": {
                           "default": {},
                           "type": "object",
@@ -43677,10 +44116,7 @@
                             "type": "number"
                           }
                         }
-                      },
-                      "required": [
-                        "leistungId"
-                      ]
+                      }
                     }
                   }
                 },
@@ -48446,6 +48882,122 @@
                             "art",
                             "daten"
                           ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "clientUuid": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "einsatzId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "erfasstAm": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            },
+                            "basisVersion": {
+                              "nullable": true,
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "element"
+                              ]
+                            },
+                            "daten": {
+                              "type": "object",
+                              "properties": {
+                                "objektId": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "art": {
+                                  "type": "string",
+                                  "enum": [
+                                    "abnahme",
+                                    "mangel",
+                                    "mangel_behoben",
+                                    "notiz"
+                                  ]
+                                },
+                                "text": {
+                                  "default": null,
+                                  "nullable": true,
+                                  "type": "string",
+                                  "maxLength": 4000
+                                },
+                                "status": {
+                                  "default": null,
+                                  "nullable": true,
+                                  "type": "string",
+                                  "enum": [
+                                    "montiert",
+                                    "abgenommen",
+                                    "geliefert",
+                                    null
+                                  ]
+                                },
+                                "mangelId": {
+                                  "default": null,
+                                  "nullable": true,
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "foto": {
+                                  "default": null,
+                                  "nullable": true,
+                                  "type": "object",
+                                  "properties": {
+                                    "dateiname": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 160
+                                    },
+                                    "mime": {
+                                      "type": "string",
+                                      "enum": [
+                                        "image/jpeg",
+                                        "image/png",
+                                        "image/webp"
+                                      ]
+                                    },
+                                    "inhalt": {
+                                      "type": "string",
+                                      "maxLength": 4194312
+                                    }
+                                  },
+                                  "required": [
+                                    "dateiname",
+                                    "mime",
+                                    "inhalt"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "objektId",
+                                "art"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "clientUuid",
+                            "einsatzId",
+                            "erfasstAm",
+                            "basisVersion",
+                            "art",
+                            "daten"
+                          ]
                         }
                       ]
                     }
@@ -49112,6 +49664,973 @@
           }
         },
         "operationId": "putNachweisPflichten"
+      }
+    },
+    "/api/v1/objekte": {
+      "get": {
+        "tags": [
+          "Objekte"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "kundeId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "projektId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "elternId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1",
+                "true"
+              ]
+            },
+            "in": "query",
+            "name": "wurzel",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,31}(\\.[a-z][a-z0-9_]{0,31})?$"
+            },
+            "in": "query",
+            "name": "art",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "geplant",
+                "angeboten",
+                "bestellt",
+                "gefertigt",
+                "verpackt",
+                "verladen",
+                "geliefert",
+                "montiert",
+                "abgenommen",
+                "gewartet",
+                "ausgebaut"
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "nach",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 200,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getObjekte"
+      },
+      "post": {
+        "tags": [
+          "Objekte"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kundeId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "projektId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "elternId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "art": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,31}(\\.[a-z][a-z0-9_]{0,31})?$"
+                  },
+                  "bezeichnung": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "positionsnummer": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "merkmale": {
+                    "default": {},
+                    "type": "object",
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 500,
+                          "nullable": true
+                        },
+                        {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        {
+                          "type": "boolean",
+                          "nullable": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": {
+                    "default": "geplant",
+                    "type": "string",
+                    "enum": [
+                      "geplant",
+                      "angeboten",
+                      "bestellt",
+                      "gefertigt",
+                      "verpackt",
+                      "verladen",
+                      "geliefert",
+                      "montiert",
+                      "abgenommen",
+                      "gewartet",
+                      "ausgebaut"
+                    ]
+                  },
+                  "reihenfolge": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "notiz": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "kundeId",
+                  "art",
+                  "bezeichnung"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postObjekte"
+      }
+    },
+    "/api/v1/objekte/arten": {
+      "get": {
+        "tags": [
+          "Objekte"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getObjekteArten"
+      }
+    },
+    "/api/v1/objekte/aus-beleg": {
+      "post": {
+        "tags": [
+          "Objekte"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "belegId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "elternId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "projektId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "positionIds": {
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  }
+                },
+                "required": [
+                  "belegId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postObjekteAusBeleg"
+      }
+    },
+    "/api/v1/objekte/buch": {
+      "get": {
+        "tags": [
+          "Objekte"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "kundeId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "projektId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,31}(\\.[a-z][a-z0-9_]{0,31})?$"
+            },
+            "in": "query",
+            "name": "art",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getObjekteBuch"
+      }
+    },
+    "/api/v1/objekte/einlesen": {
+      "post": {
+        "tags": [
+          "Objekte"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postObjekteEinlesen"
+      }
+    },
+    "/api/v1/objekte/export": {
+      "get": {
+        "tags": [
+          "Objekte"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "kundeId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "projektId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,31}(\\.[a-z][a-z0-9_]{0,31})?$"
+            },
+            "in": "query",
+            "name": "art",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "csv",
+              "type": "string",
+              "enum": [
+                "csv",
+                "json"
+              ]
+            },
+            "in": "query",
+            "name": "format",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "objekte",
+              "type": "string",
+              "enum": [
+                "objekte",
+                "lebenslauf"
+              ]
+            },
+            "in": "query",
+            "name": "inhalt",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getObjekteExport"
+      }
+    },
+    "/api/v1/objekte/scan/{code}": {
+      "get": {
+        "tags": [
+          "Objekte"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "in": "path",
+            "name": "code",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getObjekteScanByCode"
+      }
+    },
+    "/api/v1/objekte/status": {
+      "post": {
+        "tags": [
+          "Objekte"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "minItems": 1,
+                    "maxItems": 1000,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "geplant",
+                      "angeboten",
+                      "bestellt",
+                      "gefertigt",
+                      "verpackt",
+                      "verladen",
+                      "geliefert",
+                      "montiert",
+                      "abgenommen",
+                      "gewartet",
+                      "ausgebaut"
+                    ]
+                  },
+                  "bezugTyp": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "einsatz",
+                      "beleg",
+                      "scan",
+                      null
+                    ]
+                  },
+                  "bezugId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "ids",
+                  "status"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postObjekteStatus"
+      }
+    },
+    "/api/v1/objekte/{id}": {
+      "get": {
+        "tags": [
+          "Objekte"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getObjekteById"
+      },
+      "patch": {
+        "tags": [
+          "Objekte"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "bezeichnung": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "positionsnummer": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "elternId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "merkmale": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 500,
+                          "nullable": true
+                        },
+                        {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        {
+                          "type": "boolean",
+                          "nullable": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "geplant",
+                      "angeboten",
+                      "bestellt",
+                      "gefertigt",
+                      "verpackt",
+                      "verladen",
+                      "geliefert",
+                      "montiert",
+                      "abgenommen",
+                      "gewartet",
+                      "ausgebaut"
+                    ]
+                  },
+                  "reihenfolge": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "notiz": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "patchObjekteById"
+      },
+      "delete": {
+        "tags": [
+          "Objekte"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "deleteObjekteById"
+      }
+    },
+    "/api/v1/objekte/{id}/dokumente": {
+      "post": {
+        "tags": [
+          "Objekte"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dmsId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "dmsId"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postObjekteByIdDokumente"
+      }
+    },
+    "/api/v1/objekte/{id}/dokumente/{dmsId}": {
+      "delete": {
+        "tags": [
+          "Objekte"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "dmsId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "deleteObjekteByIdDokumenteByDmsId"
+      }
+    },
+    "/api/v1/objekte/{id}/dokumente/{dmsId}/datei": {
+      "get": {
+        "tags": [
+          "Objekte"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "dmsId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getObjekteByIdDokumenteByDmsIdDatei"
+      }
+    },
+    "/api/v1/objekte/{id}/foto": {
+      "post": {
+        "tags": [
+          "Objekte"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dateiname": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "mime": {
+                    "type": "string",
+                    "enum": [
+                      "image/jpeg",
+                      "image/png",
+                      "image/webp"
+                    ]
+                  },
+                  "inhalt": {
+                    "type": "string",
+                    "maxLength": 5000000
+                  },
+                  "einsatzId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "dateiname",
+                  "mime",
+                  "inhalt"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postObjekteByIdFoto"
+      }
+    },
+    "/api/v1/objekte/{id}/meldungen": {
+      "post": {
+        "tags": [
+          "Objekte"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "art": {
+                    "type": "string",
+                    "enum": [
+                      "abnahme",
+                      "mangel",
+                      "mangel_behoben",
+                      "notiz",
+                      "wartung",
+                      "reklamation",
+                      "checkliste"
+                    ]
+                  },
+                  "text": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "status": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "geplant",
+                      "angeboten",
+                      "bestellt",
+                      "gefertigt",
+                      "verpackt",
+                      "verladen",
+                      "geliefert",
+                      "montiert",
+                      "abgenommen",
+                      "gewartet",
+                      "ausgebaut",
+                      null
+                    ]
+                  },
+                  "dmsId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "bezugTyp": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "einsatz",
+                      "beleg",
+                      "wartungsvertrag",
+                      "reklamation",
+                      "pruefprotokoll",
+                      "scan",
+                      null
+                    ]
+                  },
+                  "bezugId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "mangelId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "clientUuid": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "art"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postObjekteByIdMeldungen"
       }
     },
     "/api/v1/oeffentlich/feedback/{token}": {
@@ -52465,15 +53984,12 @@
                 "type": "object",
                 "properties": {
                   "monatsabschluss": {
-                    "default": true,
                     "type": "boolean"
                   },
                   "abschlussBeimLohnexport": {
-                    "default": true,
                     "type": "boolean"
                   },
                   "resturlaubNegativ": {
-                    "default": "hinweis",
                     "type": "string",
                     "enum": [
                       "hinweis",
@@ -52481,38 +53997,17 @@
                     ]
                   },
                   "kalenderM365": {
-                    "default": true,
                     "type": "boolean"
                   },
                   "kalenderIcs": {
-                    "default": true,
                     "type": "boolean"
                   },
                   "fristVorlaufTage": {
-                    "default": 30,
                     "type": "integer",
                     "minimum": 7,
                     "maximum": 120
                   },
                   "aufgabenEintritt": {
-                    "default": [
-                      {
-                        "key": "vertrag",
-                        "text": "Arbeitsvertrag unterschrieben und in der Personalakte abgelegt"
-                      },
-                      {
-                        "key": "anmeldung",
-                        "text": "Anmeldung zur Sozialversicherung durch das Steuerbüro veranlasst"
-                      },
-                      {
-                        "key": "unterweisung",
-                        "text": "Erstunterweisung Arbeitssicherheit durchgeführt und dokumentiert"
-                      },
-                      {
-                        "key": "ausstattung",
-                        "text": "Arbeitskleidung, Schutzausrüstung und Werkzeug ausgegeben"
-                      }
-                    ],
                     "maxItems": 30,
                     "type": "array",
                     "items": {
@@ -52535,24 +54030,6 @@
                     }
                   },
                   "aufgabenAustritt": {
-                    "default": [
-                      {
-                        "key": "schluessel",
-                        "text": "Schlüssel, Zugangskarten, Tankkarte und Fahrzeug zurückgenommen"
-                      },
-                      {
-                        "key": "abmeldung",
-                        "text": "Abmeldung zur Sozialversicherung durch das Steuerbüro veranlasst"
-                      },
-                      {
-                        "key": "zeugnis",
-                        "text": "Arbeitszeugnis erstellt"
-                      },
-                      {
-                        "key": "daten",
-                        "text": "Dienstliche Daten und Geräte übergeben"
-                      }
-                    ],
                     "maxItems": 30,
                     "type": "array",
                     "items": {
@@ -52746,7 +54223,6 @@
                 "type": "object",
                 "properties": {
                   "genehmigung": {
-                    "default": "fuehrungskraft",
                     "type": "string",
                     "enum": [
                       "fuehrungskraft",
@@ -52754,21 +54230,17 @@
                     ]
                   },
                   "kolonnenstempeln": {
-                    "default": true,
                     "type": "boolean"
                   },
                   "krankmeldungBenachrichtigen": {
-                    "default": true,
                     "type": "boolean"
                   },
                   "auNachweisAbTag": {
-                    "default": 4,
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 4
                   },
                   "zeitkontoAb": {
-                    "default": null,
                     "nullable": true,
                     "type": "string",
                     "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
@@ -70234,6 +71706,12 @@
                     "type": "string",
                     "maxLength": 300
                   },
+                  "objektId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
                   "ort": {
                     "nullable": true,
                     "type": "string",
@@ -70611,6 +72089,12 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 300
+                  },
+                  "objektId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "ort": {
                     "nullable": true,
@@ -78307,6 +79791,9 @@
     },
     {
       "name": "Nachkalkulation"
+    },
+    {
+      "name": "Objekte"
     },
     {
       "name": "Peppol"
