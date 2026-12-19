@@ -1,6 +1,7 @@
 export type { ModulIcon, WebAdminSeite, WebModul, WebReiterAngaben, WebSlot, WebSlotKomponente, WebSlotProps } from './modul';
 export { ModulFehlergrenze } from '../modulsystem/fehlergrenze';
 export * from '../components/ui';
+export * from '../components/listen-eingabe';
 export { HilfeKnopf } from '../components/hilfe/knopf';
 export { VerlegtHinweis } from '../components/einstellungen/rahmen';
 export { TabBar } from '../components/reiter';

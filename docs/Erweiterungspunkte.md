@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.15 · Modulvertrag 2.14.0 · Stand 2026-12-16
+Richtkant ERP 0.17.16 · Modulvertrag 2.15.0 · Stand 2026-12-16
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -18,6 +18,7 @@ Server-Teil eines Moduls
 | `beimStart` | nein | `(ctx: Ctx) => Promise<void>` | Idempotente Startaufgabe (z. B. Stammdaten sichern) |
 | `beiInstallation` | nein | `(ctx: Ctx, anlass: { erstinstallation: boolean; archivId: string \| null; …` | Vertrag 2.0.0: einmalig bei der Installation über Administration › Module (vor `beimStart`), z. B. Vorgabedaten anlegen. `erstinstallation`: die Instanz hatte das Modul nie installiert; `archivId`: Daten wurden aus einem Archiv wiederhergestellt (dann keine Vorgaben anlegen). Ein Fehler wird protokolliert und lässt die Installation bestehen. |
 | `hintergrund` | nein | `ModulHintergrundaufgabe[]` | – |
+| `kiEinstufung` | nein | `Readonly<Record<string, KiRoutenEinstufung>>` | – |
 | `mcp` | nein | `unknown[]` | MCP-Werkzeuge des Moduls (Vertrag folgt mit der MCP-Anbindung der Module) |
 | `erweiterungen` | nein | `ServerErweiterungen` | – |
 | `hilfe` | nein | `Record<string, HilfeThema>` | Hilfeartikel des Moduls (Inhalte aus dem Modul-Kern, z. B. `@rk-modul/<m>-core/hilfe`). Der Core registriert sie beim Start (hilfeRegistrieren); sichtbar sind sie nur, solange das Modul aktiv ist (MCP-Hilfe, Suche). |
@@ -29,6 +30,10 @@ Server-Teil eines Moduls
 
 | Feld | Pflicht | Typ | Beschreibung |
 |---|---|---|---|
+| `artikelVerweise` | nein | `ArtikelVerweisBeitrag[]` | 0.17.16 (Vertrag 2.15.0, N2): Verwendung von Artikeln in Modul-Daten ohne Fremdschlüssel (Löschschutz) |
+| `stuecklistenQuellen` | nein | `StuecklistenQuelle[]` | – |
+| `oeffnungsElemente` | nein | `OeffnungsElementBeitrag[]` | – |
+| `anschlussBedarfe` | nein | `AnschlussBedarfBeitrag[]` | – |
 | `objektArten` | nein | `ObjektArtBeitrag[]` | – |
 | `aufmassAngaben` | nein | `AufmassAngabenBeitrag[]` | – |
 | `bearbeitungsarten` | nein | `BearbeitungsartBeitrag[]` | – |

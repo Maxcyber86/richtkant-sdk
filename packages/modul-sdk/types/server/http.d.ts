@@ -38,6 +38,7 @@ declare module 'fastify' {
             art: UnumkehrbarArt;
             grund: string;
         };
+        aussenwirkung?: true;
     }
 }
 /**

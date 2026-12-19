@@ -1,6 +1,6 @@
 # Hinweise für automatisierte Prüfungen und Mitwirkende
 
-Dieses Repository ist das **Richtkant Modul-SDK** (Apache-2.0) für Richtkant Core 0.17.15, Modulvertrag 2.14.0.
+Dieses Repository ist das **Richtkant Modul-SDK** (Apache-2.0) für Richtkant Core 0.17.16, Modulvertrag 2.15.0.
 Es wird bei jedem Release des Core automatisch aus dem Hauptprojekt erzeugt; Änderungen direkt hier werden beim nächsten Release
 überschrieben. Sprache: Deutsch.
 

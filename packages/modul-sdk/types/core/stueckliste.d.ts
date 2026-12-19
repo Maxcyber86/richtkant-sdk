@@ -1,0 +1,32 @@
+import { z } from 'zod';
+export declare const teilEingabeSchema: z.ZodObject<{
+    element: z.ZodDefault<z.ZodString>;
+    baugruppe: z.ZodDefault<z.ZodString>;
+    bezeichnung: z.ZodString;
+    art: z.ZodDefault<z.ZodEnum<{
+        flaeche: "flaeche";
+        volumen: "volumen";
+        meter: "meter";
+        stueck: "stueck";
+        stab: "stab";
+        platte: "platte";
+    }>>;
+    artikelId: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+    material: z.ZodDefault<z.ZodString>;
+    merkmale: z.ZodDefault<z.ZodRecord<z.ZodString, z.ZodUnion<readonly [z.ZodString, z.ZodNumber]>>>;
+    stueck: z.ZodNumber;
+    laenge: z.ZodDefault<z.ZodNumber>;
+    breite: z.ZodDefault<z.ZodNumber>;
+    hoehe: z.ZodDefault<z.ZodNumber>;
+    zugabeLaenge: z.ZodDefault<z.ZodNumber>;
+    zugabeBreite: z.ZodDefault<z.ZodNumber>;
+    zugabeHoehe: z.ZodDefault<z.ZodNumber>;
+    dichte: z.ZodDefault<z.ZodNullable<z.ZodNumber>>;
+    gewichtJeEinheit: z.ZodDefault<z.ZodNullable<z.ZodNumber>>;
+    mengeJeStueck: z.ZodDefault<z.ZodNullable<z.ZodNumber>>;
+    lieferantId: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+    notiz: z.ZodDefault<z.ZodString>;
+    mengeneinheit: z.ZodDefault<z.ZodNullable<z.ZodString>>;
+    station: z.ZodDefault<z.ZodUnion<readonly [z.ZodLiteral<"">, z.ZodString]>>;
+}, z.core.$strip>;
+export type TeilEingabe = z.infer<typeof teilEingabeSchema>;

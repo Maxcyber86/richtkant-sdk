@@ -21,7 +21,28 @@ export interface FuellungsElementKontext {
     /** Element trennt beheizte Räume vom Außenbereich bzw. hat Wärmeschutzanforderungen (Standard: true) */
     waermeschutz?: boolean;
 }
+export interface FuellungsKennwerte {
+    ugWert: number | null;
+    /** Längenbezogener Wärmedurchgangskoeffizient des Randverbunds ψg in W/(m·K) */
+    psiG: number | null;
+    /** Gesamtenergiedurchlassgrad g (0 bis 1) */
+    gWert: number | null;
+    /** Bewertetes Schalldämmmaß Rw in dB */
+    rwDb: number | null;
+    /** Dicke in mm */
+    dickeMm: number | null;
+    /** Aufbau als Text (z. B. „4/16/4“) */
+    aufbau: string | null;
+    sicherheitsglas: string | null;
+    /** Bezeichnungen hinterlegter Nachweise (z. B. Leistungserklärung) */
+    nachweise: string[];
+    /** Datenherkunft (stabiler Schlüssel): 'artikel' (Stammdaten des Artikels), 'eingabe' (Kalkulation) */
+    herkunft: 'artikel' | 'eingabe';
+}
+/** Leere Kennwerte (alles unbekannt) */
+export declare const KEINE_FUELLUNGS_KENNWERTE: FuellungsKennwerte;
 export interface FuellungsRechner {
+    kennwerte?: FuellungsKennwerte;
     art: string;
     /** Artikel der Füllung; null bei manueller Füllung */
     artikelId: string | null;
@@ -72,6 +93,8 @@ export interface FuellungFrei {
     gewichtKgM2: number;
     /** Dicke in mm (nur Anzeige) */
     dickeMm?: number | null;
+    ugWert?: number | null;
+    psiG?: number | null;
 }
 /** Rückfall: manuell erfasste Füllung mit Preis je m² */
 export declare function fuellungFrei(f: FuellungFrei): FuellungsRechner;

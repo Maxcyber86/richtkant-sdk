@@ -6,6 +6,7 @@ import type { KiGlossarEintrag } from '../core/ki-glossar.js';
 import type { KostenanteileJeStueck } from '../core/kalkulationsstreifen.js';
 import type { PositionInput } from '../core/schemas2.js';
 import type { MerkmalDefinition, ObjektArtDefinition } from '../core/objekte.js';
+import type { TeilEingabe } from '../core/stueckliste.js';
 import type { DbOrTx } from './db/client.js';
 import type { Ctx } from './services/context.js';
 import type { Bedarf } from './services/einkauf.js';
@@ -778,7 +779,106 @@ export interface AufmassAngabenBeitrag {
     label: string;
     felder(): MerkmalDefinition[];
 }
+export interface StuecklistenQuelle {
+    quelleTyp: string;
+    /** Positionstyp in Belegen, dessen `quelleId` auf diese Quelle zeigt (Stückliste aus einem Auftrag); ohne Angabe nur einzeln */
+    positionstyp?: string;
+    /** Bezeichnung in der Auswahl, z. B. „Elementkalkulationen“ */
+    titel: string;
+    /** Leserecht der Quelle zusätzlich zu „kalkulation.ausfuehren“ */
+    recht: string;
+    /** Auswahl (serverseitig begrenzt; `nach` = Kennung des letzten Eintrags der vorigen Seite) */
+    /** 0.17.16 (unabhängige Prüfung N7): `menge` = Stückzahl der Quelle (Vorbelegung der Stückliste; ohne Angabe 1) */
+    auswahl(db: DbOrTx, a: {
+        q?: string;
+        limit: number;
+        nach?: string | null;
+    }): Promise<{
+        zeilen: {
+            id: string;
+            nummer: string;
+            bezeichnung: string;
+            isTest: boolean;
+            menge?: number;
+        }[];
+        mehr: boolean;
+    }>;
+    /**
+     * Teile einer Quelle für `menge` Stück (Element = Bezeichnung der Quelle, sofern der Aufrufer nichts anderes setzt); null = Quelle fehlt.
+     * `isTest`: Demodaten (die Stückliste erhält das Kennzeichen).
+     */
+    teile(db: DbOrTx, id: string, a: {
+        menge: number;
+    }): Promise<{
+        nummer: string;
+        bezeichnung: string;
+        teile: TeilEingabe[];
+        hinweise: string[];
+        isTest: boolean;
+    } | null>;
+}
+export interface OeffnungsElement {
+    /** Dauerhafte Kennung der Öffnung beim Anbieter, z. B. `holzliste:<liste>:<teil>` */
+    id: string;
+    /** Modul des Anbieters */
+    modul: string;
+    bezeichnung: string;
+    /** Art der Öffnung (fenster, tuer, sonstiges) */
+    art: 'fenster' | 'tuer' | 'sonstiges';
+    /** Rohbaumaß in mm */
+    breite: number;
+    hoehe: number;
+    anzahl: number;
+    /** Wand bzw. Baugruppe beim Anbieter (Anzeige) */
+    ort: string;
+    quelle: {
+        typ: string;
+        id: string;
+        nummer: string;
+    };
+}
+export interface OeffnungsElementBeitrag {
+    modul: string;
+    titel: string;
+    /** Recht, das die Person für die Öffnungen des Anbieters braucht */
+    recht: string;
+    oeffnungen(db: DbOrTx, a: {
+        q?: string;
+        limit: number;
+    }): Promise<OeffnungsElement[]>;
+}
+export interface AnschlussBedarf {
+    /** Dauerhafte Kennung beim Anbieter, z. B. `objekt:<id>` */
+    id: string;
+    modul: string;
+    bezeichnung: string;
+    /** Art des Anschlusses (stabiler Schlüssel) und Anzeige */
+    art: string;
+    artLabel: string;
+    /** Einbauort bzw. Positionsnummer */
+    ort: string;
+    projektId: string | null;
+    objektId: string | null;
+}
+export interface AnschlussBedarfBeitrag {
+    modul: string;
+    titel: string;
+    recht: string;
+    bedarfe(db: DbOrTx, a: {
+        projektId: string;
+        limit: number;
+    }): Promise<AnschlussBedarf[]>;
+}
+export interface ArtikelVerweisBeitrag {
+    modul: string;
+    verwendung(db: DbOrTx, artikelId: string, limit: number): Promise<string[]>;
+}
 export interface ErweiterungsSatz {
+    /** 0.17.16 (Vertrag 2.15.0, N2): Verwendung von Artikeln in Modul-Daten ohne Fremdschlüssel (Löschschutz) */
+    artikelVerweise?: ArtikelVerweisBeitrag[];
+    stuecklistenQuellen?: StuecklistenQuelle[];
+    oeffnungsElemente?: OeffnungsElementBeitrag[];
+    anschlussBedarfe?: AnschlussBedarfBeitrag[];
     objektArten?: ObjektArtBeitrag[];
     aufmassAngaben?: AufmassAngabenBeitrag[];
     bearbeitungsarten?: BearbeitungsartBeitrag[];

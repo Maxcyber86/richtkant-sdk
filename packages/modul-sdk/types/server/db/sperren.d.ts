@@ -1,0 +1,37 @@
+import { type SQL } from 'drizzle-orm';
+export declare const SPERRKLASSEN: {
+    /** Hash-Kette des Audit-Protokolls (ein Schlüssel) */
+    readonly audit: 81601;
+    /** Auftrag aus der Auftragserteilung je GAEB-Vorgang */
+    readonly gaebAuftrag: 81602;
+    /** Grenze aktiver API-Zugänge (ein Schlüssel) */
+    readonly apiZugaenge: 81603;
+    /** 0.16.9: Pflege der Auswahllisten (eine Einstellung für alle Listen; Lesen–Ändern–Schreiben unter Sperre) */
+    readonly auswahllisten: 81611;
+    readonly datevExport: 81621;
+    readonly bankdatenEinstellung: 81631;
+    readonly administratoren: 81632;
+    readonly gtin: 81633;
+    readonly zeitMonat: 81641;
+    readonly bestellVersand: 81642;
+    readonly einstellung: 81651;
+    readonly rollen: 81652;
+    readonly datenhaushaltLauf: 81661;
+    readonly datenhaushaltSperren: 81662;
+    readonly regelwerk: 81681;
+    readonly anfrage: 81682;
+    readonly vertretung: 81683;
+    readonly mengengrenze: 81671;
+    readonly fuehrerschein: 81691;
+    readonly dmsEingang: 81771;
+    readonly dmsVorschlag: 81772;
+    readonly dmsAbschnitte: 81773;
+    readonly sicherungRichtlinie: 81775;
+    readonly speicherziel: 81776;
+    readonly exitPaket: 81778;
+    readonly fertigungsroute: 81795;
+    readonly fremdlos: 81796;
+};
+export type Sperrklasse = keyof typeof SPERRKLASSEN;
+/** Warten auf die Sperre (bis zum Ende der Transaktion gehalten) */
+export declare const sperreSql: (klasse: Sperrklasse, schluessel?: string) => SQL;

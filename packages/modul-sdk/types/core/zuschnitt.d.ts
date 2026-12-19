@@ -26,6 +26,7 @@ export interface Reststab {
 export interface StabOptionen {
     /** Länge der Rohstange in mm (Standard 6000) */
     stangenlaenge?: number;
+    stangenlaengen?: number[];
     /** Sägeblattbreite in mm (Standard 4) */
     schnittfuge?: number;
     /** Anschnitt an beiden Enden einer Rohstange in mm (Standard 10) */

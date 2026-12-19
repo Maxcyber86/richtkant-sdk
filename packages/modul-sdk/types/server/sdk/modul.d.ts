@@ -2,6 +2,7 @@ import type { FastifyPluginAsync } from 'fastify';
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import type { ErweiterungsSatz } from '../erweiterungen.js';
 import type { FunktionKey } from '../../core/navigation.js';
+import type { KiRoutenEinstufung } from '../../core/assistent.js';
 import type { ModulManifest } from '../../core/modulsystem/vertrag.js';
 import type { HilfeThema } from '../../core/hilfe/modell.js';
 import type { Ctx } from '../services/context.js';
@@ -32,6 +33,7 @@ export interface ServerModul {
         archivId: string | null;
     }) => Promise<void>;
     hintergrund?: ModulHintergrundaufgabe[];
+    kiEinstufung?: Readonly<Record<string, KiRoutenEinstufung>>;
     /** MCP-Werkzeuge des Moduls (Vertrag folgt mit der MCP-Anbindung der Module) */
     mcp?: unknown[];
     erweiterungen?: ServerErweiterungen;

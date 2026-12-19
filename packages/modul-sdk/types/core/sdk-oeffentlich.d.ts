@@ -1,4 +1,5 @@
 export { Fertigungsroute, Maschinenprofil, RoutenSchritt } from './arbeitsplanung.js';
+export { KI_INTERN_GRUENDE, KiInternGrund, KiRoutenEinstufung } from './assistent.js';
 export { BELEG_ZEICHNUNG_STAERKE_MAX, BelegZeichnung, zeichnungGrundstaerke } from './belegbilder.js';
 export { DatenartRegel, DatenartRegelEingabe } from './datenhaushalt.js';
 export { DatenuebernahmeModulArt } from './datenuebernahme.js';
@@ -10,7 +11,7 @@ export { KostenanteileJeStueck } from './kalkulationsstreifen.js';
 export { KiGlossarEintrag } from './ki-glossar.js';
 export { AusblendbaresFeld, InterneWertArt, InterneWerteKennzeichnung, InternesFeld } from './kundenansicht.js';
 export { ModulChangelogEintrag, modulChangelogPruefen } from './modulsystem/changelog.js';
-export { FUELLUNG_STANDARD_GEWICHT_KG_M2, FuellungFrei, FuellungsBefund, FuellungsElementKontext, FuellungsRechner, FuellungsTeil, fuellungAusArtikel, fuellungFrei, istFlaecheneinheit } from './modulsystem/fuellung.js';
+export { FUELLUNG_STANDARD_GEWICHT_KG_M2, FuellungFrei, FuellungsBefund, FuellungsElementKontext, FuellungsKennwerte, FuellungsRechner, FuellungsTeil, KEINE_FUELLUNGS_KENNWERTE, fuellungAusArtikel, fuellungFrei, istFlaecheneinheit } from './modulsystem/fuellung.js';
 export { ArtikelGrundart, BezugswegVorlageBeitrag, KatalogName, QualifikationsvorlageBeitrag } from './modulsystem/kataloge.js';
 export { versionErfuellt, vertragKompatibel } from './modulsystem/registry.js';
 export { modulEntitaet, modulFunktion, modulNummernkreis, modulRecht, modulRoute } from './modulsystem/schluessel.js';

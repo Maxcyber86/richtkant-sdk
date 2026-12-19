@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.17.15",
+    "version": "0.17.16",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent."
   },
   "components": {
@@ -4900,6 +4900,11 @@
                     "type": "object",
                     "additionalProperties": {}
                   },
+                  "fuellung": {
+                    "nullable": true,
+                    "type": "object",
+                    "additionalProperties": {}
+                  },
                   "artikelartId": {
                     "nullable": true,
                     "type": "string",
@@ -5100,6 +5105,11 @@
                     "additionalProperties": {}
                   },
                   "profil": {
+                    "nullable": true,
+                    "type": "object",
+                    "additionalProperties": {}
+                  },
+                  "fuellung": {
                     "nullable": true,
                     "type": "object",
                     "additionalProperties": {}
@@ -34829,31 +34839,6 @@
         "operationId": "getFertigungsverfolgungMonitor"
       }
     },
-    "/api/v1/fertigungsverfolgung/personen/{id}/rueckmeldungen/export": {
-      "get": {
-        "tags": [
-          "Fertigungsverfolgung"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-            },
-            "in": "path",
-            "name": "id",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        },
-        "operationId": "getFertigungsverfolgungPersonenByIdRueckmeldungenExport"
-      }
-    },
     "/api/v1/fertigungsverfolgung/rueckmeldungen": {
       "post": {
         "tags": [
@@ -50019,76 +50004,6 @@
           }
         },
         "operationId": "postObjekteEinlesen"
-      }
-    },
-    "/api/v1/objekte/export": {
-      "get": {
-        "tags": [
-          "Objekte"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-            },
-            "in": "query",
-            "name": "kundeId",
-            "required": false
-          },
-          {
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-            },
-            "in": "query",
-            "name": "projektId",
-            "required": false
-          },
-          {
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z][a-z0-9_]{0,31}(\\.[a-z][a-z0-9_]{0,31})?$"
-            },
-            "in": "query",
-            "name": "art",
-            "required": false
-          },
-          {
-            "schema": {
-              "default": "csv",
-              "type": "string",
-              "enum": [
-                "csv",
-                "json"
-              ]
-            },
-            "in": "query",
-            "name": "format",
-            "required": false
-          },
-          {
-            "schema": {
-              "default": "objekte",
-              "type": "string",
-              "enum": [
-                "objekte",
-                "lebenslauf"
-              ]
-            },
-            "in": "query",
-            "name": "inhalt",
-            "required": false
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        },
-        "operationId": "getObjekteExport"
       }
     },
     "/api/v1/objekte/scan/{code}": {
@@ -68048,6 +67963,11 @@
                     "items": {
                       "type": "object",
                       "properties": {
+                        "element": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 120
+                        },
                         "baugruppe": {
                           "default": "",
                           "type": "string",
@@ -68177,6 +68097,21 @@
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 20
+                        },
+                        "station": {
+                          "default": "",
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                ""
+                              ]
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -68202,6 +68137,84 @@
         "operationId": "postStuecklisten"
       }
     },
+    "/api/v1/stuecklisten/aus-beleg": {
+      "post": {
+        "tags": [
+          "Stücklisten"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "belegId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "belegId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postStuecklistenAusBeleg"
+      }
+    },
+    "/api/v1/stuecklisten/aus-quelle": {
+      "post": {
+        "tags": [
+          "Stücklisten"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "quelleTyp": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "menge": {
+                    "default": 1,
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 10000
+                  }
+                },
+                "required": [
+                  "quelleTyp",
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postStuecklistenAusQuelle"
+      }
+    },
     "/api/v1/stuecklisten/einlesen": {
       "post": {
         "tags": [
@@ -68213,6 +68226,73 @@
           }
         },
         "operationId": "postStuecklistenEinlesen"
+      }
+    },
+    "/api/v1/stuecklisten/quellen": {
+      "get": {
+        "tags": [
+          "Stücklisten"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getStuecklistenQuellen"
+      }
+    },
+    "/api/v1/stuecklisten/quellen/{typ}": {
+      "get": {
+        "tags": [
+          "Stücklisten"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 30,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "nach",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,39}$"
+            },
+            "in": "path",
+            "name": "typ",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getStuecklistenQuellenByTyp"
       }
     },
     "/api/v1/stuecklisten/{id}": {
@@ -68333,6 +68413,44 @@
           }
         },
         "operationId": "getStuecklistenByIdExport"
+      }
+    },
+    "/api/v1/stuecklisten/{id}/werkstatt": {
+      "get": {
+        "tags": [
+          "Stücklisten"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": "json",
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ]
+            },
+            "in": "query",
+            "name": "format",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getStuecklistenByIdWerkstatt"
       }
     },
     "/api/v1/stuecklisten/{id}/zuordnung": {
