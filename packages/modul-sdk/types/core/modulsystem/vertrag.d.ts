@@ -3,7 +3,7 @@ import type { FunktionsSchalter } from '../modulverwaltung.js';
 import type { DemoModulDef } from '../demodaten.js';
 import type { InterneWerteKennzeichnung } from '../kundenansicht.js';
 import type { ArtikelGrundart, BezugswegVorlageBeitrag, KatalogName, QualifikationsvorlageBeitrag } from './kataloge.js';
-export declare const MODUL_VERTRAG_VERSION = "2.16.0";
+export declare const MODUL_VERTRAG_VERSION = "2.17.0";
 /**
  * Hauptversionen des Vertrags, gegen die gebaute Module dieser Core annimmt. Vertrag 2 ist eine Obermenge von 1 (alle
  * Erweiterungspunkte von 1 bestehen unverändert); Module mit Vertrag 1 laufen weiter, gelten aber als veraltet.
@@ -194,6 +194,19 @@ export interface ModulManifest {
      * ZWEI_FAKTOR_PFLICHT_RECHTE des Core). Gilt, solange das Modul verfügbar ist.
      */
     zweiFaktorRechte?: string[];
+    /**
+     * 2.17.0 (0.17.18, unabhängige Prüfung U18-04): vertrauliche Rechte des Moduls, die die IT-Administration ab Werk nicht erhält
+     * (Administration und Geschäftsführung erhalten alle Modulrechte; die IT-Administration alle übrigen).
+     */
+    vertraulicheRechte?: string[];
+    /**
+     * 2.17.0 (0.17.18, unabhängige Prüfung U18-03): Bereiche (Pfadpräfixe relativ zu /api/v1), die nie über KI-Assistent, KI-Zugriff (MCP)
+     * oder API laufen – auch nicht lesend (wie die zentrale Sperrliste des Core). `label` nennt den Bereich in der Meldung.
+     */
+    kiSperre?: {
+        readonly label: string;
+        pfade: string[];
+    };
     /** Kurzbeschreibung für Administration › Module und die Versionsübersicht */
     beschreibung?: string;
     /**

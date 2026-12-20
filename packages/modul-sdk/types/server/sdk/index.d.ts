@@ -34,3 +34,7 @@ export { csvLesen } from '../services/import/lesen.js';
 export { auftragTeile, auftragTeileStand } from '../services/fertigungsverfolgung.js';
 export { imKiAufruf } from '../services/werkzeugkatalog/kontext.js';
 export { artikelModulVerweise } from '../services/artikelverweise.js';
+export { encrypt, decrypt } from '../lib/crypto.js';
+export { ageVerschluesselnPuffer } from '../lib/age.js';
+export { pdfSchriften } from '../services/pdfschriften.js';
+export { unterschriftBildPruefen } from '../services/unterschriften.js';

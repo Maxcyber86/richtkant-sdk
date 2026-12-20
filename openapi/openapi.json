@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.17.17",
+    "version": "0.17.18",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent."
   },
   "components": {
@@ -32563,6 +32563,16 @@
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
             },
+            "in": "query",
+            "name": "auftragId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
             "in": "path",
             "name": "id",
             "required": true
@@ -35602,6 +35612,138 @@
         "operationId": "getFertigungsverfolgungTeileById"
       }
     },
+    "/api/v1/fremdimporte": {
+      "post": {
+        "tags": [
+          "Datenübernahme: Fremdsysteme"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postFremdimporte"
+      },
+      "get": {
+        "tags": [
+          "Datenübernahme: Fremdsysteme"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFremdimporte"
+      }
+    },
+    "/api/v1/fremdimporte/{id}": {
+      "get": {
+        "tags": [
+          "Datenübernahme: Fremdsysteme"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFremdimporteById"
+      }
+    },
+    "/api/v1/fremdimporte/{id}/beleg": {
+      "post": {
+        "tags": [
+          "Datenübernahme: Fremdsysteme"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "belegId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "belegId"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postFremdimporteByIdBeleg"
+      }
+    },
+    "/api/v1/fremdimporte/{id}/belegpositionen": {
+      "get": {
+        "tags": [
+          "Datenübernahme: Fremdsysteme"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getFremdimporteByIdBelegpositionen"
+      }
+    },
     "/api/v1/fuehrerschein/auswahl/personen": {
       "get": {
         "tags": [
@@ -37510,6 +37652,192 @@
           }
         },
         "operationId": "putImporteByIdZuordnung"
+      }
+    },
+    "/api/v1/importprofile": {
+      "get": {
+        "tags": [
+          "Datenübernahme: Fremdsysteme"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getImportprofile"
+      },
+      "post": {
+        "tags": [
+          "Datenübernahme: Fremdsysteme"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "schluessel": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "quelle": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "csv",
+                      "json"
+                    ]
+                  },
+                  "zuordnung": {
+                    "type": "object",
+                    "properties": {
+                      "trenner": {
+                        "default": ";",
+                        "type": "string",
+                        "enum": [
+                          ";",
+                          ",",
+                          "\t"
+                        ]
+                      },
+                      "dezimal": {
+                        "default": ",",
+                        "type": "string",
+                        "enum": [
+                          ",",
+                          "."
+                        ]
+                      },
+                      "spalten": {
+                        "type": "object",
+                        "properties": {
+                          "quelle": {
+                            "default": null,
+                            "nullable": true,
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "typ": {
+                            "default": null,
+                            "nullable": true,
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "pos": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "bezeichnung": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "menge": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "einheit": {
+                            "default": null,
+                            "nullable": true,
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "preis": {
+                            "default": null,
+                            "nullable": true,
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "artikelnummer": {
+                            "default": null,
+                            "nullable": true,
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "pos",
+                          "bezeichnung",
+                          "menge"
+                        ]
+                      },
+                      "typPosition": {
+                        "default": "P",
+                        "type": "string",
+                        "maxLength": 20
+                      },
+                      "preisInEuro": {
+                        "default": true,
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "spalten"
+                    ]
+                  },
+                  "aktiv": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "schluessel",
+                  "name",
+                  "quelle",
+                  "format",
+                  "zuordnung"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postImportprofile"
+      }
+    },
+    "/api/v1/importprofile/{schluessel}/versionen": {
+      "get": {
+        "tags": [
+          "Datenübernahme: Fremdsysteme"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,39}$"
+            },
+            "in": "path",
+            "name": "schluessel",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getImportprofileBySchluesselVersionen"
       }
     },
     "/api/v1/inventuren": {
@@ -82082,6 +82410,9 @@
     },
     {
       "name": "Datenübernahme"
+    },
+    {
+      "name": "Datenübernahme: Fremdsysteme"
     },
     {
       "name": "DMS"

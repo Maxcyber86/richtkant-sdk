@@ -19,3 +19,4 @@ export { OderKennwort, PasskeyBestaetigenKnopf, passkeyBestaetigungHolen, useBes
 export { menueTasten, optionTasten, radioTabIndex, radioTasten, sperrAttribute } from '../lib/tastatur';
 export { AufStandardKnopf, EinstellungStandard, FeldStandard } from '../components/einstellungen/standard';
 export { useEntprellt } from '../lib/entprellen';
+export { SignaturePad, type SignaturePadHandle } from '../components/unterschrift';

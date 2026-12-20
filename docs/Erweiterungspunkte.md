@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.17 · Modulvertrag 2.16.0 · Stand 2026-12-19
+Richtkant ERP 0.17.18 · Modulvertrag 2.17.0 · Stand 2026-12-20
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -129,6 +129,8 @@ Manifest eines Moduls (versionierter Vertrag)
 | `auswertungen` | nein | `{ quellen?: string[]; vorlagen?: string[]; }` | – |
 | `bestand` | nein | `ModulBestand` | Übergang: Schlüssel im Core-Verzeichnis, die diesem Modul gehören (siehe ModulBestand) |
 | `zweiFaktorRechte` | nein | `string[]` | Rechte des Moduls, die für jede Rolle (auch eigene) den zweiten Anmeldefaktor erzwingen (wie ZWEI_FAKTOR_PFLICHT_RECHTE des Core). Gilt, solange das Modul verfügbar ist. |
+| `vertraulicheRechte` | nein | `string[]` | 2.17.0 (0.17.18, unabhängige Prüfung U18-04): vertrauliche Rechte des Moduls, die die IT-Administration ab Werk nicht erhält (Administration und Geschäftsführung erhalten alle Modulrechte; die IT-Administration alle übrigen). |
+| `kiSperre` | nein | `{ readonly label: string; pfade: string[]; }` | 2.17.0 (0.17.18, unabhängige Prüfung U18-03): Bereiche (Pfadpräfixe relativ zu /api/v1), die nie über KI-Assistent, KI-Zugriff (MCP) oder API laufen – auch nicht lesend (wie die zentrale Sperrliste des Core). `label` nennt den Bereich in der Meldung. |
 | `beschreibung` | nein | `string` | Kurzbeschreibung für Administration › Module und die Versionsübersicht |
 | `kataloge` | nein | `Partial<Record<KatalogName, Record<string, string>>>` | Einträge des Moduls in Katalogen des Core (Schlüssel → Bezeichnung), z. B. Reklamationskategorien, Maschinentypen, Benachrichtigungsarten, Etikettenarten. Schlüssel sind dauerhaft gespeichert; Core-Schlüssel haben Vorrang. |
 | `qualifikationsvorlagen` | nein | `QualifikationsvorlageBeitrag[]` | Vorlagen des Qualifikationskatalogs (Personal), die das Modul beisteuert |

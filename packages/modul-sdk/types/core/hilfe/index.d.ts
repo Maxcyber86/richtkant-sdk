@@ -267,6 +267,7 @@ export declare const HILFE: {
     readonly "administration.import.bilder": HilfeThema;
     readonly "administration.import.zwischenspeicher": HilfeThema;
     readonly "administration.import.einstiege": HilfeThema;
+    readonly "administration.import.fremdsysteme": HilfeThema;
     readonly "administration.import": HilfeThema;
     readonly "administration.import.ablage": HilfeThema;
     readonly "administration.import.fortschritt": HilfeThema;

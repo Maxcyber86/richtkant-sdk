@@ -47,6 +47,8 @@ export interface VorbemessungLast {
     wert: number;
     einheit: string;
     beleg: string;
+    /** 0.17.18 (U28-02): Dokument des Belegs der verwendeten Lastannahme (bleibt als Nachweis geschützt, auch nach Änderung bzw. Löschen) */
+    dokumentId?: string | null;
 }
 export interface VorbemessungErgebnis {
     /** false: nicht vorbemessbar (z. B. Lastannahme ohne Beleg, System außerhalb der einfachen Fälle) */

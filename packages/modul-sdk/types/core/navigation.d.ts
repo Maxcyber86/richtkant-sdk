@@ -2819,5 +2819,11 @@ export declare const NUMMERNKREISE: {
         readonly stellen: 5;
         readonly jahr: true;
     };
+    readonly fremdimport: {
+        readonly praefix: "FI";
+        readonly sequenz: "fremdimport_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
+    };
 };
 export type NummernkreisKey = keyof typeof NUMMERNKREISE;
