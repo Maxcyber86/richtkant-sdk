@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.16 · Modulvertrag 2.15.0 · Stand 2026-12-16
+Richtkant ERP 0.17.17 · Modulvertrag 2.16.0 · Stand 2026-12-19
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -30,6 +30,9 @@ Server-Teil eines Moduls
 
 | Feld | Pflicht | Typ | Beschreibung |
 |---|---|---|---|
+| `vorbemessungArten` | nein | `VorbemessungArtBeitrag[]` | – |
+| `zulaessigkeitsBereiche` | nein | `ZulaessigkeitBereichBeitrag[]` | – |
+| `herstellerProdukte` | nein | `HerstellerProduktQuelle[]` | – |
 | `artikelVerweise` | nein | `ArtikelVerweisBeitrag[]` | 0.17.16 (Vertrag 2.15.0, N2): Verwendung von Artikeln in Modul-Daten ohne Fremdschlüssel (Löschschutz) |
 | `stuecklistenQuellen` | nein | `StuecklistenQuelle[]` | – |
 | `oeffnungsElemente` | nein | `OeffnungsElementBeitrag[]` | – |
@@ -95,6 +98,7 @@ Web-Teil eines Moduls
 | `aa.quelleDetail` | `{ aa: unknown; }` |
 | `lieferant.reiter` | `{ lieferantId: string \| null; entwurf: Record<string, unknown>; setzen: (feld: string, wert: unknown) => void; }` |
 | `datenuebernahme.katalogLauf` | `{ laufId: string; }` |
+| `vorbemessung.eingabe` | `{ wert: Record<string, unknown> \| null; setzen: (wert: Record<string, unknown>) => void; gueltigMelden: (gueltig: boolean) => void; …` |
 
 ## Manifest: ModulManifest (`@gm/core`)
 

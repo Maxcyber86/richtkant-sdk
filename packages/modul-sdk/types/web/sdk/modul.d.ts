@@ -5,7 +5,7 @@ import type { HilfeThema } from '../../core/hilfe/modell.js';
 export type ModulIcon = ComponentType<{
     className?: string;
 }>;
-export type WebSlot = 'kunde.abschnitte' | 'artikel.formular' | 'fertigung.geometrie' | 'beleg.positionsHinweis' | 'beleg.quellenDialog' | 'kalkulationen.quelle' | 'aa.quelleDetail' | 'lieferant.reiter' | 'datenuebernahme.katalogLauf';
+export type WebSlot = 'kunde.abschnitte' | 'artikel.formular' | 'fertigung.geometrie' | 'beleg.positionsHinweis' | 'beleg.quellenDialog' | 'kalkulationen.quelle' | 'aa.quelleDetail' | 'lieferant.reiter' | 'datenuebernahme.katalogLauf' | 'vorbemessung.eingabe';
 /**
  * Vertrag 2.0.0: Props je Slot (Teil des Vertrags; Änderungen nur additiv, neue optionale Props = Minor).
  * Der Core übergibt genau diese Props; ein Beitrag darf weitere Props ignorieren. Slots ohne Aufrufstelle im Core
@@ -53,6 +53,11 @@ export interface WebSlotProps {
     };
     'datenuebernahme.katalogLauf': {
         laufId: string;
+    };
+    'vorbemessung.eingabe': {
+        wert: Record<string, unknown> | null;
+        setzen: (wert: Record<string, unknown>) => void;
+        gueltigMelden: (gueltig: boolean) => void;
     };
 }
 /** Komponente eines Slot-Beitrags mit den Props des Slots */

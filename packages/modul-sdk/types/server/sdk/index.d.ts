@@ -16,6 +16,7 @@ export { modulLizenziert } from '../modulsystem/lizenz.js';
 export { kalkulationsSeitenSql } from '../lib/kalkulationsliste.js';
 export { priceVisibility } from '../http.js';
 export { mitPasskeyBestaetigt } from '../auth/bestaetigung.js';
+export { microsoftBestaetigen, type EigenerCode } from '../services/sicherheit/microsoft-bestaetigung.js';
 export { DEMO_NAMEN, type DemoKontext } from '../services/demodaten/hilfen.js';
 export { addDays, todayIso } from '../services/documents.js';
 export { importAdapterRegistrieren, type GepruefteZeile, type ImportArtAdapter, type ImportKontext, type Meldung } from '../services/import/arten.js';

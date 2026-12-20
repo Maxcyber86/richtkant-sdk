@@ -7,6 +7,8 @@ import type { KostenanteileJeStueck } from '../core/kalkulationsstreifen.js';
 import type { PositionInput } from '../core/schemas2.js';
 import type { MerkmalDefinition, ObjektArtDefinition } from '../core/objekte.js';
 import type { TeilEingabe } from '../core/stueckliste.js';
+import type { FachRegel, Lastannahme, QuelleEintrag, VorbemessungErgebnis } from '../core/vorbemessung.js';
+import type { HerstellerProdukt } from '../core/herstellererklaerung.js';
 import type { DbOrTx } from './db/client.js';
 import type { Ctx } from './services/context.js';
 import type { Bedarf } from './services/einkauf.js';
@@ -873,7 +875,73 @@ export interface ArtikelVerweisBeitrag {
     modul: string;
     verwendung(db: DbOrTx, artikelId: string, limit: number): Promise<string[]>;
 }
+export interface VorbemessungArtBeitrag {
+    modul: string;
+    /** `<modul>.<art>`, z. B. `fenster.windlast` */
+    art: string;
+    titel: string;
+    /** Eingabeschema der Rechenart (Zod), geprüft vor jeder Rechnung */
+    eingabe: {
+        safeParse(v: unknown): {
+            success: true;
+            data: unknown;
+        } | {
+            success: false;
+            error: {
+                issues: {
+                    path: PropertyKey[];
+                    message: string;
+                }[];
+            };
+        };
+    };
+    quellen: readonly QuelleEintrag[];
+    regeln: readonly FachRegel[];
+    rechnen(eingaben: unknown, lastannahmen: readonly Lastannahme[]): VorbemessungErgebnis;
+}
+export interface ZulaessigkeitBereichBeitrag {
+    modul: string;
+    /** `<modul>.<bereich>` */
+    bereich: string;
+    titel: string;
+    /** Komponentenklassen in Anzeigereihenfolge; `pflicht`: muss in jeder Kombination gewählt sein */
+    klassen: readonly {
+        schluessel: string;
+        label: string;
+        pflicht?: boolean;
+    }[];
+    /** Nutzungsarten bzw. Merkmale zur Auswahl (Planervorgabe); `nutzungPflicht`: ohne Vorgabe keine Prüfung */
+    nutzungen?: readonly {
+        schluessel: string;
+        label: string;
+    }[];
+    nutzungPflicht?: boolean;
+    /** Objektarten, an denen der Bereich geprüft wird (z. B. `fenster.tuer`) */
+    objektArten: readonly string[];
+    /** Prüfprotokoll-Vorlage (Checklisten-Vorlage des Moduls) für Abnahme bzw. Wartung, optional */
+    pruefVorlage?: string;
+}
+export interface HerstellerProduktQuelle {
+    modul: string;
+    titel: string;
+    /** Recht, das die Person für die Produkte des Anbieters braucht */
+    recht: string;
+    produkte(db: DbOrTx, auftragId: string, limit: number, positionId?: string): Promise<{
+        positionId: string;
+        pos: number;
+        systemRef: string | null;
+        systemSchluessel?: string | null;
+        produkt: HerstellerProdukt;
+    }[]>;
+    systeme?(db: DbOrTx): Promise<{
+        schluessel: string;
+        name: string;
+    }[]>;
+}
 export interface ErweiterungsSatz {
+    vorbemessungArten?: VorbemessungArtBeitrag[];
+    zulaessigkeitsBereiche?: ZulaessigkeitBereichBeitrag[];
+    herstellerProdukte?: HerstellerProduktQuelle[];
     /** 0.17.16 (Vertrag 2.15.0, N2): Verwendung von Artikeln in Modul-Daten ohne Fremdschlüssel (Löschschutz) */
     artikelVerweise?: ArtikelVerweisBeitrag[];
     stuecklistenQuellen?: StuecklistenQuelle[];

@@ -146,5 +146,8 @@ export declare const PERMISSIONS: {
     readonly 'objekte.lesen': string;
     readonly 'objekte.schreiben': string;
     readonly 'objekte.melden': string;
+    readonly 'nachweise.lesen': string;
+    readonly 'nachweise.pflegen': string;
+    readonly 'nachweise.freigeben': string;
 };
 export type Permission = keyof typeof PERMISSIONS;

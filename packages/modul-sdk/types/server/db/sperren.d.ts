@@ -31,6 +31,9 @@ export declare const SPERRKLASSEN: {
     readonly exitPaket: 81778;
     readonly fertigungsroute: 81795;
     readonly fremdlos: 81796;
+    readonly vorbemessungAuftrag: 81801;
+    readonly zulaessigkeit: 81802;
+    readonly herstellererklaerung: 81803;
 };
 export type Sperrklasse = keyof typeof SPERRKLASSEN;
 /** Warten auf die Sperre (bis zum Ende der Transaktion gehalten) */

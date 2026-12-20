@@ -84,6 +84,7 @@ export declare const ROUTES: {
     readonly stuecklisten: "/stuecklisten";
     readonly stueckliste: "/stuecklisten/:id";
     readonly objekte: "/objekte";
+    readonly nachweise: "/nachweise";
     readonly objekt: "/objekte/:id";
     readonly pruefprotokolle: "/pruefprotokolle";
     readonly pruefprotokoll: "/pruefprotokolle/:id";
@@ -149,7 +150,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "projekte";
     readonly name: string;
-    readonly permissions: ["projekte.lesen", "projekte.planen", "einsaetze.lesen", "einsaetze.planen", "einsaetze.eigene", "reklamationen.lesen", "reklamationen.schreiben", "wartung.lesen", "wartung.schreiben", "nachkalkulation.lesen", "checklisten.verwalten", "checklisten.freigeben", "aufmass.formen", "schadenfaelle.lesen", "schadenfaelle.schreiben", "schadenfaelle.versicherung", "qualitaet.nachfertigung", "objekte.lesen", "objekte.schreiben", "objekte.melden"];
+    readonly permissions: ["projekte.lesen", "projekte.planen", "einsaetze.lesen", "einsaetze.planen", "einsaetze.eigene", "reklamationen.lesen", "reklamationen.schreiben", "wartung.lesen", "wartung.schreiben", "nachkalkulation.lesen", "checklisten.verwalten", "checklisten.freigeben", "aufmass.formen", "schadenfaelle.lesen", "schadenfaelle.schreiben", "schadenfaelle.versicherung", "qualitaet.nachfertigung", "objekte.lesen", "objekte.schreiben", "objekte.melden", "nachweise.lesen", "nachweise.pflegen", "nachweise.freigeben"];
 }, {
     readonly key: "betriebsmittel";
     readonly name: string;
@@ -634,6 +635,16 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["objekte.lesen"];
     readonly menue: true;
     readonly mobil: 5.5;
+}, {
+    readonly key: "projekte.nachweise";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "nachweise";
+    };
+    readonly permissions: ["nachweise.lesen"];
+    readonly menue: true;
 }, {
     readonly key: "projekte.wartung";
     readonly modul: "projekte";
@@ -2795,6 +2806,18 @@ export declare const NUMMERNKREISE: {
         readonly sequenz: "objekt_nr_seq";
         readonly stellen: 5;
         readonly jahr: false;
+    };
+    readonly vorbemessung: {
+        readonly praefix: "VB";
+        readonly sequenz: "vorbemessung_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
+    };
+    readonly leistungserklaerung: {
+        readonly praefix: "LE";
+        readonly sequenz: "leistungserklaerung_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
     };
 };
 export type NummernkreisKey = keyof typeof NUMMERNKREISE;

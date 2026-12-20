@@ -1,5 +1,6 @@
 import { type HilfeThema } from './modell.js';
 export declare const HILFE: {
+    readonly "projekte.nachweise": HilfeThema;
     readonly "projekte.objekte": HilfeThema;
     readonly "vertrieb.leistungskatalog": HilfeThema;
     readonly "vertrieb.kalkulationsschemata": HilfeThema;

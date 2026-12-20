@@ -55,13 +55,13 @@ export declare function createDmsDocument(db: DbOrTx, store: FileStore, input: N
     reklamationId: string | null;
     betriebsmittelId: string | null;
     einsatzId: string | null;
+    objektId: string | null;
     dokumentDatum: string;
     bestellungId: string | null;
     korrespondent: string | null;
     tags: string[];
     vorschlagStatus: string | null;
     texterkennung: string | null;
-    objektId: string | null;
     createdAt: Date;
     updatedAt: Date;
     erechnung: Record<string, unknown> | null;
