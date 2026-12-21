@@ -628,6 +628,8 @@ export declare const HILFE: {
     readonly "allgemein.benachrichtigungen": HilfeThema;
     readonly "allgemein.anmeldung": HilfeThema;
     readonly "allgemein.app": HilfeThema;
+    readonly "allgemein.chat": HilfeThema;
+    readonly "administration.chat": HilfeThema;
     readonly "personal.fuehrerschein": HilfeThema;
     readonly "personal.fuehrerschein.eigene": HilfeThema;
     readonly "personal.fuehrerschein.pruefen": HilfeThema;

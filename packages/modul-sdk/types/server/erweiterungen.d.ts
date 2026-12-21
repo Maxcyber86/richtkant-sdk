@@ -999,5 +999,6 @@ export interface ModulAufgabe {
     name: string;
     intervallMs: number;
     funktion?: string;
+    pflicht?: boolean;
     run: (ctx: Ctx) => Promise<void>;
 }

@@ -61,6 +61,8 @@ export declare const ROUTES: {
     readonly wissenFrage: "/wissen/fragen/:id";
     readonly buchhaltung: "/finanzen/buchhaltung";
     readonly benachrichtigungen: "/benachrichtigungen";
+    readonly chat: "/chat";
+    readonly chatRaum: "/chat/:id";
     readonly lieferscheine: "/lieferscheine";
     readonly lieferschein: "/lieferscheine/:id";
     readonly mahnwesen: "/finanzen/mahnwesen";
@@ -129,7 +131,7 @@ export declare function pfad(route: RouteKey, params?: Record<string, string | n
 export declare const ERP_MODULE: readonly [{
     readonly key: "allgemein";
     readonly name: string;
-    readonly permissions: [];
+    readonly permissions: ["chat.nutzen", "chat.kanaele_verwalten", "chat.verwalten"];
 }, {
     readonly key: "vertrieb";
     readonly name: string;
@@ -230,6 +232,14 @@ export declare const FUNKTIONEN: readonly [{
     readonly ziel: {
         readonly route: "benachrichtigungen";
     };
+}, {
+    readonly key: "allgemein.chat";
+    readonly modul: "allgemein";
+    readonly label: string;
+    readonly ziel: {
+        readonly route: "chat";
+    };
+    readonly permissions: ["chat.nutzen"];
 }, {
     readonly key: "allgemein.anmeldung";
     readonly modul: "allgemein";
@@ -1346,6 +1356,21 @@ export declare const FUNKTIONEN: readonly [{
     readonly admin: "System";
     readonly rang: 39;
 }, {
+    readonly key: "administration.chat";
+    readonly modul: "administration";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["chat.verwalten"];
+    readonly admin: "System";
+    readonly rang: 39.5;
+}, {
     readonly key: "administration.sicherung";
     readonly modul: "administration";
     readonly label: string;
@@ -2379,6 +2404,12 @@ export declare const ENTITAETEN: {
         readonly label: string;
         readonly route: "anfrage";
         readonly funktion: "anfragen.anfragen";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
+    readonly chat_raum: {
+        readonly label: string;
+        readonly route: "chatRaum";
+        readonly funktion: "allgemein.chat";
         readonly pfad: (id: string, q?: Query) => string;
     };
     readonly projekt: {

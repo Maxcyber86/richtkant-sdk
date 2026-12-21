@@ -18,4 +18,5 @@ o: {
     code?: EigenerCode | null;
     fehl?: (art: string) => Promise<void>;
     frischUndCode?: boolean;
+    mfaDerAnmeldung?: boolean;
 }): Promise<'entra' | 'eigener_faktor'>;

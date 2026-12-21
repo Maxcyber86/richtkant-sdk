@@ -1,6 +1,6 @@
-# Modul-SDK und Modulvertrag 2.17.0
+# Modul-SDK und Modulvertrag 2.18.0
 
-Richtkant ERP 0.17.18 · Modulvertrag 2.17.0 · Stand 2026-12-20
+Richtkant ERP 0.17.19 · Modulvertrag 2.18.0 · Stand 2026-12-20
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Versionierter Vertrag zwischen Richtkant Core und Modulen: Versionierung, Abwärtskompatibilität und Deprecation, die vollständige
@@ -27,6 +27,8 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 | Neuer Erweiterungspunkt, neues optionales Feld in Manifest, `ServerModul`, `WebModul` oder einem Beitrag, neue optionale Slot-Prop, neuer SDK-Export | Minor (2.x.0) |
 | Klarstellung in Dokumentation oder Typkommentar ohne Formänderung | Patch (2.0.x) |
 | Entfernen oder Umbenennen eines Punkts, Exports oder Felds, neues Pflichtfeld, geänderte Signatur oder Bedeutung | Major (3.0.0) |
+
+**Was 2.18.0 gegenüber 2.17.0 ändert (0.17.19, Minor, abwärtskompatibel; unabhängige Prüfung U29) – Pflichtaufgaben und Fertigungssperre:** (1) **`ModulHintergrundaufgabe.pflicht`** (optional): die Aufgabe läuft eine Minute nach dem Start und danach im Intervall, unabhängig von Modulstatus und Funktionsschalter (`funktion` wird dann nicht ausgewertet) – für Pflichten wie Löschfristen personenbezogener Daten, die auch nach dem Abschalten einer Funktion gelten; die Aufgabe prüft selbst, ob Daten vorhanden sind (eine Abfrage, kein Fehler ohne Daten). Wartung pausiert auch Pflichtaufgaben. (2) **Server-SDK `vorbemessungSperre(tx, { auftragIds?, quellen? })`:** die zentrale Sperre offener Vorbemessungen (C23) – Quellen führen über die Auftragspositionen zu Aufträgen und Projekten; ist dort eine Vorbemessung offen bzw. ihre Position seit der Freigabe geändert, folgt 409 mit dem Code VORBEMESSUNG_OFFEN und den Nummern. Jede Ausgabe einer Maschinendatei aus der Fertigung ruft sie in einer Transaktion auf. Wer einen der Punkte nutzt, erklärt `vertrag: '^2.18.0'` und Core `>=0.17.19`; Module mit Vertrag bis 2.17.0 laufen unverändert (ein Core bis 0.17.18 ignoriert `pflicht` nicht stillschweigend, sondern lehnt das Modul über den Vertragsbereich ab).
 
 **Was 2.17.0 gegenüber 2.16.0 ändert – Türsysteme und Fremdimport:** (1) **Server-SDK:** `encrypt(key, klartext, aad?)`/`decrypt(key, chiffrat, aad?)` (AES-256-GCM, Format `v1.<iv>.<tag>.<daten>`; mit `aad`, z. B. der Kennung des Datensatzes, lässt sich ein Chiffrat nicht unbemerkt einem anderen Datensatz zuordnen – Entschlüsseln nur mit derselben Angabe; den Schlüssel leitet das Modul selbst ab, z. B. per HKDF aus `SECRET_KEY` mit eigenem Zweck), `ageVerschluesselnPuffer(klar, ziel)` (Ziel `{ passphrase }` bzw. `{ empfaenger }`; Export im offenen Format age, ohne Richtkant zu öffnen), `pdfSchriften(texte?, sprache?)` (Schriftsatz mit eingebetteten Unicode-Schriften nach Schriftsystem und Texten; angemeldet am Dokument über `pdfSchriftenAnmelden(doc, satz)` unter den Namen `r`, `m`, `b` – die Signatur setzt die PDF-Bibliothek des Core voraus und ist nicht im Entwicklerpaket), `unterschriftBildPruefen(dataUrl)` (Prüfung eines Unterschriftsbilds wie im Core: Aufbau und Abmessungen des PNG, sonst 400). (2) **Web-SDK:** `SignaturePad` (Unterschriftsfeld, `ref` vom Typ `SignaturePadHandle`, `onChange(gueltig)`). (3) **`@gm/core`:** `formelEntschaerfen` (Schutz vor Formel-Einschleusung in CSV-Ausgaben für Menschen, eine Regel für Core und Module; nicht für Maschinenformate), `csvSteuerzeichenEntfernen` (Steuerzeichen außer Tabulator und Zeilenumbruch), Fremdimport (C26): `importprofilSchema`, `importprofilZuordnungSchema`, `fremdimportLesen`, `fremdimportVergleich` mit den Typen `ImportprofilEingabe`, `ImportprofilZuordnung`, `FremdInhalt`, `FremdPosition`, `FremdTeil`, `FremdUnterschiede` und den Grenzen `FREMDIMPORT_GRENZEN`, `FREMDIMPORT_FORMATE`. (4) **Manifest:** `vertraulicheRechte` (Rechte, die die IT-Administration ab Werk nicht erhält; Administration und Geschäftsführung erhalten alle Modulrechte) und `kiSperre` (`{ label, pfade }`: Pfadpräfixe relativ zu `/api/v1`, die nie über KI-Assistent, KI-Zugriff (MCP) oder API laufen – auch nicht lesend, wie die zentrale Sperrliste; API-Zugänge erhalten 403 `API_GESPERRT`). Keine neue Abhängigkeit. Laufzeit der Images ab 0.17.18 Node 26.15.1 LTS.
 
@@ -91,7 +93,7 @@ Alle Typen sind im SDK exportiert. Ein Beitrag zählt nur, solange sein Modul wi
 | `plugin` | Routen unter `/api/v1`, gekapselt durch Modulwache und Plugin-Hülle |
 | `beimStart(ctx)` | idempotente Startaufgabe (nur aktive Module) |
 | `beiInstallation(ctx, { erstinstallation, archivId })` | 2.0.0: einmalig bei der Installation, z. B. Vorgabedaten |
-| `hintergrund[]` | wiederkehrende Aufgaben (`name`, `intervallMs`, `funktion?`, `run`) |
+| `hintergrund[]` | wiederkehrende Aufgaben (`name`, `intervallMs`, `funktion?`, `pflicht?` ab 2.18.0, `run`) |
 | `erweiterungen` | `ErweiterungsSatz` (unten) |
 | `hilfe` | Hilfeartikel des Moduls |
 | `migrationsOrdner` | eigener Migrationsordner (`daten.migrationen = 'eigen'`) |

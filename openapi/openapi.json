@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.17.18",
+    "version": "0.17.19",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent."
   },
   "components": {
@@ -18658,6 +18658,17 @@
             "schema": {
               "type": "string",
               "enum": [
+                "auswahl"
+              ]
+            },
+            "in": "query",
+            "name": "felder",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
                 "liste",
                 "seite"
               ]
@@ -20677,31 +20688,6 @@
           }
         },
         "operationId": "getCustomersByIdDatenschutz"
-      }
-    },
-    "/api/v1/customers/{id}/datenschutz/auskunft": {
-      "get": {
-        "tags": [
-          "Datenschutz"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-            },
-            "in": "path",
-            "name": "id",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        },
-        "operationId": "getCustomersByIdDatenschutzAuskunft"
       }
     },
     "/api/v1/customers/{id}/datenschutz/loeschen": {
@@ -48863,31 +48849,6 @@
           }
         },
         "operationId": "getModule"
-      }
-    },
-    "/api/v1/module/archive/{id}/datei": {
-      "get": {
-        "tags": [
-          "Administration"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-            },
-            "in": "path",
-            "name": "id",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        },
-        "operationId": "getModuleArchiveByIdDatei"
       }
     },
     "/api/v1/module/pakete": {
@@ -82398,6 +82359,9 @@
     },
     {
       "name": "Buchhaltung & Zahlungsverkehr"
+    },
+    {
+      "name": "Chat"
     },
     {
       "name": "Datenhaushalt"

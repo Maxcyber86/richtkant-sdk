@@ -13,6 +13,11 @@ export interface ModulHintergrundaufgabe {
     intervallMs: number;
     /** Funktion, deren Schaltzustand die Aufgabe steuert (optional) */
     funktion?: FunktionKey | string;
+    /**
+     * 0.17.19 (unabhängige Prüfung U29-03): Pflichtaufgabe (z. B. Löschfrist personenbezogener Daten) – läuft kurz nach dem Start und danach im
+     * Intervall, unabhängig vom Modulstatus und vom Funktionsschalter, solange Daten vorhanden sind (die Aufgabe prüft das selbst). Optional, additiv.
+     */
+    pflicht?: boolean;
     run: (ctx: Ctx) => Promise<void>;
 }
 export type ServerErweiterungen = ErweiterungsSatz;

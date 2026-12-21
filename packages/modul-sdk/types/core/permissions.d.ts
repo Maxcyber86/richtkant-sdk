@@ -149,5 +149,8 @@ export declare const PERMISSIONS: {
     readonly 'nachweise.lesen': string;
     readonly 'nachweise.pflegen': string;
     readonly 'nachweise.freigeben': string;
+    readonly 'chat.nutzen': string;
+    readonly 'chat.kanaele_verwalten': string;
+    readonly 'chat.verwalten': string;
 };
 export type Permission = keyof typeof PERMISSIONS;
