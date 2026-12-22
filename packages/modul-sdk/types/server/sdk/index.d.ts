@@ -39,3 +39,6 @@ export { ageVerschluesselnPuffer } from '../lib/age.js';
 export { pdfSchriften } from '../services/pdfschriften.js';
 export { unterschriftBildPruefen } from '../services/unterschriften.js';
 export { vorbemessungSperre } from '../services/nachweise/vorbemessung.js';
+export { feldDefinitionen, eigeneFelderEingabe, eigeneFelderAusgabe, eigeneFelderFiltern } from '../services/eigene-felder.js';
+export { eigeneFelderFilter, eigeneFelderSortierung, eigeneFelderListe, eigeneFelderExportSpalten, eigeneFelderSuche, eigeneFelderProtokoll } from '../services/eigene-felder-listen.js';
+export type { FeldDefinition, FeldArt, EigeneFelderObjekt, EigeneFelderWerte, EigeneFelderKontext } from '../../core/eigene-felder.js';

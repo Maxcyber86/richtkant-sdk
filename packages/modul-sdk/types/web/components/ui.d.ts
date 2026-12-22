@@ -41,7 +41,8 @@ export declare function SelectInput({ label, hint, error, className, id, childre
     busy?: boolean;
 }): import("react").JSX.Element;
 /** Zahleneingabe mit deutschem Dezimalkomma. Liefert null bei leerer Eingabe. */
-export declare function NumberInput({ label, value, onChange, unit, digits, min, max, hint, className, id, disabled, placeholder, required, fixed, ariaLabel, onScanCode, }: {
+export declare function NumberInput({ label, value, onChange, unit, digits, min, max, hint, className, id, disabled, placeholder, required, fixed, ariaLabel, onScanCode, error, }: {
+    error?: string | null;
     /** Zugänglicher Name, wenn keine sichtbare Beschriftung vorhanden ist */
     ariaLabel?: string;
     /**
@@ -212,7 +213,7 @@ export declare function FormularGueltigkeitsBereich({ children }: {
  * Dialog. Mit `onSubmit` sind Inhalt und Fußzeile ein Formular: Enter in einem einzeiligen Feld löst den Knopf mit
  * `type="submit"` aus (0.15.0, UX-Prozesstest), Esc schließt wie bisher.
  */
-export declare function Dialog({ open, onClose, title, children, footer, width, onSubmit, }: {
+export declare function Dialog({ open, onClose, title, children, footer, width, onSubmit, seite, }: {
     open: boolean;
     onClose: () => void;
     title: string;
@@ -220,6 +221,7 @@ export declare function Dialog({ open, onClose, title, children, footer, width, 
     footer?: ReactNode;
     width?: number;
     onSubmit?: () => void;
+    seite?: boolean;
 }): import("react").JSX.Element;
 export declare function ConfirmDialog({ open, title, children, confirmLabel, onConfirm, onClose, busy, danger, }: {
     open: boolean;

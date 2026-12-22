@@ -48,6 +48,7 @@ export interface Phone {
     nummerE164?: string | null;
 }
 export interface Customer {
+    eigeneFelder?: Record<string, unknown>;
     id: string;
     kundennummer: string;
     name: string;
@@ -121,6 +122,7 @@ export interface Customer {
     }[];
 }
 export interface Supplier {
+    eigeneFelder?: Record<string, unknown>;
     id: string;
     lieferantennummer: string;
     name: string;
@@ -141,6 +143,7 @@ export interface Supplier {
     isTest: boolean;
 }
 export interface Article {
+    eigeneFelder?: Record<string, unknown>;
     id: string;
     artikelnummer: string;
     bezeichnung: string;

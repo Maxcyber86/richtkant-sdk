@@ -121,6 +121,7 @@ export declare const PERMISSIONS: {
     readonly 'druckvorgaben.verwalten': string;
     readonly 'api.verwalten': string;
     readonly 'erweiterungen.verwalten': string;
+    readonly 'felder.verwalten': string;
     readonly 'anfragen.stellen': string;
     readonly 'anfragen.entscheiden': string;
     readonly 'anfragen.alle_sehen': string;

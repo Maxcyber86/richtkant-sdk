@@ -2,6 +2,25 @@ export declare const customers: import("drizzle-orm/pg-core").PgTableWithColumns
     name: "customers";
     schema: undefined;
     columns: {
+        eigeneFelder: import("drizzle-orm/pg-core").PgColumn<{
+            name: "eigene_felder";
+            tableName: "customers";
+            dataType: "json";
+            columnType: "PgJsonb";
+            data: Record<string, unknown>;
+            driverParam: unknown;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {
+            $type: Record<string, unknown>;
+        }>;
         createdAt: import("drizzle-orm/pg-core").PgColumn<{
             name: "created_at";
             tableName: "customers";
@@ -902,6 +921,25 @@ export declare const suppliers: import("drizzle-orm/pg-core").PgTableWithColumns
     name: "suppliers";
     schema: undefined;
     columns: {
+        eigeneFelder: import("drizzle-orm/pg-core").PgColumn<{
+            name: "eigene_felder";
+            tableName: "suppliers";
+            dataType: "json";
+            columnType: "PgJsonb";
+            data: Record<string, unknown>;
+            driverParam: unknown;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {
+            $type: Record<string, unknown>;
+        }>;
         createdAt: import("drizzle-orm/pg-core").PgColumn<{
             name: "created_at";
             tableName: "suppliers";
@@ -1419,6 +1457,25 @@ export declare const articles: import("drizzle-orm/pg-core").PgTableWithColumns<
     name: "articles";
     schema: undefined;
     columns: {
+        eigeneFelder: import("drizzle-orm/pg-core").PgColumn<{
+            name: "eigene_felder";
+            tableName: "articles";
+            dataType: "json";
+            columnType: "PgJsonb";
+            data: Record<string, unknown>;
+            driverParam: unknown;
+            notNull: true;
+            hasDefault: true;
+            isPrimaryKey: false;
+            isAutoincrement: false;
+            hasRuntimeDefault: false;
+            enumValues: undefined;
+            baseColumn: never;
+            identity: undefined;
+            generated: undefined;
+        }, {}, {
+            $type: Record<string, unknown>;
+        }>;
         createdAt: import("drizzle-orm/pg-core").PgColumn<{
             name: "created_at";
             tableName: "articles";

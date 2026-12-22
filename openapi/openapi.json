@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.17.21",
+    "version": "0.17.22",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent."
   },
   "components": {
@@ -611,6 +611,893 @@
           }
         },
         "operationId": "getAdminDmsEingaengeByIdRegeln"
+      }
+    },
+    "/api/v1/admin/eigene-felder": {
+      "get": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "kunde",
+                "ansprechpartner",
+                "lieferant",
+                "artikel",
+                "projekt",
+                "beleg",
+                "belegposition",
+                "einsatz",
+                "reklamation",
+                "mitarbeiter",
+                "betriebsmittel",
+                "objekt"
+              ]
+            },
+            "in": "query",
+            "name": "objekt",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAdminEigeneFelder"
+      },
+      "post": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "objekt": {
+                    "type": "string",
+                    "enum": [
+                      "kunde",
+                      "ansprechpartner",
+                      "lieferant",
+                      "artikel",
+                      "projekt",
+                      "beleg",
+                      "belegposition",
+                      "einsatz",
+                      "reklamation",
+                      "mitarbeiter",
+                      "betriebsmittel",
+                      "objekt"
+                    ]
+                  },
+                  "art": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "textlang",
+                      "zahl",
+                      "betrag",
+                      "prozent",
+                      "datum",
+                      "janein",
+                      "auswahl",
+                      "mehrfachauswahl",
+                      "verweis",
+                      "email",
+                      "telefon",
+                      "link",
+                      "bewertung",
+                      "formel"
+                    ]
+                  },
+                  "bezeichnung": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 100
+                    }
+                  },
+                  "hilfetext": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 500
+                    }
+                  },
+                  "platzhalter": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 100
+                    }
+                  },
+                  "gruppeId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "breite": {
+                    "default": "halb",
+                    "type": "string",
+                    "enum": [
+                      "halb",
+                      "ganz"
+                    ]
+                  },
+                  "einstellungen": {
+                    "default": {},
+                    "type": "object",
+                    "additionalProperties": {}
+                  },
+                  "pflicht": {
+                    "default": "nein",
+                    "type": "string",
+                    "enum": [
+                      "nein",
+                      "immer",
+                      "ab_status"
+                    ]
+                  },
+                  "pflichtStatus": {
+                    "default": [],
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]{1,40}$"
+                    }
+                  },
+                  "bedingung": {
+                    "default": null,
+                    "nullable": true,
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "feld": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                          },
+                          "art": {
+                            "type": "string",
+                            "enum": [
+                              "hatWert"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "feld",
+                          "art"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "feld": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                          },
+                          "art": {
+                            "type": "string",
+                            "enum": [
+                              "gleich"
+                            ]
+                          },
+                          "wert": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "boolean"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "feld",
+                          "art",
+                          "wert"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "feld": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                          },
+                          "art": {
+                            "type": "string",
+                            "enum": [
+                              "enthaelt"
+                            ]
+                          },
+                          "wert": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "feld",
+                          "art",
+                          "wert"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ],
+                    "type": "object"
+                  },
+                  "standardwert": {
+                    "default": null
+                  },
+                  "portal": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "druck": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "personenbezug": {
+                    "default": "keiner",
+                    "type": "string",
+                    "enum": [
+                      "keiner",
+                      "kunde",
+                      "mitarbeiter",
+                      "besonders"
+                    ]
+                  },
+                  "durchsuchbar": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "listeStandard": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "objekt",
+                  "art",
+                  "bezeichnung"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postAdminEigeneFelder"
+      }
+    },
+    "/api/v1/admin/eigene-felder/fuellgrad": {
+      "get": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "kunde",
+                "ansprechpartner",
+                "lieferant",
+                "artikel",
+                "projekt",
+                "beleg",
+                "belegposition",
+                "einsatz",
+                "reklamation",
+                "mitarbeiter",
+                "betriebsmittel",
+                "objekt"
+              ]
+            },
+            "in": "query",
+            "name": "objekt",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAdminEigeneFelderFuellgrad"
+      }
+    },
+    "/api/v1/admin/eigene-felder/gruppen": {
+      "get": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "kunde",
+                "ansprechpartner",
+                "lieferant",
+                "artikel",
+                "projekt",
+                "beleg",
+                "belegposition",
+                "einsatz",
+                "reklamation",
+                "mitarbeiter",
+                "betriebsmittel",
+                "objekt"
+              ]
+            },
+            "in": "query",
+            "name": "objekt",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAdminEigeneFelderGruppen"
+      },
+      "post": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "objekt": {
+                    "type": "string",
+                    "enum": [
+                      "kunde",
+                      "ansprechpartner",
+                      "lieferant",
+                      "artikel",
+                      "projekt",
+                      "beleg",
+                      "belegposition",
+                      "einsatz",
+                      "reklamation",
+                      "mitarbeiter",
+                      "betriebsmittel",
+                      "objekt"
+                    ]
+                  },
+                  "bezeichnung": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 100
+                    }
+                  },
+                  "reihenfolge": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  }
+                },
+                "required": [
+                  "objekt",
+                  "bezeichnung"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postAdminEigeneFelderGruppen"
+      }
+    },
+    "/api/v1/admin/eigene-felder/gruppen/{id}": {
+      "patch": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "bezeichnung": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 100
+                    }
+                  },
+                  "reihenfolge": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "patchAdminEigeneFelderGruppenById"
+      },
+      "delete": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "deleteAdminEigeneFelderGruppenById"
+      }
+    },
+    "/api/v1/admin/eigene-felder/reihenfolge": {
+      "put": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "objekt": {
+                    "type": "string",
+                    "enum": [
+                      "kunde",
+                      "ansprechpartner",
+                      "lieferant",
+                      "artikel",
+                      "projekt",
+                      "beleg",
+                      "belegposition",
+                      "einsatz",
+                      "reklamation",
+                      "mitarbeiter",
+                      "betriebsmittel",
+                      "objekt"
+                    ]
+                  },
+                  "felder": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                        },
+                        "gruppeId": {
+                          "nullable": true,
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "objekt",
+                  "felder"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putAdminEigeneFelderReihenfolge"
+      }
+    },
+    "/api/v1/admin/eigene-felder/{id}": {
+      "patch": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "art": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "textlang",
+                      "zahl",
+                      "betrag",
+                      "prozent",
+                      "datum",
+                      "janein",
+                      "auswahl",
+                      "mehrfachauswahl",
+                      "verweis",
+                      "email",
+                      "telefon",
+                      "link",
+                      "bewertung",
+                      "formel"
+                    ]
+                  },
+                  "bezeichnung": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 100
+                    }
+                  },
+                  "hilfetext": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 500
+                    }
+                  },
+                  "platzhalter": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 100
+                    }
+                  },
+                  "gruppeId": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "breite": {
+                    "type": "string",
+                    "enum": [
+                      "halb",
+                      "ganz"
+                    ]
+                  },
+                  "einstellungen": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  },
+                  "pflicht": {
+                    "type": "string",
+                    "enum": [
+                      "nein",
+                      "immer",
+                      "ab_status"
+                    ]
+                  },
+                  "pflichtStatus": {
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]{1,40}$"
+                    }
+                  },
+                  "bedingung": {
+                    "nullable": true,
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "feld": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                          },
+                          "art": {
+                            "type": "string",
+                            "enum": [
+                              "hatWert"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "feld",
+                          "art"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "feld": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                          },
+                          "art": {
+                            "type": "string",
+                            "enum": [
+                              "gleich"
+                            ]
+                          },
+                          "wert": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "boolean"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "feld",
+                          "art",
+                          "wert"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "feld": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                          },
+                          "art": {
+                            "type": "string",
+                            "enum": [
+                              "enthaelt"
+                            ]
+                          },
+                          "wert": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "feld",
+                          "art",
+                          "wert"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ],
+                    "type": "object"
+                  },
+                  "standardwert": {},
+                  "portal": {
+                    "type": "boolean"
+                  },
+                  "druck": {
+                    "type": "boolean"
+                  },
+                  "personenbezug": {
+                    "type": "string",
+                    "enum": [
+                      "keiner",
+                      "kunde",
+                      "mitarbeiter",
+                      "besonders"
+                    ]
+                  },
+                  "durchsuchbar": {
+                    "type": "boolean"
+                  },
+                  "listeStandard": {
+                    "type": "boolean"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "patchAdminEigeneFelderById"
+      },
+      "delete": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "deleteAdminEigeneFelderById"
+      }
+    },
+    "/api/v1/admin/eigene-felder/{id}/archivieren": {
+      "post": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postAdminEigeneFelderByIdArchivieren"
+      }
+    },
+    "/api/v1/admin/eigene-felder/{id}/fuellgrad": {
+      "get": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAdminEigeneFelderByIdFuellgrad"
+      }
+    },
+    "/api/v1/admin/eigene-felder/{id}/wiederherstellen": {
+      "post": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postAdminEigeneFelderByIdWiederherstellen"
       }
     },
     "/api/v1/admin/email": {
@@ -4790,6 +5677,46 @@
           },
           {
             "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "artikelnummer"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^feld\\.[a-z][a-z0-9_]{0,39}$"
+                }
+              ]
+            },
+            "in": "query",
+            "name": "sort",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auf",
+                "ab"
+              ]
+            },
+            "in": "query",
+            "name": "richtung",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "in": "query",
+            "name": "felder",
+            "required": false
+          },
+          {
+            "schema": {
               "type": "string",
               "enum": [
                 "liste",
@@ -4838,6 +5765,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "artikelnummer": {
                     "type": "string",
                     "minLength": 1,
@@ -5047,6 +5979,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "artikelnummer": {
                     "type": "string",
                     "minLength": 1,
@@ -6179,8 +7116,7 @@
                       "quelle": {
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "darstellung": {
                         "type": "string",
@@ -6203,8 +7139,7 @@
                         "items": {
                           "type": "string",
                           "minLength": 1,
-                          "maxLength": 40,
-                          "pattern": "^[a-z0-9_]+$"
+                          "maxLength": 80
                         }
                       },
                       "dimension": {
@@ -6212,8 +7147,7 @@
                         "nullable": true,
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "zeitraster": {
                         "default": "monat",
@@ -6231,8 +7165,7 @@
                         "nullable": true,
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "filter": {
                         "default": [],
@@ -6244,7 +7177,7 @@
                             "feld": {
                               "type": "string",
                               "minLength": 1,
-                              "maxLength": 40
+                              "maxLength": 80
                             },
                             "operator": {
                               "type": "string",
@@ -6435,8 +7368,7 @@
                         "quelle": {
                           "type": "string",
                           "minLength": 1,
-                          "maxLength": 40,
-                          "pattern": "^[a-z0-9_]+$"
+                          "maxLength": 80
                         },
                         "darstellung": {
                           "type": "string",
@@ -6459,8 +7391,7 @@
                           "items": {
                             "type": "string",
                             "minLength": 1,
-                            "maxLength": 40,
-                            "pattern": "^[a-z0-9_]+$"
+                            "maxLength": 80
                           }
                         },
                         "dimension": {
@@ -6468,8 +7399,7 @@
                           "nullable": true,
                           "type": "string",
                           "minLength": 1,
-                          "maxLength": 40,
-                          "pattern": "^[a-z0-9_]+$"
+                          "maxLength": 80
                         },
                         "zeitraster": {
                           "default": "monat",
@@ -6487,8 +7417,7 @@
                           "nullable": true,
                           "type": "string",
                           "minLength": 1,
-                          "maxLength": 40,
-                          "pattern": "^[a-z0-9_]+$"
+                          "maxLength": 80
                         },
                         "filter": {
                           "default": [],
@@ -6500,7 +7429,7 @@
                               "feld": {
                                 "type": "string",
                                 "minLength": 1,
-                                "maxLength": 40
+                                "maxLength": 80
                               },
                               "operator": {
                                 "type": "string",
@@ -6709,8 +7638,7 @@
                       "quelle": {
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "darstellung": {
                         "type": "string",
@@ -6733,8 +7661,7 @@
                         "items": {
                           "type": "string",
                           "minLength": 1,
-                          "maxLength": 40,
-                          "pattern": "^[a-z0-9_]+$"
+                          "maxLength": 80
                         }
                       },
                       "dimension": {
@@ -6742,8 +7669,7 @@
                         "nullable": true,
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "zeitraster": {
                         "default": "monat",
@@ -6761,8 +7687,7 @@
                         "nullable": true,
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "filter": {
                         "default": [],
@@ -6774,7 +7699,7 @@
                             "feld": {
                               "type": "string",
                               "minLength": 1,
-                              "maxLength": 40
+                              "maxLength": 80
                             },
                             "operator": {
                               "type": "string",
@@ -6975,8 +7900,7 @@
                       "quelle": {
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "darstellung": {
                         "type": "string",
@@ -6999,8 +7923,7 @@
                         "items": {
                           "type": "string",
                           "minLength": 1,
-                          "maxLength": 40,
-                          "pattern": "^[a-z0-9_]+$"
+                          "maxLength": 80
                         }
                       },
                       "dimension": {
@@ -7008,8 +7931,7 @@
                         "nullable": true,
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "zeitraster": {
                         "default": "monat",
@@ -7027,8 +7949,7 @@
                         "nullable": true,
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "filter": {
                         "default": [],
@@ -7040,7 +7961,7 @@
                             "feld": {
                               "type": "string",
                               "minLength": 1,
-                              "maxLength": 40
+                              "maxLength": 80
                             },
                             "operator": {
                               "type": "string",
@@ -7355,8 +8276,7 @@
                             "quelle": {
                               "type": "string",
                               "minLength": 1,
-                              "maxLength": 40,
-                              "pattern": "^[a-z0-9_]+$"
+                              "maxLength": 80
                             },
                             "darstellung": {
                               "type": "string",
@@ -7379,8 +8299,7 @@
                               "items": {
                                 "type": "string",
                                 "minLength": 1,
-                                "maxLength": 40,
-                                "pattern": "^[a-z0-9_]+$"
+                                "maxLength": 80
                               }
                             },
                             "dimension": {
@@ -7388,8 +8307,7 @@
                               "nullable": true,
                               "type": "string",
                               "minLength": 1,
-                              "maxLength": 40,
-                              "pattern": "^[a-z0-9_]+$"
+                              "maxLength": 80
                             },
                             "zeitraster": {
                               "default": "monat",
@@ -7407,8 +8325,7 @@
                               "nullable": true,
                               "type": "string",
                               "minLength": 1,
-                              "maxLength": 40,
-                              "pattern": "^[a-z0-9_]+$"
+                              "maxLength": 80
                             },
                             "filter": {
                               "default": [],
@@ -7420,7 +8337,7 @@
                                   "feld": {
                                     "type": "string",
                                     "minLength": 1,
-                                    "maxLength": 40
+                                    "maxLength": 80
                                   },
                                   "operator": {
                                     "type": "string",
@@ -7731,8 +8648,7 @@
                             "quelle": {
                               "type": "string",
                               "minLength": 1,
-                              "maxLength": 40,
-                              "pattern": "^[a-z0-9_]+$"
+                              "maxLength": 80
                             },
                             "darstellung": {
                               "type": "string",
@@ -7755,8 +8671,7 @@
                               "items": {
                                 "type": "string",
                                 "minLength": 1,
-                                "maxLength": 40,
-                                "pattern": "^[a-z0-9_]+$"
+                                "maxLength": 80
                               }
                             },
                             "dimension": {
@@ -7764,8 +8679,7 @@
                               "nullable": true,
                               "type": "string",
                               "minLength": 1,
-                              "maxLength": 40,
-                              "pattern": "^[a-z0-9_]+$"
+                              "maxLength": 80
                             },
                             "zeitraster": {
                               "default": "monat",
@@ -7783,8 +8697,7 @@
                               "nullable": true,
                               "type": "string",
                               "minLength": 1,
-                              "maxLength": 40,
-                              "pattern": "^[a-z0-9_]+$"
+                              "maxLength": 80
                             },
                             "filter": {
                               "default": [],
@@ -7796,7 +8709,7 @@
                                   "feld": {
                                     "type": "string",
                                     "minLength": 1,
-                                    "maxLength": 40
+                                    "maxLength": 80
                                   },
                                   "operator": {
                                     "type": "string",
@@ -8103,8 +9016,7 @@
                       "quelle": {
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "darstellung": {
                         "type": "string",
@@ -8127,8 +9039,7 @@
                         "items": {
                           "type": "string",
                           "minLength": 1,
-                          "maxLength": 40,
-                          "pattern": "^[a-z0-9_]+$"
+                          "maxLength": 80
                         }
                       },
                       "dimension": {
@@ -8136,8 +9047,7 @@
                         "nullable": true,
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "zeitraster": {
                         "default": "monat",
@@ -8155,8 +9065,7 @@
                         "nullable": true,
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 40,
-                        "pattern": "^[a-z0-9_]+$"
+                        "maxLength": 80
                       },
                       "filter": {
                         "default": [],
@@ -8168,7 +9077,7 @@
                             "feld": {
                               "type": "string",
                               "minLength": 1,
-                              "maxLength": 40
+                              "maxLength": 80
                             },
                             "operator": {
                               "type": "string",
@@ -8387,12 +9296,12 @@
           {
             "schema": {
               "type": "string",
-              "maxLength": 40
+              "maxLength": 80
             },
             "in": "query",
             "name": "dimension",
             "required": true,
-            "description": "Schlüssel einer Dimension dieser Datenquelle"
+            "description": "Schlüssel einer Dimension dieser Datenquelle (eigene Felder: feld.<objekt>.<schluessel>)"
           },
           {
             "schema": {
@@ -10720,12 +11629,20 @@
           {
             "schema": {
               "default": "inventarnummer",
-              "type": "string",
-              "enum": [
-                "inventarnummer",
-                "produktbezeichnung",
-                "naechster_termin",
-                "geaendert"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "inventarnummer",
+                    "produktbezeichnung",
+                    "naechster_termin",
+                    "geaendert"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^feld\\.[a-z][a-z0-9_]{0,39}$"
+                }
               ]
             },
             "in": "query",
@@ -10773,6 +11690,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "inventarnummer": {
                     "nullable": true,
                     "type": "string",
@@ -13179,6 +14101,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "inventarnummer": {
                     "nullable": true,
                     "type": "string",
@@ -18624,18 +19551,26 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "name",
-                "kundennummer",
-                "status",
-                "ort",
-                "plz",
-                "email",
-                "betreuer",
-                "branche",
-                "kundengruppe",
-                "angelegt"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "name",
+                    "kundennummer",
+                    "status",
+                    "ort",
+                    "plz",
+                    "email",
+                    "betreuer",
+                    "branche",
+                    "kundengruppe",
+                    "angelegt"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^feld\\.[a-z][a-z0-9_]{0,39}$"
+                }
               ]
             },
             "in": "query",
@@ -18656,9 +19591,18 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "auswahl"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "auswahl"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "pattern": "^feld\\.(\\*|[a-z][a-z0-9_]{0,39})(,feld\\.(\\*|[a-z][a-z0-9_]{0,39}))*$"
+                }
               ]
             },
             "in": "query",
@@ -18715,6 +19659,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "typ": {
                     "type": "string",
                     "enum": [
@@ -19011,6 +19960,11 @@
                     "nullable": true,
                     "type": "object",
                     "properties": {
+                      "eigeneFelder": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                      },
                       "anrede": {
                         "nullable": true,
                         "type": "string",
@@ -19342,7 +20296,7 @@
           {
             "schema": {
               "type": "string",
-              "maxLength": 400
+              "maxLength": 2000
             },
             "in": "query",
             "name": "spalten",
@@ -19350,18 +20304,26 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "name",
-                "kundennummer",
-                "status",
-                "ort",
-                "plz",
-                "email",
-                "betreuer",
-                "branche",
-                "kundengruppe",
-                "angelegt"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "name",
+                    "kundennummer",
+                    "status",
+                    "ort",
+                    "plz",
+                    "email",
+                    "betreuer",
+                    "branche",
+                    "kundengruppe",
+                    "angelegt"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^feld\\.[a-z][a-z0-9_]{0,39}$"
+                }
               ]
             },
             "in": "query",
@@ -19592,6 +20554,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "typ": {
                     "type": "string",
                     "enum": [
@@ -19888,6 +20855,11 @@
                     "nullable": true,
                     "type": "object",
                     "properties": {
+                      "eigeneFelder": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                      },
                       "anrede": {
                         "nullable": true,
                         "type": "string",
@@ -20351,6 +21323,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "anrede": {
                     "nullable": true,
                     "type": "string",
@@ -20469,6 +21446,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "anrede": {
                     "nullable": true,
                     "type": "string",
@@ -22705,6 +23687,38 @@
           },
           {
             "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "angelegt"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^feld\\.[a-z][a-z0-9_]{0,39}$"
+                }
+              ]
+            },
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "description": "angelegt (Standard, neueste zuerst) oder feld.<schluessel> (eigenes Feld, nur format=seite)"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auf",
+                "ab"
+              ]
+            },
+            "in": "query",
+            "name": "richtung",
+            "required": false
+          },
+          {
+            "schema": {
               "type": "string",
               "enum": [
                 "liste",
@@ -22753,6 +23767,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "kundeId": {
                     "type": "string",
                     "format": "uuid",
@@ -22860,6 +23879,11 @@
                     "items": {
                       "type": "object",
                       "properties": {
+                        "eigeneFelder": {
+                          "type": "object",
+                          "additionalProperties": {},
+                          "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                        },
                         "typ": {
                           "type": "string",
                           "pattern": "^[a-z][a-z0-9_]{1,39}$"
@@ -23806,14 +24830,22 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "datum",
-                "nummer",
-                "kunde",
-                "faellig",
-                "betrag",
-                "status"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "datum",
+                    "nummer",
+                    "kunde",
+                    "faellig",
+                    "betrag",
+                    "status"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^feld\\.[a-z][a-z0-9_]{0,39}$"
+                }
               ]
             },
             "in": "query",
@@ -23831,6 +24863,15 @@
             },
             "in": "query",
             "name": "richtung",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "in": "query",
+            "name": "spalten",
             "required": false
           },
           {
@@ -24084,6 +25125,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "kundeId": {
                     "type": "string",
                     "format": "uuid",
@@ -24191,6 +25237,11 @@
                     "items": {
                       "type": "object",
                       "properties": {
+                        "eigeneFelder": {
+                          "type": "object",
+                          "additionalProperties": {},
+                          "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                        },
                         "typ": {
                           "type": "string",
                           "pattern": "^[a-z][a-z0-9_]{1,39}$"
@@ -26666,6 +27717,43 @@
         "operationId": "putDruckzweckeBySchluessel"
       }
     },
+    "/api/v1/eigene-felder": {
+      "get": {
+        "tags": [
+          "Eigene Felder"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "kunde",
+                "ansprechpartner",
+                "lieferant",
+                "artikel",
+                "projekt",
+                "beleg",
+                "belegposition",
+                "einsatz",
+                "reklamation",
+                "mitarbeiter",
+                "betriebsmittel",
+                "objekt"
+              ]
+            },
+            "in": "query",
+            "name": "objekt",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getEigeneFelder"
+      }
+    },
     "/api/v1/eingangsrechnungen": {
       "get": {
         "tags": [
@@ -28712,6 +29800,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "titel": {
                     "type": "string",
                     "minLength": 1,
@@ -30179,6 +31272,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "titel": {
                     "type": "string",
                     "minLength": 1,
@@ -34011,6 +35109,11 @@
                         "items": {
                           "type": "object",
                           "properties": {
+                            "eigeneFelder": {
+                              "type": "object",
+                              "additionalProperties": {},
+                              "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                            },
                             "typ": {
                               "type": "string",
                               "pattern": "^[a-z][a-z0-9_]{1,39}$"
@@ -34345,6 +35448,11 @@
                     "items": {
                       "type": "object",
                       "properties": {
+                        "eigeneFelder": {
+                          "type": "object",
+                          "additionalProperties": {},
+                          "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                        },
                         "typ": {
                           "type": "string",
                           "pattern": "^[a-z][a-z0-9_]{1,39}$"
@@ -50816,6 +51924,38 @@
             "in": "query",
             "name": "limit",
             "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^feld\\.[a-z][a-z0-9_]{0,39}$"
+            },
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "description": "feld.<schluessel> (eigenes Feld); ohne Angabe nach Anlage"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auf",
+                "ab"
+              ]
+            },
+            "in": "query",
+            "name": "richtung",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "in": "query",
+            "name": "felder",
+            "required": false,
+            "description": "eigene Felder der Antwort: feld.<schluessel>,… bzw. feld.*; ohne Angabe die Felder mit „Spalte in Listen“"
           }
         ],
         "responses": {
@@ -50836,6 +51976,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "kundeId": {
                     "type": "string",
                     "format": "uuid",
@@ -51257,6 +52402,11 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 4000
+                  },
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
                   }
                 }
               }
@@ -53511,6 +54661,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "vorname": {
                     "type": "string",
                     "minLength": 1,
@@ -53715,6 +54870,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "vorname": {
                     "type": "string",
                     "minLength": 1,
@@ -55872,6 +57032,11 @@
                       "kunde": {
                         "type": "object",
                         "properties": {
+                          "eigeneFelder": {
+                            "type": "object",
+                            "additionalProperties": {},
+                            "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                          },
                           "typ": {
                             "type": "string",
                             "enum": [
@@ -56173,6 +57338,11 @@
                         "nullable": true,
                         "type": "object",
                         "properties": {
+                          "eigeneFelder": {
+                            "type": "object",
+                            "additionalProperties": {},
+                            "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                          },
                           "anrede": {
                             "nullable": true,
                             "type": "string",
@@ -56283,6 +57453,11 @@
                       "ansprechpartner": {
                         "type": "object",
                         "properties": {
+                          "eigeneFelder": {
+                            "type": "object",
+                            "additionalProperties": {},
+                            "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                          },
                           "anrede": {
                             "nullable": true,
                             "type": "string",
@@ -56389,6 +57564,11 @@
                       "lieferant": {
                         "type": "object",
                         "properties": {
+                          "eigeneFelder": {
+                            "type": "object",
+                            "additionalProperties": {},
+                            "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                          },
                           "name": {
                             "type": "string",
                             "minLength": 1,
@@ -57483,6 +58663,48 @@
           },
           {
             "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "beginn"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^feld\\.[a-z][a-z0-9_]{0,39}$"
+                }
+              ]
+            },
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "description": "beginn (Standard) oder feld.<schluessel> (eigenes Feld)"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auf",
+                "ab"
+              ]
+            },
+            "in": "query",
+            "name": "richtung",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "in": "query",
+            "name": "felder",
+            "required": false,
+            "description": "eigene Felder der Antwort: feld.<schluessel>,… bzw. feld.*; ohne Angabe die Felder mit „Spalte in Listen“"
+          },
+          {
+            "schema": {
               "type": "string",
               "enum": [
                 "liste",
@@ -57531,6 +58753,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "titel": {
                     "type": "string",
                     "minLength": 3,
@@ -58062,6 +59289,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "titel": {
                     "type": "string",
                     "minLength": 3,
@@ -59776,6 +61008,37 @@
           },
           {
             "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "standard"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^feld\\.[a-z][a-z0-9_]{0,39}$"
+                }
+              ]
+            },
+            "in": "query",
+            "name": "sort",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auf",
+                "ab"
+              ]
+            },
+            "in": "query",
+            "name": "richtung",
+            "required": false
+          },
+          {
+            "schema": {
               "type": "string",
               "enum": [
                 "liste",
@@ -59824,6 +61087,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "titel": {
                     "type": "string",
                     "minLength": 3,
@@ -60013,6 +61281,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "titel": {
                     "type": "string",
                     "minLength": 3,
@@ -69790,6 +71063,37 @@
           },
           {
             "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "name"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^feld\\.[a-z][a-z0-9_]{0,39}$"
+                }
+              ]
+            },
+            "in": "query",
+            "name": "sort",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auf",
+                "ab"
+              ]
+            },
+            "in": "query",
+            "name": "richtung",
+            "required": false
+          },
+          {
+            "schema": {
               "type": "string",
               "enum": [
                 "liste",
@@ -69838,6 +71142,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "name": {
                     "type": "string",
                     "minLength": 1,
@@ -70105,6 +71414,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "name": {
                     "type": "string",
                     "minLength": 1,
@@ -70407,6 +71721,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "anrede": {
                     "nullable": true,
                     "type": "string",
@@ -70525,6 +71844,11 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "eigeneFelder": {
+                    "type": "object",
+                    "additionalProperties": {},
+                    "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                  },
                   "anrede": {
                     "nullable": true,
                     "type": "string",
@@ -73794,6 +75118,11 @@
                     "items": {
                       "type": "object",
                       "properties": {
+                        "eigeneFelder": {
+                          "type": "object",
+                          "additionalProperties": {},
+                          "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                        },
                         "typ": {
                           "type": "string",
                           "pattern": "^[a-z][a-z0-9_]{1,39}$"
@@ -74178,6 +75507,11 @@
                     "items": {
                       "type": "object",
                       "properties": {
+                        "eigeneFelder": {
+                          "type": "object",
+                          "additionalProperties": {},
+                          "description": "Eigene Felder des Datensatzes (Administration › Eigene Felder): Objekt Schlüssel → Wert. Nur angegebene Schlüssel ändern sich, null bzw. leer entfernt den Wert; ohne Angabe bleiben die gespeicherten Werte. Unbekannte Schlüssel ergeben 400 VALIDIERUNG (Feldpfad eigeneFelder.<schluessel>), Werte archivierter Felder bleiben erhalten und sind nicht änderbar, Formelfelder werden berechnet. Werte: Text als Zeichenkette, Zahl und Prozent als Zahl, Betrag in ganzen Cent, Datum JJJJ-MM-TT, Ja/Nein als true/false, Auswahl als Schlüssel, Mehrfachauswahl als Liste, Verweis als UUID, Bewertung 1–5. Definitionen: GET /api/v1/eigene-felder?objekt=…"
+                        },
                         "typ": {
                           "type": "string",
                           "pattern": "^[a-z][a-z0-9_]{1,39}$"
@@ -82396,6 +83730,9 @@
     },
     {
       "name": "DMS-Eingang"
+    },
+    {
+      "name": "Eigene Felder"
     },
     {
       "name": "Eingangsrechnungen"

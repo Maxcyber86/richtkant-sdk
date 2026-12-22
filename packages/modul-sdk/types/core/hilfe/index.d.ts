@@ -385,6 +385,7 @@ export declare const HILFE: {
     readonly "administration.benachrichtigungen.kanaele": HilfeThema;
     readonly "administration.benachrichtigungen.arten": HilfeThema;
     readonly "administration.benachrichtigungen.zeiten": HilfeThema;
+    readonly "administration.eigene_felder": HilfeThema;
     readonly "administration.auswahllisten": HilfeThema;
     readonly "modul.administration": HilfeThema;
     readonly "administration.systemuebersicht": HilfeThema;

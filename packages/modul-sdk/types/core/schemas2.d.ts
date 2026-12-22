@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { POSITION_TYPES } from './documents.js';
 export declare const positionInputSchema: z.ZodObject<{
+    eigeneFelder: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     typ: z.ZodType<(typeof POSITION_TYPES)[number], (typeof POSITION_TYPES)[number]>;
     artikelId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     quelleId: z.ZodOptional<z.ZodNullable<z.ZodString>>;

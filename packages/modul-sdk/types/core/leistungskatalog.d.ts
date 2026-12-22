@@ -80,8 +80,8 @@ export declare const kalkulationsschemaEingabeSchema: z.ZodObject<{
     }, z.core.$strip>>>;
     rundung: z.ZodDefault<z.ZodEnum<{
         cent: "cent";
-        euro: "euro";
         zehn_cent: "zehn_cent";
+        euro: "euro";
     }>>;
     preisalterTage: z.ZodDefault<z.ZodNumber>;
     standard: z.ZodDefault<z.ZodBoolean>;

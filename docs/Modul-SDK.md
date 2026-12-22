@@ -1,6 +1,6 @@
-# Modul-SDK und Modulvertrag 2.19.0
+# Modul-SDK und Modulvertrag 2.20.0
 
-Richtkant ERP 0.17.21 · Modulvertrag 2.19.0 · Stand 2026-12-21
+Richtkant ERP 0.17.22 · Modulvertrag 2.20.0 · Stand 2026-12-21
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Versionierter Vertrag zwischen Richtkant Core und Modulen: Versionierung, Abwärtskompatibilität und Deprecation, die vollständige
@@ -15,7 +15,7 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 
 ## 1. Vertrag und Versionierung
 
-- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.10.0'` (ab 0.17.11; 2.9.0 ab 0.17.10; 2.8.0 ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
+- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.20.0'` (ab 0.17.22; 2.19.0 ab 0.17.21; 2.18.0 ab 0.17.19; 2.17.0 ab 0.17.18; 2.16.0 ab 0.17.17; 2.15.0 ab 0.17.16; 2.10.0 ab 0.17.11; 2.9.0 ab 0.17.10; 2.8.0 ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
 - **Anforderung des Moduls:** `manifest.vertrag` ist ein Semver-Bereich, in der Regel `'^2.0.0'` (Minor- und Patch-Versionen des Vertrags 2 sind zulässig). Ein Modul, das einen erst mit 2.1.0 eingeführten Punkt nutzt, erklärt `'^2.1.0'`; ein Core mit 2.0.0 lehnt es dann ab.
 - **Prüfung:** `vertragKompatibel(anforderung)` (Registry). Kompatibel, wenn `MODUL_VERTRAG_VERSION` den Bereich erfüllt. Unterstützte ältere Hauptversionen (`MODUL_VERTRAG_UNTERSTUETZT`, derzeit `[1, 2]`) werden zusätzlich angenommen; sie stehen in `MODUL_VERTRAG_VERALTET` und erzeugen einen Hinweis (`VERTRAG_VERALTET`, sichtbar in `GET /module/pakete` als `hinweise`), keinen Fehler.
 - **Abbildung der Altform:** Die bis 0.13.0 übliche Zahl `vertrag: 1` gilt als `'^1.0.0'`; eine einfache Version wie `'2.0.0'` gilt als `'^2.0.0'`.
@@ -27,6 +27,8 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 | Neuer Erweiterungspunkt, neues optionales Feld in Manifest, `ServerModul`, `WebModul` oder einem Beitrag, neue optionale Slot-Prop, neuer SDK-Export | Minor (2.x.0) |
 | Klarstellung in Dokumentation oder Typkommentar ohne Formänderung | Patch (2.0.x) |
 | Entfernen oder Umbenennen eines Punkts, Exports oder Felds, neues Pflichtfeld, geänderte Signatur oder Bedeutung | Major (3.0.0) |
+
+**Was 2.20.0 gegenüber 2.19.0 ändert – eigene Felder der Kernobjekte:** neue Exporte des Server-SDK (`@gm/server/sdk`), keine neuen Erweiterungspunkte. (1) **Definitionen lesen:** `feldDefinitionen(db, objekt)` liefert die Definitionen eines Kernobjekts (`EigeneFelderObjekt`: `kunde`, `ansprechpartner`, `lieferant`, `artikel`, `projekt`, `beleg`, `belegposition`, `einsatz`, `reklamation`, `mitarbeiter`, `betriebsmittel`, `objekt`; Typ `FeldDefinition`, Feldart `FeldArt`). (2) **Werte prüfen:** `eigeneFelderEingabe(db, objekt, eingabe, alt, …)` prüft und normalisiert die Werte (`EigeneFelderWerte`, Schlüssel → Wert) und wirft 400 mit dem Code VALIDIERUNG und dem Feldpfad eigeneFelder.<schluessel>. (3) **Ausgeben:** `eigeneFelderAusgabe(db, objekt, werte, kontext)` bzw. `eigeneFelderFiltern(defs, werte, kontext)` mit `EigeneFelderKontext` (`intern`, `portal`, `druck`, `ki`) – im Kundenportal nur Felder mit Freigabe für das Portal, auf Belegen nur mit Freigabe für den Druck, an die KI keine besonders schützenswerten Felder. (4) **Listen:** `eigeneFelderFilter` (Filter `feld.<schluessel>`), `eigeneFelderSortierung`, `eigeneFelderListe`, `eigeneFelderExportSpalten`, `eigeneFelderSuche` und `eigeneFelderProtokoll` (geänderte Schlüssel ohne Werte fürs Änderungsprotokoll). Spalten- und Feldschlüssel stammen nur aus geprüften Definitionen. Wer einen der Exporte nutzt, erklärt `vertrag: '^2.20.0'` und Core `>=0.17.22`; Module mit Vertrag bis 2.19.0 laufen unverändert.
 
 **Was 2.18.0 gegenüber 2.17.0 ändert (0.17.19, Minor, abwärtskompatibel; unabhängige Prüfung U29) – Pflichtaufgaben und Fertigungssperre:** (1) **`ModulHintergrundaufgabe.pflicht`** (optional): die Aufgabe läuft eine Minute nach dem Start und danach im Intervall, unabhängig von Modulstatus und Funktionsschalter (`funktion` wird dann nicht ausgewertet) – für Pflichten wie Löschfristen personenbezogener Daten, die auch nach dem Abschalten einer Funktion gelten; die Aufgabe prüft selbst, ob Daten vorhanden sind (eine Abfrage, kein Fehler ohne Daten). Wartung pausiert auch Pflichtaufgaben. (2) **Server-SDK `vorbemessungSperre(tx, { auftragIds?, quellen? })`:** die zentrale Sperre offener Vorbemessungen (C23) – Quellen führen über die Auftragspositionen zu Aufträgen und Projekten; ist dort eine Vorbemessung offen bzw. ihre Position seit der Freigabe geändert, folgt 409 mit dem Code VORBEMESSUNG_OFFEN und den Nummern. Jede Ausgabe einer Maschinendatei aus der Fertigung ruft sie in einer Transaktion auf. Wer einen der Punkte nutzt, erklärt `vertrag: '^2.18.0'` und Core `>=0.17.19`; Module mit Vertrag bis 2.17.0 laufen unverändert (ein Core bis 0.17.18 ignoriert `pflicht` nicht stillschweigend, sondern lehnt das Modul über den Vertragsbereich ab).
 

@@ -195,7 +195,7 @@ export declare const ERP_MODULE: readonly [{
     readonly key: "administration";
     readonly name: string;
     readonly einzeln: true;
-    readonly permissions: ["einstellungen.verwalten", "benutzer.verwalten", "system.backup", "system.speicherziele", "system.exit", "system.audit", "system.testdaten", "sicherheit.verwalten", "betrieb.metriken", "import.ausfuehren", "ki.nutzen", "ki.import", "ki.verwalten", "ki.assistent", "api.verwalten", "erweiterungen.verwalten", "mail.postfach", "system.wartung", "betrieb.fernzugriff", "geraete.lesen", "geraete.verwalten", "druckvorgaben.verwalten", "datenhaushalt.lesen", "datenhaushalt.verwalten"];
+    readonly permissions: ["einstellungen.verwalten", "benutzer.verwalten", "system.backup", "system.speicherziele", "system.exit", "system.audit", "system.testdaten", "sicherheit.verwalten", "betrieb.metriken", "import.ausfuehren", "ki.nutzen", "ki.import", "ki.verwalten", "ki.assistent", "api.verwalten", "erweiterungen.verwalten", "felder.verwalten", "mail.postfach", "system.wartung", "betrieb.fernzugriff", "geraete.lesen", "geraete.verwalten", "druckvorgaben.verwalten", "datenhaushalt.lesen", "datenhaushalt.verwalten"];
 }];
 export type ModulKey = (typeof ERP_MODULE)[number]['key'];
 /**
@@ -2180,6 +2180,21 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["einstellungen.verwalten"];
     readonly admin: "Fachbereiche";
     readonly rang: 62.5;
+}, {
+    readonly key: "administration.eigene_felder";
+    readonly modul: "administration";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["felder.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 62.6;
 }, {
     readonly key: "projekte.stundensaetze";
     readonly modul: "projekte";

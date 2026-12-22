@@ -34,6 +34,7 @@ export declare const SPERRKLASSEN: {
     readonly vorbemessungAuftrag: 81801;
     readonly zulaessigkeit: 81802;
     readonly herstellererklaerung: 81803;
+    readonly eigeneFelder: 81811;
 };
 export type Sperrklasse = keyof typeof SPERRKLASSEN;
 /** Warten auf die Sperre (bis zum Ende der Transaktion gehalten) */
