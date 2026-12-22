@@ -1,7 +1,7 @@
 import type { Permission } from './permissions.js';
 export declare const ROUTES: {
     readonly start: "/";
-    readonly konto: "/konto";
+    readonly konto: "/konto/:bereich?";
     readonly kunden: "/kunden";
     readonly kunde: "/kunden/:id";
     readonly lieferanten: "/lieferanten";

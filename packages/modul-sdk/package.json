@@ -1,7 +1,7 @@
 {
   "name": "@richtkant/modul-sdk",
-  "version": "0.17.23",
-  "description": "Typdeklarationen der Modul-Schnittstelle von Richtkant ERP 0.17.23 (Modulvertrag 2.21.0)",
+  "version": "0.17.24",
+  "description": "Typdeklarationen der Modul-Schnittstelle von Richtkant ERP 0.17.24 (Modulvertrag 2.21.0)",
   "license": "Apache-2.0",
   "author": "Christian Heitzer (https://www.heitzer.info)",
   "type": "module",
@@ -28,7 +28,7 @@
     "README.md"
   ],
   "richtkant": {
-    "core": "0.17.23",
+    "core": "0.17.24",
     "vertrag": "2.21.0"
   },
   "peerDependencies": {

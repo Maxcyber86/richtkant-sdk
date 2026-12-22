@@ -1,3 +1,4 @@
+import type { Profilbild } from '../../core/profilbild.js';
 import type { AnyFunktionKey } from '../../core/navigation.js';
 import type { ErechnungFormat } from '../../core/erechnung.js';
 export interface Me {
@@ -45,6 +46,8 @@ export interface BenutzerEinstellungen {
     /** Funktionsschlüssel aus dem Anwendungsverzeichnis */
     favoriten?: AnyFunktionKey[];
     adminNavZu?: string[];
+    /** Profilbild (Avatar oder eigenes Bild); geändert über /konto/profilbild */
+    profilbild?: Profilbild;
 }
 export interface Phone {
     typ: 'festnetz' | 'mobil' | 'fax' | 'zentrale';

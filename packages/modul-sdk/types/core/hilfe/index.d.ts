@@ -464,6 +464,8 @@ export declare const HILFE: {
     readonly "auswertungen.berichte.vorlagen": HilfeThema;
     readonly "auswertungen.berichte.datenquelle": HilfeThema;
     readonly "auswertungen.berichte.darstellung": HilfeThema;
+    readonly "auswertungen.berichte.liste": HilfeThema;
+    readonly "auswertungen.berichte.eigene_felder": HilfeThema;
     readonly "auswertungen.berichte.gruppierung": HilfeThema;
     readonly "auswertungen.berichte.zeitraum": HilfeThema;
     readonly "auswertungen.berichte.filter": HilfeThema;
@@ -623,6 +625,7 @@ export declare const HILFE: {
     readonly "allgemein.uebersicht.angebote": HilfeThema;
     readonly "allgemein.konto": HilfeThema;
     readonly "allgemein.konto.profil": HilfeThema;
+    readonly "allgemein.konto.profilbild": HilfeThema;
     readonly "allgemein.konto.microsoft": HilfeThema;
     readonly "allgemein.konto.kennwort": HilfeThema;
     readonly "allgemein.konto.anmeldung": HilfeThema;

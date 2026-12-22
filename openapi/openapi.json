@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.17.23",
+    "version": "0.17.24",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent."
   },
   "components": {
@@ -7129,12 +7129,21 @@
                           "gestapelt",
                           "ring",
                           "tabelle",
-                          "pivot"
+                          "pivot",
+                          "liste"
                         ]
                       },
                       "kennzahlen": {
-                        "minItems": 1,
                         "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        }
+                      },
+                      "spalten": {
+                        "maxItems": 12,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -7184,11 +7193,14 @@
                               "enum": [
                                 "gleich",
                                 "ungleich",
-                                "enthaelt"
+                                "enthaelt",
+                                "zwischen",
+                                "leer",
+                                "gefuellt"
                               ]
                             },
                             "werte": {
-                              "minItems": 1,
+                              "default": [],
                               "maxItems": 50,
                               "type": "array",
                               "items": {
@@ -7199,8 +7211,7 @@
                           },
                           "required": [
                             "feld",
-                            "operator",
-                            "werte"
+                            "operator"
                           ]
                         }
                       },
@@ -7381,12 +7392,21 @@
                             "gestapelt",
                             "ring",
                             "tabelle",
-                            "pivot"
+                            "pivot",
+                            "liste"
                           ]
                         },
                         "kennzahlen": {
-                          "minItems": 1,
                           "maxItems": 4,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "spalten": {
+                          "maxItems": 12,
                           "type": "array",
                           "items": {
                             "type": "string",
@@ -7436,11 +7456,14 @@
                                 "enum": [
                                   "gleich",
                                   "ungleich",
-                                  "enthaelt"
+                                  "enthaelt",
+                                  "zwischen",
+                                  "leer",
+                                  "gefuellt"
                                 ]
                               },
                               "werte": {
-                                "minItems": 1,
+                                "default": [],
                                 "maxItems": 50,
                                 "type": "array",
                                 "items": {
@@ -7451,8 +7474,7 @@
                             },
                             "required": [
                               "feld",
-                              "operator",
-                              "werte"
+                              "operator"
                             ]
                           }
                         },
@@ -7651,12 +7673,21 @@
                           "gestapelt",
                           "ring",
                           "tabelle",
-                          "pivot"
+                          "pivot",
+                          "liste"
                         ]
                       },
                       "kennzahlen": {
-                        "minItems": 1,
                         "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        }
+                      },
+                      "spalten": {
+                        "maxItems": 12,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -7706,11 +7737,14 @@
                               "enum": [
                                 "gleich",
                                 "ungleich",
-                                "enthaelt"
+                                "enthaelt",
+                                "zwischen",
+                                "leer",
+                                "gefuellt"
                               ]
                             },
                             "werte": {
-                              "minItems": 1,
+                              "default": [],
                               "maxItems": 50,
                               "type": "array",
                               "items": {
@@ -7721,8 +7755,7 @@
                           },
                           "required": [
                             "feld",
-                            "operator",
-                            "werte"
+                            "operator"
                           ]
                         }
                       },
@@ -7913,12 +7946,21 @@
                           "gestapelt",
                           "ring",
                           "tabelle",
-                          "pivot"
+                          "pivot",
+                          "liste"
                         ]
                       },
                       "kennzahlen": {
-                        "minItems": 1,
                         "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        }
+                      },
+                      "spalten": {
+                        "maxItems": 12,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -7968,11 +8010,14 @@
                               "enum": [
                                 "gleich",
                                 "ungleich",
-                                "enthaelt"
+                                "enthaelt",
+                                "zwischen",
+                                "leer",
+                                "gefuellt"
                               ]
                             },
                             "werte": {
-                              "minItems": 1,
+                              "default": [],
                               "maxItems": 50,
                               "type": "array",
                               "items": {
@@ -7983,8 +8028,7 @@
                           },
                           "required": [
                             "feld",
-                            "operator",
-                            "werte"
+                            "operator"
                           ]
                         }
                       },
@@ -8289,12 +8333,21 @@
                                 "gestapelt",
                                 "ring",
                                 "tabelle",
-                                "pivot"
+                                "pivot",
+                                "liste"
                               ]
                             },
                             "kennzahlen": {
-                              "minItems": 1,
                               "maxItems": 4,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              }
+                            },
+                            "spalten": {
+                              "maxItems": 12,
                               "type": "array",
                               "items": {
                                 "type": "string",
@@ -8344,11 +8397,14 @@
                                     "enum": [
                                       "gleich",
                                       "ungleich",
-                                      "enthaelt"
+                                      "enthaelt",
+                                      "zwischen",
+                                      "leer",
+                                      "gefuellt"
                                     ]
                                   },
                                   "werte": {
-                                    "minItems": 1,
+                                    "default": [],
                                     "maxItems": 50,
                                     "type": "array",
                                     "items": {
@@ -8359,8 +8415,7 @@
                                 },
                                 "required": [
                                   "feld",
-                                  "operator",
-                                  "werte"
+                                  "operator"
                                 ]
                               }
                             },
@@ -8661,12 +8716,21 @@
                                 "gestapelt",
                                 "ring",
                                 "tabelle",
-                                "pivot"
+                                "pivot",
+                                "liste"
                               ]
                             },
                             "kennzahlen": {
-                              "minItems": 1,
                               "maxItems": 4,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              }
+                            },
+                            "spalten": {
+                              "maxItems": 12,
                               "type": "array",
                               "items": {
                                 "type": "string",
@@ -8716,11 +8780,14 @@
                                     "enum": [
                                       "gleich",
                                       "ungleich",
-                                      "enthaelt"
+                                      "enthaelt",
+                                      "zwischen",
+                                      "leer",
+                                      "gefuellt"
                                     ]
                                   },
                                   "werte": {
-                                    "minItems": 1,
+                                    "default": [],
                                     "maxItems": 50,
                                     "type": "array",
                                     "items": {
@@ -8731,8 +8798,7 @@
                                 },
                                 "required": [
                                   "feld",
-                                  "operator",
-                                  "werte"
+                                  "operator"
                                 ]
                               }
                             },
@@ -9029,12 +9095,21 @@
                           "gestapelt",
                           "ring",
                           "tabelle",
-                          "pivot"
+                          "pivot",
+                          "liste"
                         ]
                       },
                       "kennzahlen": {
-                        "minItems": 1,
                         "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        }
+                      },
+                      "spalten": {
+                        "maxItems": 12,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -9084,11 +9159,14 @@
                               "enum": [
                                 "gleich",
                                 "ungleich",
-                                "enthaelt"
+                                "enthaelt",
+                                "zwischen",
+                                "leer",
+                                "gefuellt"
                               ]
                             },
                             "werte": {
-                              "minItems": 1,
+                              "default": [],
                               "maxItems": 50,
                               "type": "array",
                               "items": {
@@ -9099,8 +9177,7 @@
                           },
                           "required": [
                             "feld",
-                            "operator",
-                            "werte"
+                            "operator"
                           ]
                         }
                       },
@@ -48444,6 +48521,177 @@
         "operationId": "postLieferscheineByIdWarenausgang"
       }
     },
+    "/api/v1/listen/ansichten": {
+      "get": {
+        "tags": [
+          "Allgemein"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]{1,80}$"
+            },
+            "in": "query",
+            "name": "liste",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getListenAnsichten"
+      },
+      "post": {
+        "tags": [
+          "Allgemein"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "liste": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._-]{1,80}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "filter": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "spalten": {
+                    "default": null,
+                    "nullable": true,
+                    "maxItems": 120,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._-]{1,80}$"
+                    }
+                  },
+                  "geteilt": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "liste",
+                  "name",
+                  "filter"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postListenAnsichten"
+      }
+    },
+    "/api/v1/listen/ansichten/{id}": {
+      "put": {
+        "tags": [
+          "Allgemein"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "liste": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._-]{1,80}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "filter": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "spalten": {
+                    "default": null,
+                    "nullable": true,
+                    "maxItems": 120,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._-]{1,80}$"
+                    }
+                  },
+                  "geteilt": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "liste",
+                  "name",
+                  "filter"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putListenAnsichtenById"
+      },
+      "delete": {
+        "tags": [
+          "Allgemein"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "deleteListenAnsichtenById"
+      }
+    },
     "/api/v1/lohn/einstellungen": {
       "get": {
         "tags": [
@@ -58630,6 +58878,66 @@
           }
         },
         "operationId": "deleteProduktnachweiseById"
+      }
+    },
+    "/api/v1/profilbilder": {
+      "get": {
+        "tags": [
+          "Profilbilder"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getProfilbilder"
+      }
+    },
+    "/api/v1/profilbilder/{id}": {
+      "get": {
+        "tags": [
+          "Profilbilder"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": "klein",
+              "type": "string",
+              "enum": [
+                "klein",
+                "gross"
+              ]
+            },
+            "in": "query",
+            "name": "groesse",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "in": "query",
+            "name": "v",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getProfilbilderById"
       }
     },
     "/api/v1/projekte": {
@@ -83694,6 +84002,9 @@
       "name": "Administration"
     },
     {
+      "name": "Allgemein"
+    },
+    {
       "name": "Anfragen"
     },
     {
@@ -83893,6 +84204,9 @@
     },
     {
       "name": "Produktnachweise"
+    },
+    {
+      "name": "Profilbilder"
     },
     {
       "name": "Projekte"

@@ -16,8 +16,8 @@ export declare const positionInputSchema: z.ZodObject<{
     lieferscheinPositionId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     preisquelle: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
         kundenpreis: "kundenpreis";
-        rabattgruppe: "rabattgruppe";
         listenpreis: "listenpreis";
+        rabattgruppe: "rabattgruppe";
     }>>>;
     preisVorschlag: z.ZodOptional<z.ZodBoolean>;
     positionId: z.ZodOptional<z.ZodNullable<z.ZodString>>;

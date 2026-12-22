@@ -20,17 +20,17 @@ export declare const belegZeichnungSchema: z.ZodObject<{
         art: z.ZodLiteral<"pfad">;
         d: z.ZodString;
         linie: z.ZodOptional<z.ZodEnum<{
+            leer: "leer";
             linie: "linie";
             linie2: "linie2";
             flaeche: "flaeche";
-            leer: "leer";
             akzent: "akzent";
         }>>;
         fuellung: z.ZodOptional<z.ZodEnum<{
+            leer: "leer";
             linie: "linie";
             linie2: "linie2";
             flaeche: "flaeche";
-            leer: "leer";
             akzent: "akzent";
         }>>;
         staerke: z.ZodOptional<z.ZodNumber>;
@@ -42,17 +42,17 @@ export declare const belegZeichnungSchema: z.ZodObject<{
         y: z.ZodNumber;
         r: z.ZodNumber;
         linie: z.ZodOptional<z.ZodEnum<{
+            leer: "leer";
             linie: "linie";
             linie2: "linie2";
             flaeche: "flaeche";
-            leer: "leer";
             akzent: "akzent";
         }>>;
         fuellung: z.ZodOptional<z.ZodEnum<{
+            leer: "leer";
             linie: "linie";
             linie2: "linie2";
             flaeche: "flaeche";
-            leer: "leer";
             akzent: "akzent";
         }>>;
         staerke: z.ZodOptional<z.ZodNumber>;
@@ -64,10 +64,10 @@ export declare const belegZeichnungSchema: z.ZodObject<{
         x2: z.ZodNumber;
         y2: z.ZodNumber;
         linie: z.ZodOptional<z.ZodEnum<{
+            leer: "leer";
             linie: "linie";
             linie2: "linie2";
             flaeche: "flaeche";
-            leer: "leer";
             akzent: "akzent";
         }>>;
         staerke: z.ZodOptional<z.ZodNumber>;
@@ -86,10 +86,10 @@ export declare const belegZeichnungSchema: z.ZodObject<{
         }>>;
         drehung: z.ZodOptional<z.ZodNumber>;
         farbe: z.ZodOptional<z.ZodEnum<{
+            leer: "leer";
             linie: "linie";
             linie2: "linie2";
             flaeche: "flaeche";
-            leer: "leer";
             akzent: "akzent";
         }>>;
     }, z.core.$strip>], "art">>;

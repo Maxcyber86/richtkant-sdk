@@ -41,20 +41,20 @@ export interface NewDmsDocument {
 /** 0.16.14: nimmt auch eine laufende Transaktion (die eigene Transaktion wird dann ein Sicherungspunkt) */
 export declare function createDmsDocument(db: DbOrTx, store: FileStore, input: NewDmsDocument): Promise<{
     quelle: string;
-    kundeId: string | null;
-    notiz: string | null;
     id: string;
     artikelId: string | null;
     titel: string;
     typ: string;
-    lieferantId: string | null;
-    nummer: string;
-    projektId: string | null;
     belegId: string | null;
+    nummer: string;
+    notiz: string | null;
+    kundeId: string | null;
     mitarbeiterId: string | null;
-    reklamationId: string | null;
-    betriebsmittelId: string | null;
     einsatzId: string | null;
+    betriebsmittelId: string | null;
+    projektId: string | null;
+    reklamationId: string | null;
+    lieferantId: string | null;
     objektId: string | null;
     dokumentDatum: string;
     bestellungId: string | null;
