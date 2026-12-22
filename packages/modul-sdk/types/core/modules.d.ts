@@ -77,6 +77,8 @@ declare const NOTIFICATION_TYPES_CORE: {
     readonly fuehrerschein_ergebnis: string;
     readonly fuehrerschein_pruefung: string;
     readonly ladungstraeger_frist: string;
+    readonly chat_erinnerung: string;
+    readonly chat_erwaehnungen: string;
     readonly system: string;
 };
 /** Benachrichtigungsart: Core oder (0.13.0) Art eines Moduls (manifest.kataloge.benachrichtigungsarten) */

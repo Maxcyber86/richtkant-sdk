@@ -152,5 +152,6 @@ export declare const PERMISSIONS: {
     readonly 'chat.nutzen': string;
     readonly 'chat.kanaele_verwalten': string;
     readonly 'chat.verwalten': string;
+    readonly 'chat.gesamtexport': string;
 };
 export type Permission = keyof typeof PERMISSIONS;

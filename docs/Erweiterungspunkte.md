@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.19 · Modulvertrag 2.18.0 · Stand 2026-12-20
+Richtkant ERP 0.17.20 · Modulvertrag 2.18.0 · Stand 2026-12-21
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:

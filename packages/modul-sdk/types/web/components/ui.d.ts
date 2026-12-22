@@ -123,10 +123,11 @@ export interface AktionsEintrag {
  * 0.15.0 (VT-19): Überlaufmenü „Weitere“ für seltenere Aktionen, vor allem in Kopfzeilen auf dem Smartphone. Bedienung wie das
  * Benutzermenü: Pfeiltasten, Pos1/Ende, Esc (Fokus zurück zum Knopf), Tab bzw. Klick außerhalb schließt.
  */
-export declare function AktionsMenue({ label, eintraege, className }: {
+export declare function AktionsMenue({ label, eintraege, className, nurSymbol }: {
     label?: string;
     eintraege: AktionsEintrag[];
-    className?: string;
+    className?: string; /** 0.17.20: nur das Symbol „⋯“ (Name als Beschriftung für Screenreader), z. B. je Zeile im Chat */
+    nurSymbol?: boolean;
 }): import("react").JSX.Element | null;
 export declare function Badge({ tone, children }: {
     tone?: 'neutral' | 'float' | 'warn' | 'err' | 'test';
@@ -237,8 +238,17 @@ interface Toast {
     text: string;
     /** Anzahl gleicher Meldungen, die zusammengefasst wurden */
     anzahl: number;
+    /** 0.17.20 (Chat-Verwaltung): eine Aktion zur Meldung, z. B. „Rückgängig“; die Meldung bleibt dann `dauerMs` sichtbar (Vorgabe 8 s) */
+    aktion?: ToastAktion;
 }
-export declare const useToast: () => (tone: Toast["tone"], text: string) => void;
+export interface ToastAktion {
+    label: string;
+    onClick: () => void;
+    dauerMs?: number;
+    /** wird aufgerufen, wenn die Meldung ohne Aktion endet (Zeitablauf, Schließen) – z. B. verzögertes Ausführen nach „Rückgängig“-Frist */
+    onEnde?: () => void;
+}
+export declare const useToast: () => (tone: Toast["tone"], text: string, aktion?: ToastAktion) => void;
 export declare function Table({ children, className }: {
     children: ReactNode; /** 0.13.1: z. B. `table-fixed` für stabile Spaltenbreiten */
     className?: string;

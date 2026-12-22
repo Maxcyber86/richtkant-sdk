@@ -131,7 +131,7 @@ export declare function pfad(route: RouteKey, params?: Record<string, string | n
 export declare const ERP_MODULE: readonly [{
     readonly key: "allgemein";
     readonly name: string;
-    readonly permissions: ["chat.nutzen", "chat.kanaele_verwalten", "chat.verwalten"];
+    readonly permissions: ["chat.nutzen", "chat.kanaele_verwalten", "chat.verwalten", "chat.gesamtexport"];
 }, {
     readonly key: "vertrieb";
     readonly name: string;
