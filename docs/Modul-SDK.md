@@ -1,6 +1,6 @@
-# Modul-SDK und Modulvertrag 2.18.0
+# Modul-SDK und Modulvertrag 2.19.0
 
-Richtkant ERP 0.17.20 · Modulvertrag 2.18.0 · Stand 2026-12-21
+Richtkant ERP 0.17.21 · Modulvertrag 2.19.0 · Stand 2026-12-21
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Versionierter Vertrag zwischen Richtkant Core und Modulen: Versionierung, Abwärtskompatibilität und Deprecation, die vollständige
@@ -139,6 +139,7 @@ Alle Typen sind im SDK exportiert. Ein Beitrag zählt nur, solange sein Modul wi
 | `stuecklistenQuellen` | `StuecklistenQuelle` (`quelleTyp`, optional `positionstyp`, `titel`, `recht`, `auswahl`, `teile`) | 0.17.16: Quellen der mehrstufigen Stückliste (Element → Baugruppe → Teil); |
 | `oeffnungsElemente` | `OeffnungsElementBeitrag` (`modul`, `titel`, `recht`, `oeffnungen`) | 0.17.16: Öffnungen mit Rohbaumaß für Elemente anderer Module; Holzbau liefert Öffnungen der Wandelemente |
 | `anschlussBedarfe` | `AnschlussBedarfBeitrag` (`modul`, `titel`, `recht`, `bedarfe`) | 0.17.16: elektrische Anschlüsse für das Modul Elektro; |
+| `chatZiele` | `ChatZielBeitrag` (`art` = `<modul>.<art>`, `befehl`, `label`, `rechte`, `klasse`, `vorhanden`, optional `verborgen`, `anzeige`, `suchen`, `link`) | 0.17.21: Ziele des Moduls für `/`-Befehle und Karten im Chat. Der Core prüft je Betrachter (P1–P5): Recht (eines von `rechte`), danach `verborgen` (Zeilenrechte); `anzeige` erhält nur Ziele mit Zugriff, Beträge nur mit `preise.vk`/`preise.ek` der Sicht; ohne aktives Modul erscheint die Karte als „nicht mehr vorhanden“. `suchen` beachtet `isTest`. Core-Befehle haben Vorrang bei gleichem Namen. |
 | `datenarten` | `DatenartBeitrag` (`@gm/server/sdk`; Regel als Daten plus Rückrufe `kandidaten`, `ausfuehren`, `statistik`, optional `einzeln`, `frist`, `hinweis`) | 0.17.1: Datenarten des Moduls im Datenhaushalt (Abschnitt 3b). Angezeigt immer; ausgeführt nur bei wirksam aktivem Modul |
 
 **Manifest: `interneWerte`** – Kennzeichnung interner Werte, Abschnitt 3a.
@@ -159,6 +160,7 @@ Katalogarten, Importadapter und Laufzwecke registrieren Module beim Laden über 
 | `aa.quelleDetail` | `aa` | beliebig |
 | `lieferant.reiter` | `lieferantId`, `entwurf`, `setzen(feld, wert)`; statische Angaben `reiter: WebReiterAngaben` an der Komponente | Reiter |
 | `datenuebernahme.katalogLauf` | `laufId`; Schlüssel des Beitrags = Zweck der Katalogart | 0.17.1: Laufansicht einer Katalogart auf der gemeinsamen Laufseite unter Administration › Datenübernahme (`?lauf=<id>`). Ohne Beitrag zeigt der Core die allgemeine Laufansicht. |
+| `chat.karte` | `karte` (`ChatKarte`) | 0.17.21 (Vertrag 2.19.0, optional): eigener Inhalt der Karte eines Chat-Ziels des Moduls; Schlüssel des Beitrags = Zielart. Rahmen, Link, Freigabehinweis und Rücknahme bleiben im Core; ohne Beitrag zeigt der Core Art, Nummer, Titel, Status und Kennwert |
 | `kunde.abschnitte`, `beleg.quellenDialog`, `kalkulationen.quelle` | reserviert (keine Aufrufstelle) | – |
 
 ```tsx

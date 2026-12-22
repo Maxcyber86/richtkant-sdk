@@ -938,7 +938,47 @@ export interface HerstellerProduktQuelle {
         name: string;
     }[]>;
 }
+/** Sicht der betrachtenden Person für Chat-Ziele: Kennung, Rollen und wirksame Rechte (inaktive Konten ohne Rechte) */
+export interface ChatZielSicht {
+    id: string;
+    rollen: readonly string[];
+    rechte: ReadonlySet<string>;
+}
+export interface ChatZielBeitrag {
+    art: string;
+    /** Befehl ohne „/“ (Kleinbuchstaben, eindeutig; Core-Befehle haben Vorrang) */
+    befehl: string;
+    /** Beschriftung im Befehlsmenü und auf der Karte (Textschicht des Moduls) */
+    readonly label: string;
+    /** Leserechte, eines genügt */
+    rechte: readonly string[];
+    /** Schutzklasse für Freigaben trotz fehlenden Rechts */
+    klasse: 'dokumente' | 'einkauf' | 'belege' | 'kunden' | 'projekte' | 'stammdaten' | 'wissen' | 'personal';
+    /** vorhandene Ziele unter den Kennungen */
+    vorhanden(db: DbOrTx, ids: readonly string[]): Promise<Set<string>>;
+    /** optionale Zeilenrechte: Kennungen, die die Person trotz Recht nicht sehen darf */
+    verborgen?(db: DbOrTx, sicht: ChatZielSicht, ids: readonly string[]): Promise<Set<string>>;
+    /** Karteninhalt; Beträge nur mit Preisrecht der Sicht (`preise.vk`/`preise.ek`) */
+    anzeige(db: DbOrTx, sicht: ChatZielSicht, ids: readonly string[]): Promise<Map<string, {
+        titel: string;
+        nummer: string | null;
+        status: string | null;
+        kennwert: string | null;
+    }>>;
+    /** Suche für das Befehlsmenü (höchstens `limit`, leer = zuletzt bearbeitet) */
+    suchen(db: DbOrTx, sicht: ChatZielSicht, q: string, opt: {
+        limit: number;
+        isTest: boolean;
+    }): Promise<{
+        id: string;
+        titel: string;
+        untertitel: string | null;
+    }[]>;
+    /** Adresse zum Öffnen (Permalink des Moduls) oder null */
+    link(id: string): string | null;
+}
 export interface ErweiterungsSatz {
+    chatZiele?: ChatZielBeitrag[];
     vorbemessungArten?: VorbemessungArtBeitrag[];
     zulaessigkeitsBereiche?: ZulaessigkeitBereichBeitrag[];
     herstellerProdukte?: HerstellerProduktQuelle[];

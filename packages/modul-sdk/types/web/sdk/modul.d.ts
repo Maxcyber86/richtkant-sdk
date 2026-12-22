@@ -1,11 +1,12 @@
 import type { ComponentClass, ComponentType, LazyExoticComponent, ReactNode } from 'react';
+import type { ChatKarte } from '../../core/chat.js';
 import type { ModulChangelogEintrag } from '../../core/modulsystem/changelog.js';
 import type { ModulManifest } from '../../core/modulsystem/vertrag.js';
 import type { HilfeThema } from '../../core/hilfe/modell.js';
 export type ModulIcon = ComponentType<{
     className?: string;
 }>;
-export type WebSlot = 'kunde.abschnitte' | 'artikel.formular' | 'fertigung.geometrie' | 'beleg.positionsHinweis' | 'beleg.quellenDialog' | 'kalkulationen.quelle' | 'aa.quelleDetail' | 'lieferant.reiter' | 'datenuebernahme.katalogLauf' | 'vorbemessung.eingabe';
+export type WebSlot = 'kunde.abschnitte' | 'artikel.formular' | 'fertigung.geometrie' | 'beleg.positionsHinweis' | 'beleg.quellenDialog' | 'kalkulationen.quelle' | 'aa.quelleDetail' | 'lieferant.reiter' | 'datenuebernahme.katalogLauf' | 'vorbemessung.eingabe' | 'chat.karte';
 /**
  * Vertrag 2.0.0: Props je Slot (Teil des Vertrags; Änderungen nur additiv, neue optionale Props = Minor).
  * Der Core übergibt genau diese Props; ein Beitrag darf weitere Props ignorieren. Slots ohne Aufrufstelle im Core
@@ -58,6 +59,10 @@ export interface WebSlotProps {
         wert: Record<string, unknown> | null;
         setzen: (wert: Record<string, unknown>) => void;
         gueltigMelden: (gueltig: boolean) => void;
+    };
+    /** Inhalt der Karte (ohne Rahmen und Link, die setzt der Core); nur für Betrachter mit Zugriff bzw. Freigabe */
+    'chat.karte': {
+        karte: ChatKarte;
     };
 }
 /** Komponente eines Slot-Beitrags mit den Props des Slots */

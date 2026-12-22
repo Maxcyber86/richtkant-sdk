@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.20 · Modulvertrag 2.18.0 · Stand 2026-12-21
+Richtkant ERP 0.17.21 · Modulvertrag 2.19.0 · Stand 2026-12-21
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -30,6 +30,7 @@ Server-Teil eines Moduls
 
 | Feld | Pflicht | Typ | Beschreibung |
 |---|---|---|---|
+| `chatZiele` | nein | `ChatZielBeitrag[]` | – |
 | `vorbemessungArten` | nein | `VorbemessungArtBeitrag[]` | – |
 | `zulaessigkeitsBereiche` | nein | `ZulaessigkeitBereichBeitrag[]` | – |
 | `herstellerProdukte` | nein | `HerstellerProduktQuelle[]` | – |
@@ -99,6 +100,7 @@ Web-Teil eines Moduls
 | `lieferant.reiter` | `{ lieferantId: string \| null; entwurf: Record<string, unknown>; setzen: (feld: string, wert: unknown) => void; }` |
 | `datenuebernahme.katalogLauf` | `{ laufId: string; }` |
 | `vorbemessung.eingabe` | `{ wert: Record<string, unknown> \| null; setzen: (wert: Record<string, unknown>) => void; gueltigMelden: (gueltig: boolean) => void; …` |
+| `chat.karte` | `{ karte: ChatKarte; }` |
 
 ## Manifest: ModulManifest (`@gm/core`)
 

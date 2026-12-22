@@ -1,6 +1,7 @@
 export { Fertigungsroute, Maschinenprofil, RoutenSchritt } from './arbeitsplanung.js';
 export { KI_INTERN_GRUENDE, KiInternGrund, KiRoutenEinstufung } from './assistent.js';
 export { BELEG_ZEICHNUNG_STAERKE_MAX, BelegZeichnung, zeichnungGrundstaerke } from './belegbilder.js';
+export { CHAT_MODUL_ZIEL_MUSTER, ChatKarte, ChatModulZielArt, ChatSchutzklasse, ChatZielArt } from './chat.js';
 export { DatenartRegel, DatenartRegelEingabe } from './datenhaushalt.js';
 export { DatenuebernahmeModulArt } from './datenuebernahme.js';
 export { DemoModulDef, istDemoName } from './demodaten.js';
