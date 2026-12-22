@@ -1,6 +1,6 @@
 import { type StartOhneNetzEinstellungen } from '../../core/start-ohne-netz.js';
 import type { Me } from './types';
-export type StartMe = Pick<Me, 'id' | 'benutzername' | 'anzeigename' | 'rollen' | 'rollenNamen' | 'berechtigungen' | 'nurLesen' | 'einstellungen' | 'deaktiviert' | 'module'>;
+export type StartMe = Pick<Me, 'id' | 'benutzername' | 'anzeigename' | 'rollen' | 'rollenNamen' | 'berechtigungen' | 'nurLesen' | 'einstellungen' | 'deaktiviert' | 'edition' | 'module'>;
 interface PinHash {
     salz: string;
     hash: string;

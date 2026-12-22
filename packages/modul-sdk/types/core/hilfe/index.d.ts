@@ -413,6 +413,7 @@ export declare const HILFE: {
     readonly "administration.testdaten": HilfeThema;
     readonly "administration.testdaten.verwalten": HilfeThema;
     readonly "administration.module": HilfeThema;
+    readonly "administration.module.edition": HilfeThema;
     readonly "administration.module.schalten": HilfeThema;
     readonly "wissen.uebersicht": HilfeThema;
     readonly "wissen.hilfe": HilfeThema;

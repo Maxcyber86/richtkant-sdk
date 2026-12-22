@@ -3,7 +3,7 @@ import type { FunktionsSchalter } from '../modulverwaltung.js';
 import type { DemoModulDef } from '../demodaten.js';
 import type { InterneWerteKennzeichnung } from '../kundenansicht.js';
 import type { ArtikelGrundart, BezugswegVorlageBeitrag, KatalogName, QualifikationsvorlageBeitrag } from './kataloge.js';
-export declare const MODUL_VERTRAG_VERSION = "2.20.0";
+export declare const MODUL_VERTRAG_VERSION = "2.21.0";
 /**
  * Hauptversionen des Vertrags, gegen die gebaute Module dieser Core annimmt. Vertrag 2 ist eine Obermenge von 1 (alle
  * Erweiterungspunkte von 1 bestehen unverändert); Module mit Vertrag 1 laufen weiter, gelten aber als veraltet.
@@ -144,6 +144,7 @@ export interface ModulManifest {
     /** SemVer-Bereich der unterstützten Core-Version, z. B. '>=0.13.0 <0.14.0' */
     core: string;
     abhaengig?: ModulAbhaengigkeit[];
+    teile?: ('crm' | 'erp')[];
     herausgeber: ModulHerausgeber;
     /** Lizenzvermerk je Modul (SPDX-Ausdruck bzw. 'LicenseRef-…' für proprietäre Module) */
     lizenz: {

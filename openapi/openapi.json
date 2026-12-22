@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.17.22",
+    "version": "0.17.23",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent."
   },
   "components": {
@@ -49957,6 +49957,46 @@
           }
         },
         "operationId": "getModule"
+      }
+    },
+    "/api/v1/module/edition": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getModuleEdition"
+      }
+    },
+    "/api/v1/module/edition/vorpruefung": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "crm",
+                "erp"
+              ]
+            },
+            "in": "query",
+            "name": "teil",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getModuleEditionVorpruefung"
       }
     },
     "/api/v1/module/pakete": {

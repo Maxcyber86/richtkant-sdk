@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.22 · Modulvertrag 2.20.0 · Stand 2026-12-21
+Richtkant ERP 0.17.23 · Modulvertrag 2.21.0 · Stand 2026-12-21
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -114,6 +114,7 @@ Manifest eines Moduls (versionierter Vertrag)
 | `vertrag` | ja | `string \| number` | Benötigter Modulvertrag als Semver-Bereich, z. B. '^2.0.0' (ab 0.13.1). Die Zahl 1 (Form bis 0.13.0) gilt als '^1.0.0' und wird übergangsweise angenommen (MODUL_VERTRAG_UNTERSTUETZT). |
 | `core` | ja | `string` | SemVer-Bereich der unterstützten Core-Version, z. B. '>=0.13.0 &lt;0.14.0' |
 | `abhaengig` | nein | `ModulAbhaengigkeit[]` | – |
+| `teile` | nein | `('crm' \| 'erp')[]` | – |
 | `herausgeber` | ja | `ModulHerausgeber` | – |
 | `lizenz` | ja | `{ spdx: string; hinweise?: string; }` | Lizenzvermerk je Modul (SPDX-Ausdruck bzw. 'LicenseRef-…' für proprietäre Module) |
 | `verzeichnis` | ja | `ModulVerzeichnis` | – |

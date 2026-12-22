@@ -11,8 +11,8 @@ export declare const datenartRegelSchema: z.ZodObject<{
     ausloeser: z.ZodString;
     aktion: z.ZodEnum<{
         keine: "keine";
-        loeschen: "loeschen";
         archivieren: "archivieren";
+        loeschen: "loeschen";
         vorschlag: "vorschlag";
         anonymisieren: "anonymisieren";
         rohdaten_leeren: "rohdaten_leeren";

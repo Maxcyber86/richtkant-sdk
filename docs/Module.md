@@ -1,6 +1,6 @@
 # Module für Richtkant ERP
 
-Richtkant ERP 0.17.22 · Modulvertrag 2.20.0 · Stand 2026-12-21
+Richtkant ERP 0.17.23 · Modulvertrag 2.21.0 · Stand 2026-12-21
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Entwicklerdokumentation für installierbare Module (Branchenmodule). „Richtkant Core“ ist das branchenneutrale Basis-ERP und
@@ -81,6 +81,8 @@ Bestätigung: Modulname, Kennwort und – falls eingerichtet – Code der Authen
 **Wache.** Jede Route eines Modul-Plugins antwortet bei nicht installiertem Modul mit `403 MODUL_NICHT_INSTALLIERT`, bei inaktivem bzw. nicht lizenziertem mit `403 MODUL_NICHT_AKTIV` (lesende Zugriffe auf Pfade, die ein Schalter nur schreibend sperrt, bleiben erlaubt). Die Wache läuft vor Validierung und Rechteprüfung.
 
 **Oberfläche.** Administration › Module › Module und Funktionen (Reiter „Module“ für den Lebenszyklus, Reiter „Funktionen“ für die Schalter). Die Einstellungen eines installierten Moduls stehen unter Administration › Module › Modul. Die Fachbereiche des Core (Vertrieb, Material, Personal …) stehen in der Gruppe „Fachbereiche“.
+
+**Editionen.** Module setzen die Lizenz-Edition Richtkant Core voraus und brauchen die Teile aus dem Manifestfeld `teile` (Standard ERP). Bei Richtkant CRM bzw. Richtkant ERP zeigt die Modulverwaltung je Modul den Hinweis auf das Upgrade auf Core; Installieren und Aktivieren antworten mit `409 UPGRADE_AUF_CORE_NOETIG`. Mit Core lässt sich ERP bzw. CRM im Abschnitt „Edition“ abschalten (in der Repository-Wurzel); Module, die den Teil brauchen, sind vorher zu deaktivieren.
 
 ## 7. Migrationen
 

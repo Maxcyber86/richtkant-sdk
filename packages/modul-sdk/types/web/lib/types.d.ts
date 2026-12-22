@@ -16,6 +16,10 @@ export interface Me {
     einstellungen?: BenutzerEinstellungen;
     /** Abgeschaltete Funktionen (Administration › Module) */
     deaktiviert?: string[];
+    edition?: {
+        lizenz: 'core' | 'crm' | 'erp';
+        aktiv: ('crm' | 'erp')[];
+    };
     /** 0.13.0: installierbare Module mit Status (Lebenszyklus je Instanz) */
     module?: {
         schluessel: string;

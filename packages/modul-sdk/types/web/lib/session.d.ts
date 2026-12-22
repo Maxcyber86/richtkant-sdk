@@ -9,6 +9,7 @@ interface SessionContextValue {
     can: (p: Permission) => boolean;
     /** Funktion eingeschaltet (Administration › Module); unbekannte Funktionen gelten als eingeschaltet */
     aktiv: (funktion: string) => boolean;
+    teil: (t: 'crm' | 'erp') => boolean;
     /** Kundenansicht: keine Preise, nur kundengeeignete Bereiche */
     customerView: boolean;
     enterCustomerView: () => void;
