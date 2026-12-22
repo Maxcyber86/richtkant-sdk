@@ -2,8 +2,9 @@ import type { AdminGruppe, Nummernkreis } from '../navigation.js';
 import type { FunktionsSchalter } from '../modulverwaltung.js';
 import type { DemoModulDef } from '../demodaten.js';
 import type { InterneWerteKennzeichnung } from '../kundenansicht.js';
+import type { OmnikantMaterialBeitrag, OmnikantProduktBeitrag } from '../omnikant/beitraege.js';
 import type { ArtikelGrundart, BezugswegVorlageBeitrag, KatalogName, QualifikationsvorlageBeitrag } from './kataloge.js';
-export declare const MODUL_VERTRAG_VERSION = "2.21.0";
+export declare const MODUL_VERTRAG_VERSION = "2.22.0";
 /**
  * Hauptversionen des Vertrags, gegen die gebaute Module dieser Core annimmt. Vertrag 2 ist eine Obermenge von 1 (alle
  * Erweiterungspunkte von 1 bestehen unverändert); Module mit Vertrag 1 laufen weiter, gelten aber als veraltet.
@@ -222,6 +223,8 @@ export interface ModulManifest {
     /** Grundarten des Artikelstamms, die das Modul beisteuert (Verhalten im Artikelformular, Erweiterungsfeld) */
     artikelGrundarten?: Omit<ArtikelGrundart, 'modul'>[];
     interneWerte?: InterneWerteKennzeichnung;
+    omnikantProdukte?: OmnikantProduktBeitrag[];
+    omnikantMaterialien?: OmnikantMaterialBeitrag[];
 }
 /**
  * Lebenszyklus eines Moduls je Instanz: `verfuegbar` (im Image, nie installiert) → `installiert_aktiv` bzw.

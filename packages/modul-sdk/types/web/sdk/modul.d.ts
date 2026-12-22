@@ -1,3 +1,4 @@
+import type { OmnikantBaustein } from '../../core/omnikant/bausteine.js';
 import type { ComponentClass, ComponentType, LazyExoticComponent, ReactNode } from 'react';
 import type { ChatKarte } from '../../core/chat.js';
 import type { ModulChangelogEintrag } from '../../core/modulsystem/changelog.js';
@@ -112,6 +113,7 @@ export interface WebModul {
      * wird abgelehnt. Bis 0.17.1 verlangte der Typ für jeden Slot `ComponentType<Record<string, unknown>>`; solche Komponenten
      * bleiben zuweisbar (Funktionskomponenten über die Props des Slots, Klassenkomponenten über die zweite Alternative).
      */
+    omnikantBausteine?: OmnikantBaustein[];
     slots?: {
         [S in WebSlot]?: Record<string, WebSlotKomponente<S> | ComponentClass<Record<string, unknown>>>;
     };

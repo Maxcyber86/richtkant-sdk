@@ -4,6 +4,8 @@ export interface ApiSperre {
     pfad: string;
     /** Nur ändernde Anfragen sperren; gespeicherte Daten bleiben an anderer Stelle lesbar */
     nurSchreibend?: boolean;
+    /** Lesen genau dieses Pfads bleibt frei (z. B. Auswahlliste, die eine Grundfunktion braucht); Unterpfade und Schreiben sind gesperrt */
+    listeLesbar?: boolean;
 }
 export interface FunktionsSchalter {
     /** Funktionen des Core oder eines Moduls (Schalter der Module stehen in deren Manifest) */

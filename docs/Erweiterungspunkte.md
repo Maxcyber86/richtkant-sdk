@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.17.24 · Modulvertrag 2.21.0 · Stand 2026-12-22
+Richtkant ERP 0.18.0 · Modulvertrag 2.22.0 · Stand 2026-12-22
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -30,6 +30,7 @@ Server-Teil eines Moduls
 
 | Feld | Pflicht | Typ | Beschreibung |
 |---|---|---|---|
+| `omnikantBausteine` | nein | `OmnikantBaustein[]` | – |
 | `chatZiele` | nein | `ChatZielBeitrag[]` | – |
 | `vorbemessungArten` | nein | `VorbemessungArtBeitrag[]` | – |
 | `zulaessigkeitsBereiche` | nein | `ZulaessigkeitBereichBeitrag[]` | – |
@@ -82,7 +83,8 @@ Web-Teil eines Moduls
 | `seiten` | ja | `Record<string, LazyExoticComponent<ComponentType>>` | Routenschlüssel des Manifests → nachgeladene Seite |
 | `admin` | ja | `Record<string, WebAdminSeite \| (() => ReactNode)>` | Admin-Funktion des Moduls (unter Administration › Module › &lt;Modul>) → Inhalt |
 | `icons` | ja | `Record<string, ModulIcon>` | Symbole je Funktion bzw. Menübereich des Moduls |
-| `slots` | nein | `{ [S in WebSlot]?: Record<string, WebSlotKomponente<S> \| ComponentClass<Record<st…` | Beiträge zu den Einhängepunkten: je Slot die Komponenten des Moduls unter einem Schlüssel (Bedeutung siehe WebSlotProps). 0.17.2 (externes Gesamt-Review, Befund am Typvertrag): je Slot gilt `WebSlotKomponente<S>` – eine Komponente, die die Props ihres Slots verlangt, ist ohne Typumwandlung registrierbar; eine Komponente, die Props eines anderen Slots verlangt, wird abgelehnt. Bis 0.17.1 verlangte der Typ für jeden Slot `ComponentType<Record<string, unknown>>`; solche Komponenten bleiben zuweisbar (Funktionskomponenten über die Props des Slots, Klassenkomponenten über die zweite Alternative). |
+| `omnikantBausteine` | nein | `OmnikantBaustein[]` | Beiträge zu den Einhängepunkten: je Slot die Komponenten des Moduls unter einem Schlüssel (Bedeutung siehe WebSlotProps). 0.17.2 (externes Gesamt-Review, Befund am Typvertrag): je Slot gilt `WebSlotKomponente<S>` – eine Komponente, die die Props ihres Slots verlangt, ist ohne Typumwandlung registrierbar; eine Komponente, die Props eines anderen Slots verlangt, wird abgelehnt. Bis 0.17.1 verlangte der Typ für jeden Slot `ComponentType<Record<string, unknown>>`; solche Komponenten bleiben zuweisbar (Funktionskomponenten über die Props des Slots, Klassenkomponenten über die zweite Alternative). |
+| `slots` | nein | `{ [S in WebSlot]?: Record<string, WebSlotKomponente<S> \| ComponentClass<Record<st…` | – |
 | `hilfe` | nein | `() => Promise<Record<string, HilfeThema>>` | Hilfeartikel des Moduls (nachgeladen) |
 | `changelog` | nein | `() => Promise<readonly ModulChangelogEintrag[]>` | 0.13.1: Versionsverlauf des Moduls (eigene Versionierung), nachgeladen aus dem Subpfad `/changelog` des Kernpakets des Moduls. Der Versionsdialog zeigt ihn für installierte Module. |
 
@@ -140,6 +142,8 @@ Manifest eines Moduls (versionierter Vertrag)
 | `bezugswegVorlagen` | nein | `BezugswegVorlageBeitrag[]` | Vorlagen der Bezugswege für Lieferantenkataloge (Lieferanten der Branche des Moduls) |
 | `artikelGrundarten` | nein | `Omit<ArtikelGrundart, 'modul'>[]` | Grundarten des Artikelstamms, die das Modul beisteuert (Verhalten im Artikelformular, Erweiterungsfeld) |
 | `interneWerte` | nein | `InterneWerteKennzeichnung` | – |
+| `omnikantProdukte` | nein | `OmnikantProduktBeitrag[]` | – |
+| `omnikantMaterialien` | nein | `OmnikantMaterialBeitrag[]` | – |
 
 ## Manifest: Verzeichnis (`ModulVerzeichnis`)
 

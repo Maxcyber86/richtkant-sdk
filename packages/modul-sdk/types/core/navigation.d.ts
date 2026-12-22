@@ -86,6 +86,7 @@ export declare const ROUTES: {
     readonly stuecklisten: "/stuecklisten";
     readonly stueckliste: "/stuecklisten/:id";
     readonly objekte: "/objekte";
+    readonly konfigurationen: "/konfigurationen";
     readonly nachweise: "/nachweise";
     readonly objekt: "/objekte/:id";
     readonly pruefprotokolle: "/pruefprotokolle";
@@ -135,7 +136,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "vertrieb";
     readonly name: string;
-    readonly permissions: ["kunden.lesen", "kunden.schreiben", "kommunikation.lesen", "kommunikation.senden", "belege.lesen", "belege.schreiben", "kalkulation.ausfuehren", "kalkulation.speichern", "preise.vk", "datenschutz.verwalten", "lieferscheine.lesen", "lieferscheine.schreiben", "preise.kundenpreise_verwalten", "portal.verwalten", "portal.freigeben", "portal.vertreten", "preise.kundenkonditionen", "einsaetze.eigene_planen", "rahmenvertraege.lesen", "rahmenvertraege.verwalten"];
+    readonly permissions: ["kunden.lesen", "kunden.schreiben", "kommunikation.lesen", "kommunikation.senden", "belege.lesen", "belege.schreiben", "kalkulation.ausfuehren", "kalkulation.speichern", "preise.vk", "datenschutz.verwalten", "lieferscheine.lesen", "lieferscheine.schreiben", "preise.kundenpreise_verwalten", "portal.verwalten", "portal.freigeben", "portal.vertreten", "preise.kundenkonditionen", "einsaetze.eigene_planen", "rahmenvertraege.lesen", "rahmenvertraege.verwalten", "omnikant.lesen", "omnikant.konfigurieren", "omnikant.freigeben", "omnikant.portal", "omnikant.verwalten"];
 }, {
     readonly key: "einkauf";
     readonly name: string;
@@ -357,6 +358,17 @@ export declare const FUNKTIONEN: readonly [{
         readonly route: "kundenportal";
     };
     readonly permissions: ["portal.freigeben", "portal.verwalten"];
+    readonly menue: true;
+}, {
+    readonly key: "vertrieb.omnikant";
+    readonly modul: "vertrieb";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "konfigurationen";
+    };
+    readonly permissions: ["omnikant.lesen"];
+    readonly kundenansicht: true;
     readonly menue: true;
 }, {
     readonly key: "einkauf.bestellungen";
@@ -2195,6 +2207,21 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["felder.verwalten"];
     readonly admin: "Fachbereiche";
     readonly rang: 62.6;
+}, {
+    readonly key: "administration.omnikant";
+    readonly modul: "administration";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["omnikant.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 62.7;
 }, {
     readonly key: "projekte.stundensaetze";
     readonly modul: "projekte";

@@ -1,0 +1,1516 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "kopf": {
+   "type": "object",
+   "properties": {
+    "schluessel": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_.]{2,63}$"
+    },
+    "version": {
+     "type": "string",
+     "pattern": "^(0|[1-9]\\d{0,3})\\.(0|[1-9]\\d{0,4})\\.(0|[1-9]\\d{0,5})$"
+    },
+    "format": {
+     "type": "string",
+     "const": "omnikant-definition/1"
+    },
+    "modul": {
+     "type": "string",
+     "pattern": "^(kern|betrieb|[a-z][a-z0-9_]{1,31})$"
+    },
+    "titel": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+    },
+    "beschreibung": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+    },
+    "kategorie": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]{0,39}$"
+    },
+    "marktname": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "nurDemo": {
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "schluessel",
+    "version",
+    "format",
+    "modul",
+    "titel",
+    "kategorie"
+   ],
+   "additionalProperties": false
+  },
+  "texte": {
+   "type": "object",
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "propertyNames": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+    },
+    "additionalProperties": {
+     "type": "string",
+     "maxLength": 2000
+    }
+   }
+  },
+  "parameter": {
+   "maxItems": 200,
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "schluessel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+     },
+     "art": {
+      "type": "string",
+      "enum": [
+       "laenge",
+       "winkel",
+       "anzahl",
+       "zahl",
+       "auswahl",
+       "janein",
+       "artikel",
+       "material",
+       "text"
+      ]
+     },
+     "titel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+     },
+     "hilfe": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+     },
+     "messanleitung": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+     },
+     "min": {
+      "type": "number"
+     },
+     "max": {
+      "type": "number"
+     },
+     "schritt": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "standard": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "string",
+        "maxLength": 2000
+       }
+      ]
+     },
+     "optionen": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "schluessel": {
+         "type": "string",
+         "pattern": "^[a-z][a-z0-9_]{0,39}$"
+        },
+        "titel": {
+         "type": "string",
+         "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+        },
+        "wenn": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        }
+       },
+       "required": [
+        "schluessel",
+        "titel"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "artikelFilter": {
+      "type": "object",
+      "properties": {
+       "warengruppe": {
+        "type": "string",
+        "maxLength": 80
+       },
+       "merkmal": {
+        "type": "string",
+        "maxLength": 80
+       }
+      },
+      "additionalProperties": false
+     },
+     "sichtbarWenn": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "pflichtWenn": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "intern": {
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "schluessel",
+     "art",
+     "titel",
+     "standard"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "schritte": {
+   "default": [],
+   "maxItems": 50,
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "schluessel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+     },
+     "titel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+     },
+     "hilfe": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+     },
+     "parameter": {
+      "minItems": 1,
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]{0,39}$"
+      }
+     }
+    },
+    "required": [
+     "schluessel",
+     "titel",
+     "parameter"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "abgeleitet": {
+   "default": [],
+   "maxItems": 200,
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "schluessel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+     },
+     "ausdruck": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "intern": {
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "schluessel",
+     "ausdruck"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "bausteine": {
+   "default": [],
+   "maxItems": 50,
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+@[1-9][0-9]{0,3}$"
+     },
+     "wenn": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "eingabe": {
+      "type": "object",
+      "propertyNames": {
+       "type": "string",
+       "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,39}$"
+      },
+      "additionalProperties": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500
+      }
+     },
+     "ausgabe": {
+      "type": "object",
+      "propertyNames": {
+       "type": "string",
+       "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,39}$"
+      },
+      "additionalProperties": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]{0,39}$"
+      }
+     }
+    },
+    "required": [
+     "name",
+     "eingabe",
+     "ausgabe"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "bauteile": {
+   "maxItems": 500,
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/__schema0"
+   }
+  },
+  "bemassungen": {
+   "default": [],
+   "maxItems": 500,
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "schluessel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+     },
+     "titel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+     },
+     "von": {
+      "type": "object",
+      "properties": {
+       "bauteil": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?(\\.[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?){0,3}$"
+       },
+       "punkt": {
+        "type": "string",
+        "enum": [
+         "ul",
+         "ur",
+         "ol",
+         "or",
+         "mitte",
+         "links",
+         "rechts",
+         "unten",
+         "oben",
+         "vorn",
+         "hinten"
+        ]
+       }
+      },
+      "required": [
+       "bauteil",
+       "punkt"
+      ],
+      "additionalProperties": false
+     },
+     "bis": {
+      "type": "object",
+      "properties": {
+       "bauteil": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?(\\.[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?){0,3}$"
+       },
+       "punkt": {
+        "type": "string",
+        "enum": [
+         "ul",
+         "ur",
+         "ol",
+         "or",
+         "mitte",
+         "links",
+         "rechts",
+         "unten",
+         "oben",
+         "vorn",
+         "hinten"
+        ]
+       }
+      },
+      "required": [
+       "bauteil",
+       "punkt"
+      ],
+      "additionalProperties": false
+     },
+     "richtung": {
+      "type": "string",
+      "enum": [
+       "x",
+       "y",
+       "z",
+       "parallel"
+      ]
+     },
+     "ebene": {
+      "default": "vorn",
+      "type": "string",
+      "enum": [
+       "vorn",
+       "oben",
+       "seite",
+       "3d"
+      ]
+     },
+     "abstand": {
+      "default": "0",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "parameter": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+     },
+     "wenn": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "kunde": {
+      "default": true,
+      "type": "boolean"
+     },
+     "fertigung": {
+      "default": true,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "schluessel",
+     "von",
+     "bis",
+     "richtung"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "regeln": {
+   "default": [],
+   "maxItems": 500,
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "schluessel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+     },
+     "stufe": {
+      "type": "string",
+      "enum": [
+       "fehler",
+       "warnung",
+       "hinweis",
+       "pruefen"
+      ]
+     },
+     "bedingung": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "meldung": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+     },
+     "bauteile": {
+      "default": [],
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]{0,39}$"
+      }
+     },
+     "loesung": {
+      "type": "object",
+      "properties": {
+       "titel": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+       },
+       "zuweisungen": {
+        "minItems": 1,
+        "maxItems": 20,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "parameter": {
+           "type": "string",
+           "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          },
+          "wert": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 500
+          }
+         },
+         "required": [
+          "parameter",
+          "wert"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "titel",
+       "zuweisungen"
+      ],
+      "additionalProperties": false
+     },
+     "uebersteuerbar": {
+      "default": false,
+      "type": "boolean"
+     },
+     "gesperrt": {
+      "default": false,
+      "type": "boolean"
+     },
+     "quelle": {
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "art": {
+          "type": "string",
+          "const": "register"
+         },
+         "schluessel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+         }
+        },
+        "required": [
+         "art",
+         "schluessel"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "art": {
+          "type": "string",
+          "const": "betrieb"
+         }
+        },
+        "required": [
+         "art"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "art": {
+          "type": "string",
+          "const": "beispiel"
+         }
+        },
+        "required": [
+         "art"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     },
+     "intern": {
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "schluessel",
+     "stufe",
+     "bedingung",
+     "meldung",
+     "quelle"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "stueckliste": {
+   "default": [],
+   "maxItems": 500,
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "teil": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+     },
+     "titel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+     },
+     "menge": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "einheit": {
+      "default": "stk",
+      "type": "string",
+      "enum": [
+       "stk",
+       "m",
+       "m2",
+       "m3",
+       "kg"
+      ]
+     },
+     "wenn": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     }
+    },
+    "required": [
+     "teil",
+     "titel",
+     "menge"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "preis": {
+   "type": "object",
+   "properties": {
+    "positionen": {
+     "maxItems": 500,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "artikel": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,39}$"
+       },
+       "menge": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+       },
+       "einheit": {
+        "default": "stk",
+        "type": "string",
+        "enum": [
+         "stk",
+         "m",
+         "m2",
+         "m3",
+         "kg"
+        ]
+       },
+       "wenn": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+       }
+      },
+      "required": [
+       "artikel",
+       "menge"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "aufschlagProzent": {
+     "default": "0",
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 500
+    },
+    "rundungCent": {
+     "default": 1,
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 10000
+    }
+   },
+   "required": [
+    "positionen"
+   ],
+   "additionalProperties": false
+  },
+  "ausgaben": {
+   "type": "object",
+   "properties": {
+    "positionstext": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+    },
+    "belegbild": {
+     "type": "object",
+     "properties": {
+      "ebene": {
+       "default": "vorn",
+       "type": "string",
+       "enum": [
+        "vorn",
+        "oben",
+        "seite",
+        "3d"
+       ]
+      }
+     },
+     "additionalProperties": false
+    },
+    "ar": {
+     "type": "object",
+     "properties": {
+      "platzierung": {
+       "type": "string",
+       "enum": [
+        "boden",
+        "wand"
+       ]
+      }
+     },
+     "required": [
+      "platzierung"
+     ],
+     "additionalProperties": false
+    },
+    "fertigung": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_.]{0,63}$"
+    },
+    "bestellung": {
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "positionstext"
+   ],
+   "additionalProperties": false
+  },
+  "materialien": {
+   "default": [],
+   "maxItems": 200,
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "schluessel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+     },
+     "titel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+     },
+     "farbe": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+     },
+     "rauheit": {
+      "default": 0.6,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "metallanteil": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "transparenz": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "artikel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+     }
+    },
+    "required": [
+     "schluessel",
+     "titel",
+     "farbe"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "vorlagen": {
+   "default": [],
+   "maxItems": 100,
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "schluessel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+     },
+     "titel": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+     },
+     "parameter": {
+      "type": "object",
+      "propertyNames": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]{0,39}$"
+      },
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "string",
+         "maxLength": 2000
+        }
+       ]
+      }
+     }
+    },
+    "required": [
+     "schluessel",
+     "titel",
+     "parameter"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "kopf",
+  "texte",
+  "parameter",
+  "bauteile",
+  "ausgaben"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "__schema0": {
+   "type": "object",
+   "properties": {
+    "schluessel": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]{0,39}$"
+    },
+    "art": {
+     "type": "string",
+     "enum": [
+      "quader",
+      "extrusion",
+      "zylinder",
+      "stab",
+      "profil",
+      "referenz"
+     ]
+    },
+    "titel": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+    },
+    "anzahl": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 500
+    },
+    "wenn": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 500
+    },
+    "geometrie": {
+     "oneOf": [
+      {
+       "type": "object",
+       "properties": {
+        "art": {
+         "type": "string",
+         "const": "quader"
+        },
+        "breite": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "hoehe": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "tiefe": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        }
+       },
+       "required": [
+        "art",
+        "breite",
+        "hoehe",
+        "tiefe"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "art": {
+         "type": "string",
+         "const": "extrusion"
+        },
+        "form": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "art": {
+             "type": "string",
+             "enum": [
+              "rechteck",
+              "quadrat",
+              "schraege",
+              "trapez",
+              "dreieck",
+              "giebel",
+              "parallelogramm",
+              "dreieck_seiten",
+              "kreis",
+              "ellipse",
+              "segmentbogen",
+              "kreissegment",
+              "kreissektor"
+             ]
+            },
+            "werte": {
+             "type": "object",
+             "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z]{1,20}$"
+             },
+             "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+             }
+            }
+           },
+           "required": [
+            "art",
+            "werte"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "object",
+           "properties": {
+            "art": {
+             "type": "string",
+             "const": "vieleck"
+            },
+            "punkte": {
+             "minItems": 3,
+             "maxItems": 32,
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "x": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+               },
+               "y": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+               }
+              },
+              "required": [
+               "x",
+               "y"
+              ],
+              "additionalProperties": false
+             }
+            }
+           },
+           "required": [
+            "art",
+            "punkte"
+           ],
+           "additionalProperties": false
+          }
+         ]
+        },
+        "innen": {
+         "default": [],
+         "maxItems": 50,
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "form": {
+            "oneOf": [
+             {
+              "type": "object",
+              "properties": {
+               "art": {
+                "type": "string",
+                "enum": [
+                 "rechteck",
+                 "quadrat",
+                 "schraege",
+                 "trapez",
+                 "dreieck",
+                 "giebel",
+                 "parallelogramm",
+                 "dreieck_seiten",
+                 "kreis",
+                 "ellipse",
+                 "segmentbogen",
+                 "kreissegment",
+                 "kreissektor"
+                ]
+               },
+               "werte": {
+                "type": "object",
+                "propertyNames": {
+                 "type": "string",
+                 "pattern": "^[a-zA-Z]{1,20}$"
+                },
+                "additionalProperties": {
+                 "type": "string",
+                 "minLength": 1,
+                 "maxLength": 500
+                }
+               }
+              },
+              "required": [
+               "art",
+               "werte"
+              ],
+              "additionalProperties": false
+             },
+             {
+              "type": "object",
+              "properties": {
+               "art": {
+                "type": "string",
+                "const": "vieleck"
+               },
+               "punkte": {
+                "minItems": 3,
+                "maxItems": 32,
+                "type": "array",
+                "items": {
+                 "type": "object",
+                 "properties": {
+                  "x": {
+                   "type": "string",
+                   "minLength": 1,
+                   "maxLength": 500
+                  },
+                  "y": {
+                   "type": "string",
+                   "minLength": 1,
+                   "maxLength": 500
+                  }
+                 },
+                 "required": [
+                  "x",
+                  "y"
+                 ],
+                 "additionalProperties": false
+                }
+               }
+              },
+              "required": [
+               "art",
+               "punkte"
+              ],
+              "additionalProperties": false
+             }
+            ]
+           },
+           "x": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+           },
+           "y": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+           }
+          },
+          "required": [
+           "form",
+           "x",
+           "y"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "dicke": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        }
+       },
+       "required": [
+        "art",
+        "form",
+        "dicke"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "art": {
+         "type": "string",
+         "const": "zylinder"
+        },
+        "radius": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "laenge": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "achse": {
+         "type": "string",
+         "enum": [
+          "x",
+          "y",
+          "z"
+         ]
+        }
+       },
+       "required": [
+        "art",
+        "radius",
+        "laenge",
+        "achse"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "art": {
+         "type": "string",
+         "const": "stab"
+        },
+        "breite": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "hoehe": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "laenge": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "achse": {
+         "type": "string",
+         "enum": [
+          "x",
+          "y",
+          "z"
+         ]
+        }
+       },
+       "required": [
+        "art",
+        "breite",
+        "hoehe",
+        "laenge",
+        "achse"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "art": {
+         "type": "string",
+         "const": "profil"
+        },
+        "querschnitt": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "art": {
+             "type": "string",
+             "enum": [
+              "rechteck",
+              "quadrat",
+              "schraege",
+              "trapez",
+              "dreieck",
+              "giebel",
+              "parallelogramm",
+              "dreieck_seiten",
+              "kreis",
+              "ellipse",
+              "segmentbogen",
+              "kreissegment",
+              "kreissektor"
+             ]
+            },
+            "werte": {
+             "type": "object",
+             "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z]{1,20}$"
+             },
+             "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+             }
+            }
+           },
+           "required": [
+            "art",
+            "werte"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "object",
+           "properties": {
+            "art": {
+             "type": "string",
+             "const": "vieleck"
+            },
+            "punkte": {
+             "minItems": 3,
+             "maxItems": 32,
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "x": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+               },
+               "y": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+               }
+              },
+              "required": [
+               "x",
+               "y"
+              ],
+              "additionalProperties": false
+             }
+            }
+           },
+           "required": [
+            "art",
+            "punkte"
+           ],
+           "additionalProperties": false
+          }
+         ]
+        },
+        "pfad": {
+         "minItems": 2,
+         "maxItems": 100,
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "x": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+           },
+           "y": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+           },
+           "z": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+           }
+          },
+          "required": [
+           "x",
+           "y",
+           "z"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "art",
+        "querschnitt",
+        "pfad"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "art": {
+         "type": "string",
+         "const": "referenz"
+        },
+        "modell": {
+         "type": "string",
+         "pattern": "^[a-z][a-z0-9_]{0,39}$"
+        },
+        "breite": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "hoehe": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "tiefe": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        }
+       },
+       "required": [
+        "art",
+        "modell",
+        "breite",
+        "hoehe",
+        "tiefe"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    },
+    "lage": {
+     "default": {
+      "x": "0",
+      "y": "0",
+      "z": "0"
+     },
+     "type": "object",
+     "properties": {
+      "x": {
+       "default": "0",
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500
+      },
+      "y": {
+       "default": "0",
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500
+      },
+      "z": {
+       "default": "0",
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500
+      },
+      "drehung": {
+       "type": "object",
+       "properties": {
+        "x": {
+         "default": "0",
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "y": {
+         "default": "0",
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "z": {
+         "default": "0",
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "additionalProperties": false
+    },
+    "material": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 500
+    },
+    "ebene": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]{0,39}$"
+    },
+    "kundensichtbar": {
+     "default": true,
+     "type": "boolean"
+    },
+    "stueckliste": {
+     "type": "object",
+     "properties": {
+      "teil": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]{0,39}$"
+      },
+      "menge": {
+       "default": "1",
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500
+      },
+      "einheit": {
+       "default": "stk",
+       "type": "string",
+       "enum": [
+        "stk",
+        "m",
+        "m2",
+        "m3",
+        "kg"
+       ]
+      },
+      "teileart": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]{0,31}$"
+      },
+      "masse": {
+       "type": "object",
+       "properties": {
+        "laenge": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "breite": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        },
+        "dicke": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "teil"
+     ],
+     "additionalProperties": false
+    },
+    "kinder": {
+     "maxItems": 500,
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/__schema0"
+     }
+    }
+   },
+   "required": [
+    "schluessel",
+    "art",
+    "titel",
+    "geometrie",
+    "material"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "$id": "urn:richtkant:schema:omnikant-definition:1",
+ "title": "omnikant-definition/1"
+}

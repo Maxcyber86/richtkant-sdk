@@ -24,10 +24,10 @@ export declare const positionInputSchema: z.ZodObject<{
     oz: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     gaeb: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         art: z.ZodEnum<{
+            wahl: "wahl";
             los: "los";
             normal: "normal";
             grund: "grund";
-            wahl: "wahl";
             bedarf_mit_gb: "bedarf_mit_gb";
             bedarf_ohne_gb: "bedarf_ohne_gb";
             hinweis: "hinweis";

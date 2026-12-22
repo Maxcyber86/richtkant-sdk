@@ -4,6 +4,7 @@ export declare const api: {
     }) => Promise<T>;
     post: <T>(path: string, body?: unknown, signal?: AbortSignal, optionen?: {
         idempotenz?: string;
+        keepalive?: boolean;
     }) => Promise<T>;
     put: <T>(path: string, body: unknown) => Promise<T>;
     patch: <T>(path: string, body: unknown) => Promise<T>;

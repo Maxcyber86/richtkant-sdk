@@ -5,10 +5,10 @@ export declare const teilEingabeSchema: z.ZodObject<{
     bezeichnung: z.ZodString;
     art: z.ZodDefault<z.ZodEnum<{
         flaeche: "flaeche";
+        stab: "stab";
         volumen: "volumen";
         meter: "meter";
         stueck: "stueck";
-        stab: "stab";
         platte: "platte";
     }>>;
     artikelId: z.ZodDefault<z.ZodNullable<z.ZodString>>;

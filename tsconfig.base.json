@@ -24,6 +24,9 @@
       "@gm/core/hilfe": [
         "./packages/modul-sdk/types/core-hilfe.d.ts"
       ],
+      "@gm/core/omnikant": [
+        "./packages/modul-sdk/types/core-omnikant.d.ts"
+      ],
       "@gm/server/sdk": [
         "./packages/modul-sdk/types/server.d.ts"
       ],

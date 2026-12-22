@@ -1,6 +1,11 @@
 import { type HilfeThema } from './modell.js';
 export declare const HILFE: {
     readonly "projekte.nachweise": HilfeThema;
+    readonly "administration.omnikant": HilfeThema;
+    readonly "vertrieb.omnikant": HilfeThema;
+    readonly "vertrieb.omnikant.geraete": HilfeThema;
+    readonly "vertrieb.omnikant.freigabe": HilfeThema;
+    readonly "vertrieb.omnikant.portal": HilfeThema;
     readonly "projekte.objekte": HilfeThema;
     readonly "vertrieb.leistungskatalog": HilfeThema;
     readonly "vertrieb.kalkulationsschemata": HilfeThema;

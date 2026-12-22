@@ -1,3 +1,4 @@
+import type { OmnikantBaustein } from '../core/omnikant/bausteine.js';
 import type { ModulFeldregisterBeitrag } from '../core/feldregister/typen.js';
 import type { BelegZeichnung } from '../core/belegbilder.js';
 import type { FreigabeRegelZustand } from '../core/vieraugen.js';
@@ -978,6 +979,7 @@ export interface ChatZielBeitrag {
     link(id: string): string | null;
 }
 export interface ErweiterungsSatz {
+    omnikantBausteine?: OmnikantBaustein[];
     chatZiele?: ChatZielBeitrag[];
     vorbemessungArten?: VorbemessungArtBeitrag[];
     zulaessigkeitsBereiche?: ZulaessigkeitBereichBeitrag[];

@@ -122,6 +122,11 @@ export declare const PERMISSIONS: {
     readonly 'api.verwalten': string;
     readonly 'erweiterungen.verwalten': string;
     readonly 'felder.verwalten': string;
+    readonly 'omnikant.lesen': string;
+    readonly 'omnikant.konfigurieren': string;
+    readonly 'omnikant.freigeben': string;
+    readonly 'omnikant.portal': string;
+    readonly 'omnikant.verwalten': string;
     readonly 'anfragen.stellen': string;
     readonly 'anfragen.entscheiden': string;
     readonly 'anfragen.alle_sehen': string;

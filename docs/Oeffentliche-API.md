@@ -1,10 +1,10 @@
 # Öffentliche API (Instanz-API /api/v1)
 
-Richtkant ERP 0.17.24 · Modulvertrag 2.21.0 · Stand 2026-12-22
+Richtkant ERP 0.18.0 · Modulvertrag 2.22.0 · Stand 2026-12-22
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Die maschinenlesbare Beschreibung aller über einen API-Zugang erreichbaren Endpunkte liegt in
-[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.17.24 ohne Module; Endpunkte, die über
+[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.18.0 ohne Module; Endpunkte, die über
 die API immer gesperrt sind, sind dort nicht enthalten). Jede Instanz liefert ihre eigene, vollständige Beschreibung unter
 `GET /api/v1/openapi.json`, einschließlich der Endpunkte ihrer installierten Module.
 
@@ -256,6 +256,53 @@ Tag „Kataloge“: `GET /kataloge/artikel/{id}` (Katalogartikel mit Langtext, Z
 nicht genannt), sonst `null`. Additiv: `faehigkeiten` mit den wirksamen Grenzen (`kontextToken`, `maxAusgabeToken`, `denkstufe`,
 `zeichenJeToken`, `temperatur`, `topP`, `faehigkeiten`, `vomGateway`; Angaben des KI-Gateways bzw. Voreinstellungen). Gespeicherte frühere
 Modellnamen des KI-Servers erscheinen in Antworten (z. B. `GET /ki/herkunft`, Protokolle) als `richtkant-ki`.
+
+### 5h. Konfigurationen der Engine OMNIKANT (ab 0.18.0)
+
+Eine Engine für alle Produktkonfigurationen und Planer (Architektur Abschnitt 4.8). Funktionsschalter
+`vertrieb.omnikant` (abgeschaltet: `403 FUNKTION_ABGESCHALTET`). Produktdefinitionen sind Daten im Format `omnikant-definition/1`
+(JSON-Schema im SDK unter `schemas/omnikant-definition-1.json`). Beträge in Cent, Längen in Millimetern.
+
+| Methode und Pfad | Zweck | Recht |
+|---|---|---|
+| `GET /omnikant/produkte` | angebotene Produkte (Schlüssel, Version, Titel, Marktname, Modul) | `omnikant.lesen` |
+| `GET /omnikant/produkte/{schluessel}` | Definition (`teil`: `intern` mit Preisregeln nur mit „Einkaufspreise sehen“, sonst `kundensicht`), `vorlagenBetrieb`, `stand` (Artikel mit Preisen zu den Platzhaltern, nur mit beiden Preisrechten) | `omnikant.lesen` |
+| `POST /omnikant/berechnen` | zustandslos rechnen `{ produkt, parameter }` (60 je Minute) | `omnikant.lesen` |
+| `GET /konfigurationen` | Listenvertrag (Abschnitt 5c; `proSeite` bzw. `limit` höchstens 50, `cursor`), Filter `q`, `kundeId`, `projektId`, `produkt`, `status`, `vergleichsgruppe` | `omnikant.lesen` |
+| `POST /konfigurationen` | anlegen `{ produkt, kundeId?, projektId?, objektId?, bezeichnung?, parameter, grund? }` → Revision 1 | `omnikant.konfigurieren` |
+| `GET /konfigurationen/{id}` | Kopf mit aktueller Revision (`revision`) | `omnikant.lesen` |
+| `GET /konfigurationen/{id}/revisionen` · `…/revisionen/{rev}` | Revisionen (Liste ohne Ergebnis; einzeln mit Ergebnis) | `omnikant.lesen` |
+| `POST /konfigurationen/{id}/revisionen` | neue Revision `{ basisRevision, parameter, grund?, neueVersion? }` | `omnikant.konfigurieren` |
+| `GET` · `POST /konfigurationen/{id}/varianten` | Varianten der Vergleichsgruppe bzw. neue Variante `{ bezeichnung?, parameter }` (abweichende Werte) | `omnikant.lesen` · `omnikant.konfigurieren` |
+| `GET …/revisionen/{rev}/freigabe` | Stand der Freigabe (Hindernisse, Einstellungen, Verlauf; in der Kundensicht nur `freigegeben` und `status`) | `omnikant.lesen` |
+| `POST …/revisionen/{rev}/freigabe` | reguläre Freigabe `{ bestaetigt: [IDs manueller Prüfungen] }` | `omnikant.freigeben` |
+| `POST …/revisionen/{rev}/freigabe-auflagen/bestaetigung` | Bestätigung mit Kennwort (+ Code) bzw. `passkeyBestaetigung` → `{ token, gueltigBis }` (5 Minuten, einmalig; **nicht** über API-Zugänge und KI-Zugriff) | `omnikant.freigeben` |
+| `POST …/revisionen/{rev}/freigabe-auflagen` | Freigabe unter Auflagen `{ uebersteuert, bestaetigt, auflagen (≥ 30 Zeichen), verantwortung: true, verantwortungText, bestaetigungToken }` | `omnikant.freigeben` |
+| `POST …/revisionen/{rev}/zweitfreigabe` | Zweitfreigabe (Vier-Augen) `{ entscheidung, uebersteuert, verantwortung, verantwortungText, bemerkung?, bestaetigungToken }` | `omnikant.freigeben` |
+| `POST …/revisionen/{rev}/freigabe-zurueckziehen` | `{ grund }` (nicht mehr, sobald angeboten bzw. beauftragt) | `omnikant.freigeben` |
+| `POST …/revisionen/{rev}/in-angebot` | Position mit Belegbild ins Angebot (Entwurf) `{ angebotId, ersetzePosition?: pos \| true, bildDrucken?, portal3d? }` → `{ angebotId, pos, positionId, ersetzt, bild }`; `portal3d` (im Kundenportal mit 3D/AR zeigen) zusätzlich mit `omnikant.portal` | `omnikant.konfigurieren` + `belege.schreiben` + „Verkaufspreise sehen“ |
+| `GET …/revisionen/{rev}/dateien/{art}` | `belegbild.svg`, `glb` (`model/gltf-binary`), `usdz` (`model/vnd.usdz+zip`), `raster` (Bild der 3D-Ansicht, PNG/WebP), `stueckliste.csv` (nur mit „Einkaufspreise sehen“), `export.json`; Modelle und Bilder nur aus kundensichtbaren Bauteilen, in der Kundenansicht zugelassen; `zeichnung.pdf` folgt (bis dahin `404 OMNIKANT_DATEI_NICHT_VERFUEGBAR`) | `omnikant.lesen` |
+| `POST …/revisionen/{rev}/ar` (ab AP-10) | kurzlebige Abrufe für AR ohne Cookie `{ titel, hinweis, qr, glb: { pfad, bytes, ablauf }, usdz: {…}, safari: { pfad, ablauf } }`; Pfade unter `/api/v1/portal/m/…` (15 Minuten, an Revision und Art gebunden) | `omnikant.lesen` |
+| `POST …/revisionen/{rev}/rasterbild` (ab AP-10) | Bild der 3D-Ansicht hochladen (multipart, eine Datei, PNG/WebP über die Dateisignatur, ≤ 2 MB, ≤ 4 096 px, Virenprüfung; ersetzt ein früheres) → `201 { art, mime, bytes, breite, hoehe, sha256 }` | `omnikant.konfigurieren` |
+| `POST …/revisionen/{rev}/portal` (ab AP-10) | Positionen dieser Revision in Angeboten und Aufträgen im Kundenportal mit 3D/AR zeigen bzw. zurückziehen `{ zeigen, belegId? }` → `{ zeigen, positionen: [{ belegId, nummer, pos }] }`; `404` ohne passende Position | `omnikant.portal` |
+| `GET /admin/omnikant/produkte` · `PATCH /admin/omnikant/produkte/{schluessel}` | alle Produkte mit den Befunden der Definitionsprüfung, Platzhaltern (zugeordneter Artikel, Weg `zuordnung` bzw. `artikelnummer`) und Vorlagen; ändern `{ aktiv?, zuordnung?: { platzhalter: artikelId }, vorlagen? }` | `omnikant.verwalten` |
+| `POST /admin/omnikant/produkte/import` | Definition des Betriebs `{ definition }` (`kopf.modul = "betrieb"`, Schlüssel `betrieb.*`, höchstens 1 MB): `201` neu, `200` unverändert, `409 OMNIKANT_DEFINITION_GEAENDERT` bei gleicher Version mit anderem Inhalt, `422 OMNIKANT_DEFINITION_UNGUELTIG` mit `befunde` | `omnikant.verwalten` |
+| `GET` · `PUT /admin/omnikant/einstellungen` | `{ auflagenErlaubt, auflagenVierAugen }` | `omnikant.verwalten` |
+
+- **Revisionen sind unveränderlich.** Jede Änderung ist eine neue Revision; `basisRevision` muss die aktuelle sein, sonst
+  `409 KONFIGURATION_GEAENDERT` mit `aktuelleRevision`, `von`, `am` und `geaendert` (geänderte Parameter). Eine Revision hält Definition
+  (Schlüssel, Version, SHA-256), Parameter, Ergebnis, Stand der Artikelpreise und die Prüfsumme des Ergebnisses (`pruefsumme`, SHA-256 der
+  kanonischen JSON-Form) fest. Vor jeder Freigabe rechnet der Server nach; Abweichung → `409 OMNIKANT_ERGEBNIS_ABWEICHUNG`.
+- **Interne Werte nur intern:** Antworten tragen `teil: "intern"` (mit „Einkaufspreise sehen“ außerhalb der Kundenansicht: EK, Stand,
+  Stückliste, Preispositionen mit Lieferant, Art der Freigabe, Auflagen, Änderungsgrund) bzw. `teil: "kundensicht"` (ohne all dies, ohne
+  interne Parameter, Bauteile und Befunde). `vkCent` nur mit „Verkaufspreise sehen“.
+- **Platzhalter:** Definitionen verweisen auf Artikel nur über Platzhalter (z. B. `platte_eiche_hell`). Zuordnung unter
+  `PATCH /admin/omnikant/produkte/{schluessel}`; ohne Zuordnung gilt der aktive Artikel mit gleichlautender Artikelnummer.
+- **Positionen im Angebot** haben den Typ `konfiguration`; `quelleId` ist die Kennung der **Revision**. Das Belegbild (Vorderansicht mit
+  Bemaßung) ist an der Position festgehalten und erscheint im Beleg-PDF und unter `GET /documents/{id}/positionen/{pid}/bild`.
+- Fehlercodes: `KONFIGURATION_GEAENDERT`, `KONFIGURATION_NICHT_FREIGEGEBEN`, `OMNIKANT_KUNDE_ABWEICHEND`, `DEMO_QUELLE`, `OMNIKANT_GESPERRT`,
+  `OMNIKANT_NICHT_GUELTIG`, `OMNIKANT_OHNE_PREIS`, `NICHT_FREIGABEFAEHIG`, `HINDERNISSE_OFFEN`, `MANUELLE_PRUEFUNG_OFFEN`, `AUFLAGEN_AUS`,
+  `BESTAETIGUNG_UNGUELTIG`, `VIER_AUGEN`, `OMNIKANT_RECHENGRENZE`, `OMNIKANT_BAUTEILGRENZE` (422), `OMNIKANT_VARIANTEN_GRENZE`.
 
 ## 6. Protokoll und Datenschutz
 

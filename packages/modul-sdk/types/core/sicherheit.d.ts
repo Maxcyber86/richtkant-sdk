@@ -10,6 +10,7 @@ export declare const BESTAETIGUNG_ZWECKE: {
     readonly system_wartung: string;
     readonly sicherung_herunterladen: string;
     readonly glas_auflagen: string;
+    readonly omnikant_auflagen: string;
     readonly benutzer_loeschen: string;
     readonly exit_herunterladen: string;
     readonly anmeldung_auffrischen: string;
