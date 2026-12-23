@@ -14,6 +14,8 @@ export interface Me {
     berechtigungen: string[];
     /** Ausschließlich rein lesende Rollen (z. B. Betriebsprüfung): Schreibaktionen ausblenden (der Server lehnt sie ab) */
     nurLesen?: boolean;
+    /** 0.18.1: Demo-Konto (Demo- und echte Daten bleiben im Chat getrennt) */
+    istDemo?: boolean;
     einstellungen?: BenutzerEinstellungen;
     /** Abgeschaltete Funktionen (Administration › Module) */
     deaktiviert?: string[];

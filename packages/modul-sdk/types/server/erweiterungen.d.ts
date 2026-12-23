@@ -32,11 +32,19 @@ export interface PositionstypErweiterung {
     label: string;
     /** Einkaufspreis je Stück aus der Quelle (für Positionen ohne übergebenen EK); fehlende Quellen fehlen in der Map */
     ekJeStueck(db: DbOrTx, quelleIds: readonly string[]): Promise<Map<string, number | null>>;
-    /** Belegposition aus einer gespeicherten Quelle (Kalkulation); wirft 404, wenn die Quelle fehlt */
-    positionAusQuelle(db: DbOrTx, id: string): Promise<{
+    /**
+     * Belegposition aus einer gespeicherten Quelle (Kalkulation); wirft 404, wenn die Quelle fehlt. 0.18.1 (additiv): `ziel` = Kunde und
+     * Demokennzeichen des Belegs, damit die Quelle ihre Übernahmeregeln an einer Stelle prüft (z. B. Konfigurationen: Freigabe, Kunde).
+     */
+    positionAusQuelle(db: DbOrTx, id: string, ziel?: {
+        kundeId: string | null;
+        isTest: boolean;
+    }): Promise<{
         position: ModulPosition;
         kundeId: string | null;
     }>;
+    /** 0.18.1 (optional, additiv): Recht, das eine Übernahme aus dieser Quelle zusätzlich verlangt (z. B. `omnikant.konfigurieren`) */
+    recht?: string;
     /** Nummern der Quellen, die Demodaten sind (Übernahme in echte Angebote gesperrt) */
     demoQuellen(db: DbOrTx, ids: readonly string[]): Promise<string[]>;
     /** Betreff eines neuen Angebots aus Quellen dieses Typs (Standard des Core: 'Angebot') */

@@ -14,6 +14,10 @@ export declare const HILFE: {
     readonly "material.preislisten": HilfeThema;
     readonly "material.nachweis_pflichten": HilfeThema;
     readonly "vertrieb.auftraege.produktnachweise": HilfeThema;
+    readonly "projekte.touren": HilfeThema;
+    readonly "projekte.ladeliste": HilfeThema;
+    readonly "projekte.meine_tour": HilfeThema;
+    readonly "projekte.touren_einstellungen": HilfeThema;
     readonly "produktion.arbeitsplanung": HilfeThema;
     readonly "produktion.arbeitsplanung.fremdbearbeitung": HilfeThema;
     readonly "produktion.fertigungsrouten": HilfeThema;
@@ -116,6 +120,11 @@ export declare const HILFE: {
     readonly "administration.versionen.management": HilfeThema;
     readonly "administration.versionen.vertrauen": HilfeThema;
     readonly "administration.versionen.auftraege": HilfeThema;
+    readonly "administration.vertrag": HilfeThema;
+    readonly "administration.vertrag.preise": HilfeThema;
+    readonly "administration.vertrag.verlauf": HilfeThema;
+    readonly "administration.vertrag.laufzeit": HilfeThema;
+    readonly "administration.vertrag.laufzeitwahl": HilfeThema;
     readonly "verbesserungen.stories.anbieter": HilfeThema;
     readonly "finanzen.rechnungen.aufwand": HilfeThema;
     readonly "finanzen.rechnungen.korrektur": HilfeThema;
@@ -659,5 +668,3 @@ export declare const HILFE: {
     readonly "einstieg.rollen": HilfeThema;
 };
 export type HilfeKey = keyof typeof HILFE;
-/** Hilfeartikel eines Moduls (manifest.hilfe) an Core-Schnittstellen mit Literaltyp (HilfeKnopf, Verweise) */
-export declare const modulHilfe: (key: string) => HilfeKey;

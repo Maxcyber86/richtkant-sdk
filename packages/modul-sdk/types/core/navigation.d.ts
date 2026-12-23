@@ -98,6 +98,10 @@ export declare const ROUTES: {
     readonly fertigungsteil: "/fertigungsverfolgung/teile/:id";
     readonly produktionsmonitor: "/produktionsmonitor";
     readonly arbeitsplanung: "/arbeitsplanung";
+    readonly touren: "/touren";
+    readonly tour: "/touren/:id";
+    readonly ladeliste: "/ladeliste";
+    readonly meineTour: "/meine-tour";
     readonly etiketten: "/etiketten";
     readonly zahlungseingaenge: "/finanzen/zahlungseingaenge";
     readonly kiImport: "/ki-import";
@@ -196,7 +200,7 @@ export declare const ERP_MODULE: readonly [{
     readonly key: "administration";
     readonly name: string;
     readonly einzeln: true;
-    readonly permissions: ["einstellungen.verwalten", "benutzer.verwalten", "system.backup", "system.speicherziele", "system.exit", "system.audit", "system.testdaten", "sicherheit.verwalten", "betrieb.metriken", "import.ausfuehren", "ki.nutzen", "ki.import", "ki.verwalten", "ki.assistent", "api.verwalten", "erweiterungen.verwalten", "felder.verwalten", "mail.postfach", "system.wartung", "betrieb.fernzugriff", "geraete.lesen", "geraete.verwalten", "druckvorgaben.verwalten", "datenhaushalt.lesen", "datenhaushalt.verwalten"];
+    readonly permissions: ["einstellungen.verwalten", "benutzer.verwalten", "system.backup", "system.speicherziele", "system.exit", "system.audit", "system.testdaten", "sicherheit.verwalten", "betrieb.metriken", "import.ausfuehren", "ki.nutzen", "ki.import", "ki.verwalten", "ki.assistent", "api.verwalten", "erweiterungen.verwalten", "felder.verwalten", "vertrag.lesen", "vertrag.laufzeit_waehlen", "mail.postfach", "system.wartung", "betrieb.fernzugriff", "geraete.lesen", "geraete.verwalten", "druckvorgaben.verwalten", "datenhaushalt.lesen", "datenhaushalt.verwalten"];
 }];
 export type ModulKey = (typeof ERP_MODULE)[number]['key'];
 /**
@@ -635,6 +639,38 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["einsaetze.eigene"];
     readonly menue: true;
     readonly mobil: 1;
+}, {
+    readonly key: "projekte.touren";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "touren";
+    };
+    readonly permissions: ["einsaetze.planen", "einsaetze.lesen", "lager.lesen", "betriebsmittel.lesen"];
+    readonly menue: true;
+}, {
+    readonly key: "projekte.ladeliste";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "ladeliste";
+    };
+    readonly permissions: ["einsaetze.planen", "einsaetze.lesen", "lager.lesen", "betriebsmittel.lesen"];
+    readonly menue: true;
+    readonly unter: "projekte.touren";
+}, {
+    readonly key: "projekte.meine_tour";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly short: string;
+    readonly ziel: {
+        readonly route: "meineTour";
+    };
+    readonly permissions: ["einsaetze.eigene"];
+    readonly menue: true;
+    readonly mobil: 1.2;
 }, {
     readonly key: "projekte.reklamationen";
     readonly modul: "projekte";
@@ -1923,6 +1959,21 @@ export declare const FUNKTIONEN: readonly [{
     readonly admin: "Fachbereiche";
     readonly rang: 63.6;
 }, {
+    readonly key: "projekte.touren_einstellungen";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["einstellungen.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 63.62;
+}, {
     readonly key: "projekte.checklisten_vorlagen";
     readonly modul: "projekte";
     readonly label: string;
@@ -2027,6 +2078,20 @@ export declare const FUNKTIONEN: readonly [{
         };
     };
     readonly permissions: ["datenschutz.verwalten"];
+}, {
+    readonly key: "administration.vertrag";
+    readonly modul: "administration";
+    readonly label: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["vertrag.lesen"];
+    readonly admin: "Unternehmen";
+    readonly rang: 20.2;
 }, {
     readonly key: "administration.versionen";
     readonly modul: "administration";
@@ -2586,6 +2651,12 @@ export declare const ENTITAETEN: {
         readonly label: string;
         readonly route: "arbeitsplanung";
         readonly funktion: "produktion.arbeitsplanung";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
+    readonly tour: {
+        readonly label: string;
+        readonly route: "tour";
+        readonly funktion: "projekte.touren";
         readonly pfad: (id: string, q?: Query) => string;
     };
     readonly fertigungsteil: {

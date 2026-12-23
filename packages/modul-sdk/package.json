@@ -1,7 +1,7 @@
 {
   "name": "@richtkant/modul-sdk",
-  "version": "0.18.0",
-  "description": "Typdeklarationen der Modul-Schnittstelle von Richtkant ERP 0.18.0 (Modulvertrag 2.22.0)",
+  "version": "0.18.1",
+  "description": "Typdeklarationen der Modul-Schnittstelle von Richtkant ERP 0.18.1 (Modulvertrag 2.22.0)",
   "license": "Apache-2.0",
   "author": "Christian Heitzer (https://www.heitzer.info)",
   "type": "module",
@@ -12,6 +12,9 @@
     },
     "./core/hilfe": {
       "types": "./types/core-hilfe.d.ts"
+    },
+    "./core/hilfe/schluessel": {
+      "types": "./types/core-hilfe-schluessel.d.ts"
     },
     "./core/omnikant": {
       "types": "./types/core-omnikant.d.ts"
@@ -31,7 +34,7 @@
     "README.md"
   ],
   "richtkant": {
-    "core": "0.18.0",
+    "core": "0.18.1",
     "vertrag": "2.22.0"
   },
   "peerDependencies": {

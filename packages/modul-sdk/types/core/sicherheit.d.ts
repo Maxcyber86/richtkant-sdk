@@ -6,6 +6,7 @@ export declare const BESTAETIGUNG_ZWECKE: {
     readonly modulverwaltung: string;
     readonly faktoren: string;
     readonly angebot_entscheidung: string;
+    readonly vertrag_laufzeit: string;
     readonly mgmt_fernzugriff: string;
     readonly system_wartung: string;
     readonly sicherung_herunterladen: string;

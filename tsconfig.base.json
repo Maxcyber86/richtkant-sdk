@@ -24,6 +24,9 @@
       "@gm/core/hilfe": [
         "./packages/modul-sdk/types/core-hilfe.d.ts"
       ],
+      "@gm/core/hilfe/schluessel": [
+        "./packages/modul-sdk/types/core-hilfe-schluessel.d.ts"
+      ],
       "@gm/core/omnikant": [
         "./packages/modul-sdk/types/core-omnikant.d.ts"
       ],

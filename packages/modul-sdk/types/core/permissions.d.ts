@@ -159,5 +159,7 @@ export declare const PERMISSIONS: {
     readonly 'chat.kanaele_verwalten': string;
     readonly 'chat.verwalten': string;
     readonly 'chat.gesamtexport': string;
+    readonly 'vertrag.lesen': string;
+    readonly 'vertrag.laufzeit_waehlen': string;
 };
 export type Permission = keyof typeof PERMISSIONS;

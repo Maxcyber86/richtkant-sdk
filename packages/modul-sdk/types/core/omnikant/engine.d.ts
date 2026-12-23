@@ -36,6 +36,8 @@ export interface PreisErgebnis {
         lieferant?: string;
     }[];
     preisstand?: string;
+    /** 0.18.1: mindestens ein Artikel ohne Einkaufspreis – Einkauf und Deckungsbeitrag unvollständig */
+    ekUnvollstaendig?: true;
 }
 export interface OmnikantErgebnis {
     format: typeof OMNIKANT_ERGEBNIS_FORMAT;
