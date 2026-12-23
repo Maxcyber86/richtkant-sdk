@@ -9,6 +9,7 @@ declare const IMPORT_ARTEN_CORE: {
     readonly betriebsmittel: string;
     readonly ansprechpartner: string;
     readonly vertrags_lv: string;
+    readonly pruefmesswerte: string;
 };
 /**
  * Importart: Schlüssel des Core oder (0.13.0) einer Importart eines Moduls (z. B. Katalogläufe eines Moduls; Bezeichnung

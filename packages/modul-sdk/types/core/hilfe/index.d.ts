@@ -24,6 +24,7 @@ export declare const HILFE: {
     readonly "produktion.fertigungsverfolgung": HilfeThema;
     readonly "produktion.produktionsmonitor": HilfeThema;
     readonly "projekte.pruefprotokolle": HilfeThema;
+    readonly "projekte.pruefprotokolle.objekte": HilfeThema;
     readonly "projekte.pruefprotokolle.ausfuellen": HilfeThema;
     readonly "projekte.checklisten_vorlagen": HilfeThema;
     readonly "projekte.schadenfaelle": HilfeThema;
@@ -110,6 +111,7 @@ export declare const HILFE: {
     readonly "vertrieb.kunden.liste": HilfeThema;
     readonly "administration.wartung": HilfeThema;
     readonly "administration.wartung.anmeldung": HilfeThema;
+    readonly "allgemein.anmeldung.gesperrt": HilfeThema;
     readonly "allgemein.anmeldung.wartung": HilfeThema;
     readonly "administration.postfach.unbekannt": HilfeThema;
     readonly "vertrieb.kunden.interessenten": HilfeThema;
@@ -283,6 +285,7 @@ export declare const HILFE: {
     readonly "administration.import.einstiege": HilfeThema;
     readonly "administration.import.fremdsysteme": HilfeThema;
     readonly "administration.import": HilfeThema;
+    readonly "administration.import.pruefmesswerte": HilfeThema;
     readonly "administration.import.ablage": HilfeThema;
     readonly "administration.import.fortschritt": HilfeThema;
     readonly "administration.import.entfernen": HilfeThema;
@@ -635,9 +638,9 @@ export declare const HILFE: {
     readonly "allgemein.uebersicht": HilfeThema;
     readonly "allgemein.uebersicht.aufgaben": HilfeThema;
     readonly "allgemein.uebersicht.umsatz": HilfeThema;
-    readonly "allgemein.uebersicht.einsaetze": HilfeThema;
     readonly "allgemein.uebersicht.angebote": HilfeThema;
     readonly "allgemein.konto": HilfeThema;
+    readonly "allgemein.konto.startseite": HilfeThema;
     readonly "allgemein.konto.profil": HilfeThema;
     readonly "allgemein.konto.profilbild": HilfeThema;
     readonly "allgemein.konto.microsoft": HilfeThema;

@@ -9,6 +9,7 @@ declare const ETIKETT_ARTEN_CORE: {
     readonly versand: string;
     readonly element: string;
     readonly typenschild: string;
+    readonly pruefplakette: string;
 };
 /**
  * Etikettenart: Core (Lagerplatz, Artikel) oder (0.13.0) eine Art eines Moduls, z. B. Teile aus Kalkulationen

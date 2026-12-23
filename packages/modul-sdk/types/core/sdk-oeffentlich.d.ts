@@ -4,7 +4,8 @@ export { BELEG_ZEICHNUNG_STAERKE_MAX, BelegZeichnung, zeichnungGrundstaerke } fr
 export { CHAT_MODUL_ZIEL_MUSTER, ChatKarte, ChatModulZielArt, ChatSchutzklasse, ChatZielArt } from './chat.js';
 export { DatenartRegel, DatenartRegelEingabe } from './datenhaushalt.js';
 export { DatenuebernahmeModulArt } from './datenuebernahme.js';
-export { DemoModulDef, istDemoName } from './demodaten.js';
+export { DemoModulDef } from './demodaten.js';
+export { istDemoName } from './demokennzeichen.js';
 export { BedarfsPosition, BedarfsQuelle } from './einkauf.js';
 export { EinstellungsAngaben, FeldAngaben, FeldEinheit, FeldKennzeichen, InternerSchluessel, ModulFeldregisterBeitrag, RegisterFeld } from './feldregister/typen.js';
 export { csvSteuerzeichenEntfernen, datumFormat, formatCent, formatNumber, formatSprache, formelEntschaerfen, parseEuroToCent, zahlFormat } from './format.js';

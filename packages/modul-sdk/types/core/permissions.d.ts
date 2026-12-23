@@ -142,6 +142,7 @@ export declare const PERMISSIONS: {
     readonly 'zuschnitt.freigeben': string;
     readonly 'checklisten.verwalten': string;
     readonly 'checklisten.freigeben': string;
+    readonly 'checklisten.kalibrierung_ausnahme': string;
     readonly 'aufmass.formen': string;
     readonly 'schadenfaelle.lesen': string;
     readonly 'schadenfaelle.schreiben': string;

@@ -1,10 +1,13 @@
 import type { ListenAnsicht } from '../../../core/listenansichten.js';
 import type { Profilbild } from '../../../core/profilbild.js';
+import type { StartAnpassung } from '../../../core/startseite.js';
 export interface BenutzerEinstellungen {
     darstellung?: 'classic' | 'modern';
     favoriten?: string[];
     adminNavZu?: string[];
     sprache?: string;
+    /** Angepasste Startseite; fehlt = Standard */
+    startseite?: StartAnpassung;
     /** 0.17.24: private Listenansichten (eigene Route `/listen/ansichten`; nicht Teil von `/auth/me`) */
     ansichten?: ListenAnsicht[];
     /** Profilbild (Avatar oder eigenes Bild); nur über die Routen unter /konto/profilbild geändert */

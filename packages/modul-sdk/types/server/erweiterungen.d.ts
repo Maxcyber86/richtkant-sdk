@@ -587,6 +587,11 @@ export interface ZuschnittQuellTeil {
     hoehe: number | null;
     anzahl: number;
     drehbar: boolean;
+    maserung?: 'breite' | 'hoehe' | null;
+    kappzugabe?: number | null;
+    sortiment?: string | null;
+    querschnitt?: string | null;
+    isTest?: boolean;
 }
 export interface ZuschnittMaterialInfo {
     material: string;

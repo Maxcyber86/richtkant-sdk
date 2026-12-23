@@ -38,6 +38,7 @@ declare const NOTIFICATION_TYPES_CORE: {
     readonly materialbedarf: string;
     readonly offline_konflikt: string;
     readonly wartung_faellig: string;
+    readonly pruefung_faellig: string;
     readonly peppol_fehler: string;
     readonly inventur: string;
     readonly import_abgeschlossen: string;

@@ -157,7 +157,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "projekte";
     readonly name: string;
-    readonly permissions: ["projekte.lesen", "projekte.planen", "einsaetze.lesen", "einsaetze.planen", "einsaetze.eigene", "reklamationen.lesen", "reklamationen.schreiben", "wartung.lesen", "wartung.schreiben", "nachkalkulation.lesen", "checklisten.verwalten", "checklisten.freigeben", "aufmass.formen", "schadenfaelle.lesen", "schadenfaelle.schreiben", "schadenfaelle.versicherung", "qualitaet.nachfertigung", "objekte.lesen", "objekte.schreiben", "objekte.melden", "nachweise.lesen", "nachweise.pflegen", "nachweise.freigeben"];
+    readonly permissions: ["projekte.lesen", "projekte.planen", "einsaetze.lesen", "einsaetze.planen", "einsaetze.eigene", "reklamationen.lesen", "reklamationen.schreiben", "wartung.lesen", "wartung.schreiben", "nachkalkulation.lesen", "checklisten.verwalten", "checklisten.freigeben", "checklisten.kalibrierung_ausnahme", "aufmass.formen", "schadenfaelle.lesen", "schadenfaelle.schreiben", "schadenfaelle.versicherung", "qualitaet.nachfertigung", "objekte.lesen", "objekte.schreiben", "objekte.melden", "nachweise.lesen", "nachweise.pflegen", "nachweise.freigeben"];
 }, {
     readonly key: "betriebsmittel";
     readonly name: string;
@@ -744,7 +744,7 @@ export declare const FUNKTIONEN: readonly [{
     readonly ziel: {
         readonly route: "pruefprotokolle";
     };
-    readonly permissions: ["checklisten.verwalten", "checklisten.freigeben", "einsaetze.planen", "arbeitsauftraege.planen", "reklamationen.lesen"];
+    readonly permissions: ["checklisten.verwalten", "checklisten.freigeben", "objekte.lesen", "objekte.melden", "objekte.schreiben", "einsaetze.planen", "arbeitsauftraege.planen", "reklamationen.lesen"];
     readonly menue: true;
 }, {
     readonly key: "projekte.qualitaet";
@@ -2967,6 +2967,12 @@ export declare const NUMMERNKREISE: {
         readonly praefix: "FI";
         readonly sequenz: "fremdimport_nr_seq";
         readonly stellen: 5;
+        readonly jahr: true;
+    };
+    readonly konfiguration: {
+        readonly praefix: "K";
+        readonly sequenz: "konfiguration_nr_seq";
+        readonly stellen: 4;
         readonly jahr: true;
     };
 };

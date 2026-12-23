@@ -48,6 +48,8 @@ export interface BenutzerEinstellungen {
     /** Funktionsschlüssel aus dem Anwendungsverzeichnis */
     favoriten?: AnyFunktionKey[];
     adminNavZu?: string[];
+    /** Angepasste Startseite; fehlt bzw. null (beim Speichern) = Standard */
+    startseite?: import("../../core/startseite.js").StartAnpassung | null;
     /** Profilbild (Avatar oder eigenes Bild); geändert über /konto/profilbild */
     profilbild?: Profilbild;
 }

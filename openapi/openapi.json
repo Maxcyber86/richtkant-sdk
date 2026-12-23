@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.18.1",
+    "version": "0.18.2",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent."
   },
   "components": {
@@ -5909,6 +5909,27 @@
             },
             "in": "query",
             "name": "felder",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "kurz"
+              ]
+            },
+            "in": "query",
+            "name": "form",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 3800,
+              "pattern": "^[0-9a-f-]{36}(,[0-9a-f-]{36}){0,99}$"
+            },
+            "in": "query",
+            "name": "ids",
             "required": false
           },
           {
@@ -17557,7 +17578,8 @@
                 "arbeitsauftrag",
                 "reklamation",
                 "wareneingang",
-                "betriebsmittelpruefung"
+                "betriebsmittelpruefung",
+                "objekt"
               ]
             },
             "in": "path",
@@ -17581,6 +17603,31 @@
           }
         },
         "operationId": "getChecklistenBezugByArtById"
+      }
+    },
+    "/api/v1/checklisten/messwerte/{id}": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenMesswerteById"
       }
     },
     "/api/v1/checklisten/protokolle": {
@@ -17607,11 +17654,42 @@
               "enum": [
                 "bestanden",
                 "maengel",
-                "nicht_bestanden"
+                "nicht_bestanden",
+                "unvollstaendig"
               ]
             },
             "in": "query",
             "name": "ergebnis",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "objektId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "kundeId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "geraetId",
             "required": false
           },
           {
@@ -17622,7 +17700,8 @@
                 "arbeitsauftrag",
                 "reklamation",
                 "wareneingang",
-                "betriebsmittelpruefung"
+                "betriebsmittelpruefung",
+                "objekt"
               ]
             },
             "in": "query",
@@ -17685,6 +17764,40 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "gemessenAm": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "geraete": {
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "kalibrierAusnahme": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "naechstePruefungAm": {
+                    "nullable": true,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "vorschlag"
+                        ]
+                      }
+                    ],
+                    "type": "string"
+                  },
                   "vorlageId": {
                     "type": "string",
                     "format": "uuid",
@@ -17697,7 +17810,8 @@
                       "arbeitsauftrag",
                       "reklamation",
                       "wareneingang",
-                      "betriebsmittelpruefung"
+                      "betriebsmittelpruefung",
+                      "objekt"
                     ]
                   },
                   "bezugId": {
@@ -17711,6 +17825,119 @@
                     "additionalProperties": {
                       "type": "object",
                       "properties": {
+                        "bewertung": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "io",
+                            "nio",
+                            "nicht_geprueft",
+                            null
+                          ]
+                        },
+                        "wertZusatz": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "groesser",
+                            "kleiner",
+                            null
+                          ]
+                        },
+                        "frist": {
+                          "nullable": true,
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                        },
+                        "zeilen": {
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 40,
+                                "pattern": "^[a-z0-9_-]+$"
+                              },
+                              "objektId": {
+                                "nullable": true,
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              },
+                              "bezeichnung": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "werte": {
+                                "default": {},
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "ja": {
+                                      "nullable": true,
+                                      "type": "boolean"
+                                    },
+                                    "entfaellt": {
+                                      "type": "boolean"
+                                    },
+                                    "auswahl": {
+                                      "maxItems": 30,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      }
+                                    },
+                                    "wert": {
+                                      "nullable": true,
+                                      "type": "number"
+                                    },
+                                    "text": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "maxLength": 500
+                                    },
+                                    "bemerkung": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "maxLength": 500
+                                    },
+                                    "bewertung": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "enum": [
+                                        "io",
+                                        "nio",
+                                        "nicht_geprueft",
+                                        null
+                                      ]
+                                    },
+                                    "wertZusatz": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "enum": [
+                                        "groesser",
+                                        "kleiner",
+                                        null
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "bezeichnung"
+                            ]
+                          }
+                        },
                         "ja": {
                           "nullable": true,
                           "type": "boolean"
@@ -17737,7 +17964,8 @@
                           "enum": [
                             "hand",
                             "tastatur",
-                            "bluetooth"
+                            "bluetooth",
+                            "import"
                           ]
                         },
                         "text": {
@@ -17907,6 +18135,40 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "gemessenAm": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "geraete": {
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "kalibrierAusnahme": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "naechstePruefungAm": {
+                    "nullable": true,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "vorschlag"
+                        ]
+                      }
+                    ],
+                    "type": "string"
+                  },
                   "version": {
                     "type": "integer",
                     "minimum": 1,
@@ -17917,6 +18179,119 @@
                     "additionalProperties": {
                       "type": "object",
                       "properties": {
+                        "bewertung": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "io",
+                            "nio",
+                            "nicht_geprueft",
+                            null
+                          ]
+                        },
+                        "wertZusatz": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "groesser",
+                            "kleiner",
+                            null
+                          ]
+                        },
+                        "frist": {
+                          "nullable": true,
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                        },
+                        "zeilen": {
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 40,
+                                "pattern": "^[a-z0-9_-]+$"
+                              },
+                              "objektId": {
+                                "nullable": true,
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              },
+                              "bezeichnung": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "werte": {
+                                "default": {},
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "ja": {
+                                      "nullable": true,
+                                      "type": "boolean"
+                                    },
+                                    "entfaellt": {
+                                      "type": "boolean"
+                                    },
+                                    "auswahl": {
+                                      "maxItems": 30,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      }
+                                    },
+                                    "wert": {
+                                      "nullable": true,
+                                      "type": "number"
+                                    },
+                                    "text": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "maxLength": 500
+                                    },
+                                    "bemerkung": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "maxLength": 500
+                                    },
+                                    "bewertung": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "enum": [
+                                        "io",
+                                        "nio",
+                                        "nicht_geprueft",
+                                        null
+                                      ]
+                                    },
+                                    "wertZusatz": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "enum": [
+                                        "groesser",
+                                        "kleiner",
+                                        null
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "bezeichnung"
+                            ]
+                          }
+                        },
                         "ja": {
                           "nullable": true,
                           "type": "boolean"
@@ -17943,7 +18318,8 @@
                           "enum": [
                             "hand",
                             "tastatur",
-                            "bluetooth"
+                            "bluetooth",
+                            "import"
                           ]
                         },
                         "text": {
@@ -18119,6 +18495,40 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "gemessenAm": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "geraete": {
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "kalibrierAusnahme": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "naechstePruefungAm": {
+                    "nullable": true,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "vorschlag"
+                        ]
+                      }
+                    ],
+                    "type": "string"
+                  },
                   "version": {
                     "type": "integer",
                     "minimum": 1,
@@ -18129,6 +18539,119 @@
                     "additionalProperties": {
                       "type": "object",
                       "properties": {
+                        "bewertung": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "io",
+                            "nio",
+                            "nicht_geprueft",
+                            null
+                          ]
+                        },
+                        "wertZusatz": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "groesser",
+                            "kleiner",
+                            null
+                          ]
+                        },
+                        "frist": {
+                          "nullable": true,
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                        },
+                        "zeilen": {
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 40,
+                                "pattern": "^[a-z0-9_-]+$"
+                              },
+                              "objektId": {
+                                "nullable": true,
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              },
+                              "bezeichnung": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "werte": {
+                                "default": {},
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "ja": {
+                                      "nullable": true,
+                                      "type": "boolean"
+                                    },
+                                    "entfaellt": {
+                                      "type": "boolean"
+                                    },
+                                    "auswahl": {
+                                      "maxItems": 30,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      }
+                                    },
+                                    "wert": {
+                                      "nullable": true,
+                                      "type": "number"
+                                    },
+                                    "text": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "maxLength": 500
+                                    },
+                                    "bemerkung": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "maxLength": 500
+                                    },
+                                    "bewertung": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "enum": [
+                                        "io",
+                                        "nio",
+                                        "nicht_geprueft",
+                                        null
+                                      ]
+                                    },
+                                    "wertZusatz": {
+                                      "nullable": true,
+                                      "type": "string",
+                                      "enum": [
+                                        "groesser",
+                                        "kleiner",
+                                        null
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "bezeichnung"
+                            ]
+                          }
+                        },
                         "ja": {
                           "nullable": true,
                           "type": "boolean"
@@ -18155,7 +18678,8 @@
                           "enum": [
                             "hand",
                             "tastatur",
-                            "bluetooth"
+                            "bluetooth",
+                            "import"
                           ]
                         },
                         "text": {
@@ -18289,6 +18813,95 @@
           }
         },
         "operationId": "postChecklistenProtokolleByIdAbschliessen"
+      }
+    },
+    "/api/v1/checklisten/protokolle/{id}/angebot": {
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenProtokolleByIdAngebot"
+      }
+    },
+    "/api/v1/checklisten/protokolle/{id}/einsatz": {
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "beginn": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  "ende": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  "mitarbeiter": {
+                    "default": [],
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "trotzKonflikt": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "beginn",
+                  "ende"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenProtokolleByIdEinsatz"
       }
     },
     "/api/v1/checklisten/protokolle/{id}/export": {
@@ -18439,6 +19052,291 @@
         "operationId": "postChecklistenProtokolleByIdReklamation"
       }
     },
+    "/api/v1/checklisten/pruefgeraete": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "tag",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenPruefgeraete"
+      }
+    },
+    "/api/v1/checklisten/serie": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "vorlage",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "kundeId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "projektId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "elternId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "offen",
+                "faellig"
+              ]
+            },
+            "in": "query",
+            "name": "nur",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "nach",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 100,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenSerie"
+      }
+    },
+    "/api/v1/checklisten/serie/protokolle": {
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vorlageId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "objektIds": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "geraete": {
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  }
+                },
+                "required": [
+                  "vorlageId",
+                  "objektIds"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenSerieProtokolle"
+      }
+    },
+    "/api/v1/checklisten/serie/vorlagen": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenSerieVorlagen"
+      }
+    },
+    "/api/v1/checklisten/termine": {
+      "get": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "in": "query",
+            "name": "bis",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "kundeId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query",
+            "name": "vorlage",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 100,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getChecklistenTermine"
+      }
+    },
+    "/api/v1/checklisten/termine/{id}/wartungstermin": {
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vertragId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "vertragId"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenTermineByIdWartungstermin"
+      }
+    },
     "/api/v1/checklisten/vorlagen": {
       "get": {
         "tags": [
@@ -18486,7 +19384,7 @@
                   },
                   "bezuege": {
                     "minItems": 1,
-                    "maxItems": 5,
+                    "maxItems": 6,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -18495,7 +19393,8 @@
                         "arbeitsauftrag",
                         "reklamation",
                         "wareneingang",
-                        "betriebsmittelpruefung"
+                        "betriebsmittelpruefung",
+                        "objekt"
                       ]
                     }
                   },
@@ -18528,6 +19427,30 @@
                       "minLength": 1,
                       "maxLength": 60
                     }
+                  },
+                  "objektarten": {
+                    "default": [],
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  },
+                  "pruefgeraetPflicht": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "intervallMonate": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 240
+                  },
+                  "freigabePflicht": {
+                    "default": false,
+                    "type": "boolean"
                   },
                   "pflichtVorErledigt": {
                     "default": false,
@@ -18632,6 +19555,33 @@
                               "minLength": 1,
                               "maxLength": 40
                             },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
+                            },
                             "art": {
                               "type": "string",
                               "enum": [
@@ -18690,6 +19640,33 @@
                               "type": "string",
                               "minLength": 1,
                               "maxLength": 40
+                            },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
                             },
                             "art": {
                               "type": "string",
@@ -18771,6 +19748,33 @@
                               "minLength": 1,
                               "maxLength": 40
                             },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
+                            },
                             "art": {
                               "type": "string",
                               "enum": [
@@ -18805,9 +19809,135 @@
                                 null
                               ]
                             },
+                            "grenzwertOffen": {
+                              "nullable": true,
+                              "type": "string",
+                              "enum": [
+                                "min",
+                                "max",
+                                null
+                              ]
+                            },
+                            "bewertungNoetig": {
+                              "type": "boolean"
+                            },
                             "kritisch": {
                               "default": false,
                               "type": "boolean"
+                            },
+                            "regeln": {
+                              "maxItems": 20,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "wenn": {
+                                    "type": "object",
+                                    "properties": {
+                                      "feld": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "optionen": {
+                                        "minItems": 1,
+                                        "maxItems": 30,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 40,
+                                          "pattern": "^[a-z0-9_-]+$"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "feld",
+                                      "optionen"
+                                    ]
+                                  },
+                                  "und": {
+                                    "nullable": true,
+                                    "type": "object",
+                                    "properties": {
+                                      "feld": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "optionen": {
+                                        "minItems": 1,
+                                        "maxItems": 30,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 40,
+                                          "pattern": "^[a-z0-9_-]+$"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "feld",
+                                      "optionen"
+                                    ]
+                                  },
+                                  "min": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "grenzwertHerkunft": {
+                                    "nullable": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "quelle",
+                                      "betrieb",
+                                      null
+                                    ]
+                                  },
+                                  "quelle": {
+                                    "nullable": true,
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40
+                                  },
+                                  "grenzwertOffen": {
+                                    "nullable": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "min",
+                                      "max",
+                                      null
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "wenn"
+                                ]
+                              }
+                            },
+                            "betrag": {
+                              "type": "boolean"
+                            },
+                            "minAusFeld": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "maxAusFeld": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
                             }
                           },
                           "required": [
@@ -18845,6 +19975,33 @@
                               "type": "string",
                               "minLength": 1,
                               "maxLength": 40
+                            },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
                             },
                             "art": {
                               "type": "string",
@@ -18894,6 +20051,33 @@
                               "minLength": 1,
                               "maxLength": 40
                             },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
+                            },
                             "art": {
                               "type": "string",
                               "enum": [
@@ -18940,6 +20124,33 @@
                               "minLength": 1,
                               "maxLength": 40
                             },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
+                            },
                             "art": {
                               "type": "string",
                               "enum": [
@@ -18961,6 +20172,538 @@
                             "id",
                             "titel",
                             "art"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "messreihe"
+                              ]
+                            },
+                            "zeilenAus": {
+                              "default": "frei",
+                              "type": "string",
+                              "enum": [
+                                "frei",
+                                "unterobjekte"
+                              ]
+                            },
+                            "zeilenArt": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 70
+                            },
+                            "zeilenTitel": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 60
+                            },
+                            "spalten": {
+                              "minItems": 1,
+                              "maxItems": 16,
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "titel": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 300
+                                      },
+                                      "hilfe": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "maxLength": 1000
+                                      },
+                                      "pflicht": {
+                                        "default": true,
+                                        "type": "boolean"
+                                      },
+                                      "quelle": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40
+                                      },
+                                      "art": {
+                                        "type": "string",
+                                        "enum": [
+                                          "messwert"
+                                        ]
+                                      },
+                                      "einheit": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 20
+                                      },
+                                      "nachkommastellen": {
+                                        "default": 1,
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 4
+                                      },
+                                      "min": {
+                                        "nullable": true,
+                                        "type": "number"
+                                      },
+                                      "max": {
+                                        "nullable": true,
+                                        "type": "number"
+                                      },
+                                      "grenzwertHerkunft": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "enum": [
+                                          "quelle",
+                                          "betrieb",
+                                          null
+                                        ]
+                                      },
+                                      "grenzwertOffen": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "enum": [
+                                          "min",
+                                          "max",
+                                          null
+                                        ]
+                                      },
+                                      "bewertungNoetig": {
+                                        "type": "boolean"
+                                      },
+                                      "kritisch": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      },
+                                      "regeln": {
+                                        "maxItems": 20,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "wenn": {
+                                              "type": "object",
+                                              "properties": {
+                                                "feld": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "maxLength": 40,
+                                                  "pattern": "^[a-z0-9_-]+$"
+                                                },
+                                                "optionen": {
+                                                  "minItems": 1,
+                                                  "maxItems": 30,
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 40,
+                                                    "pattern": "^[a-z0-9_-]+$"
+                                                  }
+                                                }
+                                              },
+                                              "required": [
+                                                "feld",
+                                                "optionen"
+                                              ]
+                                            },
+                                            "und": {
+                                              "nullable": true,
+                                              "type": "object",
+                                              "properties": {
+                                                "feld": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "maxLength": 40,
+                                                  "pattern": "^[a-z0-9_-]+$"
+                                                },
+                                                "optionen": {
+                                                  "minItems": 1,
+                                                  "maxItems": 30,
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 40,
+                                                    "pattern": "^[a-z0-9_-]+$"
+                                                  }
+                                                }
+                                              },
+                                              "required": [
+                                                "feld",
+                                                "optionen"
+                                              ]
+                                            },
+                                            "min": {
+                                              "nullable": true,
+                                              "type": "number"
+                                            },
+                                            "max": {
+                                              "nullable": true,
+                                              "type": "number"
+                                            },
+                                            "grenzwertHerkunft": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "enum": [
+                                                "quelle",
+                                                "betrieb",
+                                                null
+                                              ]
+                                            },
+                                            "quelle": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 40
+                                            },
+                                            "grenzwertOffen": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "enum": [
+                                                "min",
+                                                "max",
+                                                null
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "wenn"
+                                          ]
+                                        }
+                                      },
+                                      "betrag": {
+                                        "type": "boolean"
+                                      },
+                                      "minAusFeld": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "maxAusFeld": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "vorbelegung": {
+                                        "type": "object",
+                                        "properties": {
+                                          "merkmale": {
+                                            "minItems": 1,
+                                            "maxItems": 4,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 60
+                                            }
+                                          },
+                                          "sonst": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 40,
+                                            "pattern": "^[a-z0-9_-]+$"
+                                          }
+                                        },
+                                        "required": [
+                                          "merkmale"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "titel",
+                                      "art",
+                                      "einheit"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "titel": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 300
+                                      },
+                                      "hilfe": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "maxLength": 1000
+                                      },
+                                      "pflicht": {
+                                        "default": true,
+                                        "type": "boolean"
+                                      },
+                                      "quelle": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40
+                                      },
+                                      "art": {
+                                        "type": "string",
+                                        "enum": [
+                                          "janein"
+                                        ]
+                                      },
+                                      "soll": {
+                                        "default": "ja",
+                                        "type": "string",
+                                        "enum": [
+                                          "ja",
+                                          "nein",
+                                          "keine"
+                                        ]
+                                      },
+                                      "kritisch": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      },
+                                      "entfaelltMoeglich": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "titel",
+                                      "art"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "titel": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 300
+                                      },
+                                      "hilfe": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "maxLength": 1000
+                                      },
+                                      "pflicht": {
+                                        "default": true,
+                                        "type": "boolean"
+                                      },
+                                      "quelle": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40
+                                      },
+                                      "art": {
+                                        "type": "string",
+                                        "enum": [
+                                          "auswahl"
+                                        ]
+                                      },
+                                      "mehrfach": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      },
+                                      "optionen": {
+                                        "minItems": 2,
+                                        "maxItems": 30,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "key": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 40,
+                                              "pattern": "^[a-z0-9_-]+$"
+                                            },
+                                            "label": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 200
+                                            },
+                                            "abweichung": {
+                                              "default": false,
+                                              "type": "boolean"
+                                            },
+                                            "kritisch": {
+                                              "default": false,
+                                              "type": "boolean"
+                                            }
+                                          },
+                                          "required": [
+                                            "key",
+                                            "label"
+                                          ]
+                                        }
+                                      },
+                                      "vorbelegung": {
+                                        "type": "object",
+                                        "properties": {
+                                          "merkmale": {
+                                            "minItems": 1,
+                                            "maxItems": 4,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 60
+                                            }
+                                          },
+                                          "sonst": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 40,
+                                            "pattern": "^[a-z0-9_-]+$"
+                                          }
+                                        },
+                                        "required": [
+                                          "merkmale"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "titel",
+                                      "art",
+                                      "optionen"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "titel": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 300
+                                      },
+                                      "hilfe": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "maxLength": 1000
+                                      },
+                                      "pflicht": {
+                                        "default": true,
+                                        "type": "boolean"
+                                      },
+                                      "quelle": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40
+                                      },
+                                      "art": {
+                                        "type": "string",
+                                        "enum": [
+                                          "text"
+                                        ]
+                                      },
+                                      "mehrzeilig": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "titel",
+                                      "art"
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art",
+                            "spalten"
                           ]
                         }
                       ]
@@ -19020,6 +20763,12 @@
                     "minLength": 2,
                     "maxLength": 60,
                     "pattern": "^[a-z0-9_-]+$"
+                  },
+                  "kopieVon": {
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 100
                   }
                 },
                 "required": [
@@ -19096,6 +20845,69 @@
         "operationId": "postChecklistenVorlagenBySchluesselAktiv"
       }
     },
+    "/api/v1/checklisten/vorlagen/{schluessel}/freigabe": {
+      "post": {
+        "tags": [
+          "Prüfprotokolle"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 120
+                  },
+                  "datum": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "bestaetigt": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                },
+                "required": [
+                  "version",
+                  "name",
+                  "datum",
+                  "bestaetigt"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 100
+            },
+            "in": "path",
+            "name": "schluessel",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postChecklistenVorlagenBySchluesselFreigabe"
+      }
+    },
     "/api/v1/checklisten/vorlagen/{schluessel}/versionen": {
       "get": {
         "tags": [
@@ -19155,7 +20967,7 @@
                   },
                   "bezuege": {
                     "minItems": 1,
-                    "maxItems": 5,
+                    "maxItems": 6,
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -19164,7 +20976,8 @@
                         "arbeitsauftrag",
                         "reklamation",
                         "wareneingang",
-                        "betriebsmittelpruefung"
+                        "betriebsmittelpruefung",
+                        "objekt"
                       ]
                     }
                   },
@@ -19197,6 +21010,30 @@
                       "minLength": 1,
                       "maxLength": 60
                     }
+                  },
+                  "objektarten": {
+                    "default": [],
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  },
+                  "pruefgeraetPflicht": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "intervallMonate": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 240
+                  },
+                  "freigabePflicht": {
+                    "default": false,
+                    "type": "boolean"
                   },
                   "pflichtVorErledigt": {
                     "default": false,
@@ -19301,6 +21138,33 @@
                               "minLength": 1,
                               "maxLength": 40
                             },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
+                            },
                             "art": {
                               "type": "string",
                               "enum": [
@@ -19359,6 +21223,33 @@
                               "type": "string",
                               "minLength": 1,
                               "maxLength": 40
+                            },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
                             },
                             "art": {
                               "type": "string",
@@ -19440,6 +21331,33 @@
                               "minLength": 1,
                               "maxLength": 40
                             },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
+                            },
                             "art": {
                               "type": "string",
                               "enum": [
@@ -19474,9 +21392,135 @@
                                 null
                               ]
                             },
+                            "grenzwertOffen": {
+                              "nullable": true,
+                              "type": "string",
+                              "enum": [
+                                "min",
+                                "max",
+                                null
+                              ]
+                            },
+                            "bewertungNoetig": {
+                              "type": "boolean"
+                            },
                             "kritisch": {
                               "default": false,
                               "type": "boolean"
+                            },
+                            "regeln": {
+                              "maxItems": 20,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "wenn": {
+                                    "type": "object",
+                                    "properties": {
+                                      "feld": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "optionen": {
+                                        "minItems": 1,
+                                        "maxItems": 30,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 40,
+                                          "pattern": "^[a-z0-9_-]+$"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "feld",
+                                      "optionen"
+                                    ]
+                                  },
+                                  "und": {
+                                    "nullable": true,
+                                    "type": "object",
+                                    "properties": {
+                                      "feld": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "optionen": {
+                                        "minItems": 1,
+                                        "maxItems": 30,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 40,
+                                          "pattern": "^[a-z0-9_-]+$"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "feld",
+                                      "optionen"
+                                    ]
+                                  },
+                                  "min": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "grenzwertHerkunft": {
+                                    "nullable": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "quelle",
+                                      "betrieb",
+                                      null
+                                    ]
+                                  },
+                                  "quelle": {
+                                    "nullable": true,
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40
+                                  },
+                                  "grenzwertOffen": {
+                                    "nullable": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "min",
+                                      "max",
+                                      null
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "wenn"
+                                ]
+                              }
+                            },
+                            "betrag": {
+                              "type": "boolean"
+                            },
+                            "minAusFeld": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "maxAusFeld": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
                             }
                           },
                           "required": [
@@ -19514,6 +21558,33 @@
                               "type": "string",
                               "minLength": 1,
                               "maxLength": 40
+                            },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
                             },
                             "art": {
                               "type": "string",
@@ -19563,6 +21634,33 @@
                               "minLength": 1,
                               "maxLength": 40
                             },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
+                            },
                             "art": {
                               "type": "string",
                               "enum": [
@@ -19609,6 +21707,33 @@
                               "minLength": 1,
                               "maxLength": 40
                             },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
+                            },
                             "art": {
                               "type": "string",
                               "enum": [
@@ -19630,6 +21755,538 @@
                             "id",
                             "titel",
                             "art"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40,
+                              "pattern": "^[a-z0-9_-]+$"
+                            },
+                            "titel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "hilfe": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 1000
+                            },
+                            "pflicht": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "quelle": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "pflichtWenn": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "feld": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 40,
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "optionen": {
+                                  "minItems": 1,
+                                  "maxItems": 30,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 40,
+                                    "pattern": "^[a-z0-9_-]+$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "feld",
+                                "optionen"
+                              ]
+                            },
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "messreihe"
+                              ]
+                            },
+                            "zeilenAus": {
+                              "default": "frei",
+                              "type": "string",
+                              "enum": [
+                                "frei",
+                                "unterobjekte"
+                              ]
+                            },
+                            "zeilenArt": {
+                              "nullable": true,
+                              "type": "string",
+                              "maxLength": 70
+                            },
+                            "zeilenTitel": {
+                              "nullable": true,
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 60
+                            },
+                            "spalten": {
+                              "minItems": 1,
+                              "maxItems": 16,
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "titel": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 300
+                                      },
+                                      "hilfe": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "maxLength": 1000
+                                      },
+                                      "pflicht": {
+                                        "default": true,
+                                        "type": "boolean"
+                                      },
+                                      "quelle": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40
+                                      },
+                                      "art": {
+                                        "type": "string",
+                                        "enum": [
+                                          "messwert"
+                                        ]
+                                      },
+                                      "einheit": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 20
+                                      },
+                                      "nachkommastellen": {
+                                        "default": 1,
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 4
+                                      },
+                                      "min": {
+                                        "nullable": true,
+                                        "type": "number"
+                                      },
+                                      "max": {
+                                        "nullable": true,
+                                        "type": "number"
+                                      },
+                                      "grenzwertHerkunft": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "enum": [
+                                          "quelle",
+                                          "betrieb",
+                                          null
+                                        ]
+                                      },
+                                      "grenzwertOffen": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "enum": [
+                                          "min",
+                                          "max",
+                                          null
+                                        ]
+                                      },
+                                      "bewertungNoetig": {
+                                        "type": "boolean"
+                                      },
+                                      "kritisch": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      },
+                                      "regeln": {
+                                        "maxItems": 20,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "wenn": {
+                                              "type": "object",
+                                              "properties": {
+                                                "feld": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "maxLength": 40,
+                                                  "pattern": "^[a-z0-9_-]+$"
+                                                },
+                                                "optionen": {
+                                                  "minItems": 1,
+                                                  "maxItems": 30,
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 40,
+                                                    "pattern": "^[a-z0-9_-]+$"
+                                                  }
+                                                }
+                                              },
+                                              "required": [
+                                                "feld",
+                                                "optionen"
+                                              ]
+                                            },
+                                            "und": {
+                                              "nullable": true,
+                                              "type": "object",
+                                              "properties": {
+                                                "feld": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "maxLength": 40,
+                                                  "pattern": "^[a-z0-9_-]+$"
+                                                },
+                                                "optionen": {
+                                                  "minItems": 1,
+                                                  "maxItems": 30,
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 40,
+                                                    "pattern": "^[a-z0-9_-]+$"
+                                                  }
+                                                }
+                                              },
+                                              "required": [
+                                                "feld",
+                                                "optionen"
+                                              ]
+                                            },
+                                            "min": {
+                                              "nullable": true,
+                                              "type": "number"
+                                            },
+                                            "max": {
+                                              "nullable": true,
+                                              "type": "number"
+                                            },
+                                            "grenzwertHerkunft": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "enum": [
+                                                "quelle",
+                                                "betrieb",
+                                                null
+                                              ]
+                                            },
+                                            "quelle": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 40
+                                            },
+                                            "grenzwertOffen": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "enum": [
+                                                "min",
+                                                "max",
+                                                null
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "wenn"
+                                          ]
+                                        }
+                                      },
+                                      "betrag": {
+                                        "type": "boolean"
+                                      },
+                                      "minAusFeld": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "maxAusFeld": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "vorbelegung": {
+                                        "type": "object",
+                                        "properties": {
+                                          "merkmale": {
+                                            "minItems": 1,
+                                            "maxItems": 4,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 60
+                                            }
+                                          },
+                                          "sonst": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 40,
+                                            "pattern": "^[a-z0-9_-]+$"
+                                          }
+                                        },
+                                        "required": [
+                                          "merkmale"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "titel",
+                                      "art",
+                                      "einheit"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "titel": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 300
+                                      },
+                                      "hilfe": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "maxLength": 1000
+                                      },
+                                      "pflicht": {
+                                        "default": true,
+                                        "type": "boolean"
+                                      },
+                                      "quelle": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40
+                                      },
+                                      "art": {
+                                        "type": "string",
+                                        "enum": [
+                                          "janein"
+                                        ]
+                                      },
+                                      "soll": {
+                                        "default": "ja",
+                                        "type": "string",
+                                        "enum": [
+                                          "ja",
+                                          "nein",
+                                          "keine"
+                                        ]
+                                      },
+                                      "kritisch": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      },
+                                      "entfaelltMoeglich": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "titel",
+                                      "art"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "titel": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 300
+                                      },
+                                      "hilfe": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "maxLength": 1000
+                                      },
+                                      "pflicht": {
+                                        "default": true,
+                                        "type": "boolean"
+                                      },
+                                      "quelle": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40
+                                      },
+                                      "art": {
+                                        "type": "string",
+                                        "enum": [
+                                          "auswahl"
+                                        ]
+                                      },
+                                      "mehrfach": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      },
+                                      "optionen": {
+                                        "minItems": 2,
+                                        "maxItems": 30,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "key": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 40,
+                                              "pattern": "^[a-z0-9_-]+$"
+                                            },
+                                            "label": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 200
+                                            },
+                                            "abweichung": {
+                                              "default": false,
+                                              "type": "boolean"
+                                            },
+                                            "kritisch": {
+                                              "default": false,
+                                              "type": "boolean"
+                                            }
+                                          },
+                                          "required": [
+                                            "key",
+                                            "label"
+                                          ]
+                                        }
+                                      },
+                                      "vorbelegung": {
+                                        "type": "object",
+                                        "properties": {
+                                          "merkmale": {
+                                            "minItems": 1,
+                                            "maxItems": 4,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 60
+                                            }
+                                          },
+                                          "sonst": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 40,
+                                            "pattern": "^[a-z0-9_-]+$"
+                                          }
+                                        },
+                                        "required": [
+                                          "merkmale"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "titel",
+                                      "art",
+                                      "optionen"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40,
+                                        "pattern": "^[a-z0-9_-]+$"
+                                      },
+                                      "titel": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 300
+                                      },
+                                      "hilfe": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "maxLength": 1000
+                                      },
+                                      "pflicht": {
+                                        "default": true,
+                                        "type": "boolean"
+                                      },
+                                      "quelle": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40
+                                      },
+                                      "art": {
+                                        "type": "string",
+                                        "enum": [
+                                          "text"
+                                        ]
+                                      },
+                                      "mehrzeilig": {
+                                        "default": false,
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "titel",
+                                      "art"
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "titel",
+                            "art",
+                            "spalten"
                           ]
                         }
                       ]
@@ -27551,7 +30208,8 @@
                                             "type": "string",
                                             "enum": [
                                               "element",
-                                              "typenschild"
+                                              "typenschild",
+                                              "pruefplakette"
                                             ]
                                           }
                                         },
@@ -34201,7 +36859,8 @@
                                 "type": "string",
                                 "enum": [
                                   "element",
-                                  "typenschild"
+                                  "typenschild",
+                                  "pruefplakette"
                                 ]
                               }
                             },
@@ -38366,7 +41025,8 @@
                 "offene_posten",
                 "betriebsmittel",
                 "ansprechpartner",
-                "vertrags_lv"
+                "vertrags_lv",
+                "pruefmesswerte"
               ]
             },
             "in": "query",
@@ -38432,7 +41092,8 @@
                 "offene_posten",
                 "betriebsmittel",
                 "ansprechpartner",
-                "vertrags_lv"
+                "vertrags_lv",
+                "pruefmesswerte"
               ]
             },
             "in": "path",
@@ -52542,6 +55203,119 @@
                                   "additionalProperties": {
                                     "type": "object",
                                     "properties": {
+                                      "bewertung": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "enum": [
+                                          "io",
+                                          "nio",
+                                          "nicht_geprueft",
+                                          null
+                                        ]
+                                      },
+                                      "wertZusatz": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "enum": [
+                                          "groesser",
+                                          "kleiner",
+                                          null
+                                        ]
+                                      },
+                                      "frist": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                                      },
+                                      "zeilen": {
+                                        "maxItems": 500,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 40,
+                                              "pattern": "^[a-z0-9_-]+$"
+                                            },
+                                            "objektId": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "format": "uuid",
+                                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                            },
+                                            "bezeichnung": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 200
+                                            },
+                                            "werte": {
+                                              "default": {},
+                                              "type": "object",
+                                              "additionalProperties": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "ja": {
+                                                    "nullable": true,
+                                                    "type": "boolean"
+                                                  },
+                                                  "entfaellt": {
+                                                    "type": "boolean"
+                                                  },
+                                                  "auswahl": {
+                                                    "maxItems": 30,
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "string",
+                                                      "minLength": 1,
+                                                      "maxLength": 40,
+                                                      "pattern": "^[a-z0-9_-]+$"
+                                                    }
+                                                  },
+                                                  "wert": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                  },
+                                                  "text": {
+                                                    "nullable": true,
+                                                    "type": "string",
+                                                    "maxLength": 500
+                                                  },
+                                                  "bemerkung": {
+                                                    "nullable": true,
+                                                    "type": "string",
+                                                    "maxLength": 500
+                                                  },
+                                                  "bewertung": {
+                                                    "nullable": true,
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "io",
+                                                      "nio",
+                                                      "nicht_geprueft",
+                                                      null
+                                                    ]
+                                                  },
+                                                  "wertZusatz": {
+                                                    "nullable": true,
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "groesser",
+                                                      "kleiner",
+                                                      null
+                                                    ]
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "bezeichnung"
+                                          ]
+                                        }
+                                      },
                                       "ja": {
                                         "nullable": true,
                                         "type": "boolean"
@@ -52568,7 +55342,8 @@
                                         "enum": [
                                           "hand",
                                           "tastatur",
-                                          "bluetooth"
+                                          "bluetooth",
+                                          "import"
                                         ]
                                       },
                                       "text": {
@@ -52679,6 +55454,29 @@
                                 "abschliessen": {
                                   "default": false,
                                   "type": "boolean"
+                                },
+                                "geraete": {
+                                  "maxItems": 10,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                  }
+                                },
+                                "kalibrierAusnahme": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "maxLength": 1000
+                                },
+                                "gemessenAm": {
+                                  "type": "string",
+                                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                                },
+                                "ersetztStand": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9007199254740991
                                 }
                               },
                               "required": [
@@ -64502,6 +67300,15 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "maserung": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "laenge",
+                      "breite",
+                      null
+                    ]
+                  },
                   "bezeichnung": {
                     "type": "string",
                     "minLength": 1,
@@ -67660,6 +70467,13 @@
                         "type": "integer",
                         "minimum": 100,
                         "maximum": 30000
+                      },
+                      "saege": {
+                        "nullable": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60,
+                        "pattern": "^[A-Za-z0-9_.:-]+$"
                       }
                     }
                   },
@@ -67668,7 +70482,8 @@
                       "schnittfuge": 4,
                       "randabschnitt": 10,
                       "randabschnittRest": 0,
-                      "mindestRest": 300
+                      "mindestRest": 300,
+                      "kappzugabe": 0
                     },
                     "type": "object",
                     "properties": {
@@ -67695,6 +70510,19 @@
                         "type": "number",
                         "minimum": 0,
                         "maximum": 20000
+                      },
+                      "kappzugabe": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "saege": {
+                        "nullable": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60,
+                        "pattern": "^[A-Za-z0-9_.:-]+$"
                       }
                     }
                   },
@@ -67718,6 +70546,169 @@
                     "minimum": 0,
                     "exclusiveMinimum": true,
                     "maximum": 100000
+                  },
+                  "saegen": {
+                    "default": [],
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60,
+                          "pattern": "^[A-Za-z0-9_.:-]+$"
+                        },
+                        "bezeichnung": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "art": {
+                          "type": "string",
+                          "enum": [
+                            "plattensaege",
+                            "kappsaege"
+                          ]
+                        },
+                        "schnittfuge": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 50
+                        },
+                        "randabschnitt": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 500
+                        },
+                        "randabschnittRest": {
+                          "default": 0,
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 500
+                        },
+                        "kappzugabe": {
+                          "default": 0,
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 2000
+                        },
+                        "spalten": {
+                          "minItems": 1,
+                          "maxItems": 16,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "lauf",
+                              "material",
+                              "nr",
+                              "quelle",
+                              "roh_laenge",
+                              "roh_breite",
+                              "teil",
+                              "anzahl",
+                              "laenge",
+                              "breite",
+                              "kappzugabe",
+                              "gedreht",
+                              "maserung",
+                              "lfd",
+                              "x",
+                              "y"
+                            ]
+                          }
+                        },
+                        "standard": {
+                          "default": false,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "bezeichnung",
+                        "art",
+                        "schnittfuge",
+                        "randabschnitt",
+                        "spalten"
+                      ]
+                    }
+                  },
+                  "sortimente": {
+                    "default": [],
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60,
+                          "pattern": "^[A-Za-z0-9_.:-]+$"
+                        },
+                        "bezeichnung": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "querschnitt": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 30,
+                          "pattern": "^(\\d{1,4}([.,]\\d{1,3})?\\s*[xX*×]\\s*\\d{1,4}([.,]\\d{1,3})?)?$"
+                        },
+                        "lagerlaengen": {
+                          "default": [],
+                          "maxItems": 10,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "laenge": {
+                                "type": "number",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 100000
+                              },
+                              "anzahl": {
+                                "default": null,
+                                "nullable": true,
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000
+                              }
+                            },
+                            "required": [
+                              "laenge"
+                            ]
+                          }
+                        },
+                        "bestelllaengen": {
+                          "default": [],
+                          "maxItems": 10,
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 100000
+                          }
+                        },
+                        "kappzugabe": {
+                          "default": null,
+                          "nullable": true,
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 2000
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "bezeichnung"
+                      ]
+                    }
                   }
                 }
               }
@@ -75833,6 +78824,19 @@
           }
         },
         "operationId": "getUsers"
+      }
+    },
+    "/api/v1/users/sicherheitshinweise": {
+      "get": {
+        "tags": [
+          "Benutzer"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getUsersSicherheitshinweise"
       }
     },
     "/api/v1/users/{id}/loeschen": {
@@ -86027,6 +89031,18 @@
                         "type": "number",
                         "minimum": 0,
                         "maximum": 20000
+                      },
+                      "kappzugabe": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "saege": {
+                        "nullable": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60,
+                        "pattern": "^[A-Za-z0-9_.:-]+$"
                       }
                     }
                   },
@@ -86070,6 +89086,21 @@
                         "drehbar": {
                           "default": true,
                           "type": "boolean"
+                        },
+                        "maserung": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "breite",
+                            "hoehe",
+                            null
+                          ]
+                        },
+                        "kappzugabe": {
+                          "nullable": true,
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 2000
                         },
                         "quelle": {
                           "default": null,
@@ -86142,6 +89173,27 @@
                           "type": "integer",
                           "minimum": 1,
                           "maximum": 1000
+                        },
+                        "herkunft": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "lager",
+                            "bestellung",
+                            null
+                          ]
+                        },
+                        "maserung": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "breite",
+                            "hoehe",
+                            null
+                          ]
+                        },
+                        "drehverbot": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -86150,6 +89202,13 @@
                         "breite"
                       ]
                     }
+                  },
+                  "sortiment": {
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60,
+                    "pattern": "^[A-Za-z0-9_.:-]+$"
                   },
                   "resteVerwenden": {
                     "default": true,
@@ -86324,6 +89383,18 @@
                         "type": "number",
                         "minimum": 0,
                         "maximum": 20000
+                      },
+                      "kappzugabe": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "saege": {
+                        "nullable": true,
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60,
+                        "pattern": "^[A-Za-z0-9_.:-]+$"
                       }
                     }
                   },
@@ -86366,6 +89437,21 @@
                         "drehbar": {
                           "default": true,
                           "type": "boolean"
+                        },
+                        "maserung": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "breite",
+                            "hoehe",
+                            null
+                          ]
+                        },
+                        "kappzugabe": {
+                          "nullable": true,
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 2000
                         },
                         "quelle": {
                           "default": null,
@@ -86438,6 +89524,27 @@
                           "type": "integer",
                           "minimum": 1,
                           "maximum": 1000
+                        },
+                        "herkunft": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "lager",
+                            "bestellung",
+                            null
+                          ]
+                        },
+                        "maserung": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "breite",
+                            "hoehe",
+                            null
+                          ]
+                        },
+                        "drehverbot": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -86725,6 +89832,31 @@
         "operationId": "getZuschnittLaeufeByIdPlattenByNrDxf"
       }
     },
+    "/api/v1/zuschnitt/laeufe/{id}/saegeliste": {
+      "get": {
+        "tags": [
+          "Zuschnitt"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getZuschnittLaeufeByIdSaegeliste"
+      }
+    },
     "/api/v1/zuschnitt/laeufe/{id}/verwerfen": {
       "post": {
         "tags": [
@@ -86836,6 +89968,19 @@
           }
         },
         "operationId": "getZuschnittQuellenByTyp"
+      }
+    },
+    "/api/v1/zuschnitt/vorgaben": {
+      "get": {
+        "tags": [
+          "Zuschnitt"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getZuschnittVorgaben"
       }
     }
   },

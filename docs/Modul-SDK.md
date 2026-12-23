@@ -1,6 +1,6 @@
-# Modul-SDK und Modulvertrag 2.22.0
+# Modul-SDK und Modulvertrag 2.24.0
 
-Richtkant ERP 0.18.1 · Modulvertrag 2.22.0 · Stand 2026-12-23
+Richtkant ERP 0.18.2 · Modulvertrag 2.24.0 · Stand 2026-12-23
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Versionierter Vertrag zwischen Richtkant Core und Modulen: Versionierung, Abwärtskompatibilität und Deprecation, die vollständige
@@ -15,7 +15,7 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 
 ## 1. Vertrag und Versionierung
 
-- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.22.0'` (ab 0.18.0; 2.21.0 belegt die Editionen aus 0.17.23; 2.20.0 ab 0.17.22; 2.19.0 ab 0.17.21; 2.18.0 ab 0.17.19; 2.17.0 ab 0.17.18; 2.16.0 ab 0.17.17; 2.15.0 ab 0.17.16; 2.10.0 ab 0.17.11; 2.9.0 ab 0.17.10; 2.8.0 ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
+- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.24.0'` (ab 0.18.2; 2.23.0 belegt 0.18.1; 2.22.0 ab 0.18.0; 2.21.0 belegt die Editionen aus 0.17.23; 2.20.0 ab 0.17.22; 2.19.0 ab 0.17.21; 2.18.0 ab 0.17.19; 2.17.0 ab 0.17.18; 2.16.0 ab 0.17.17; 2.15.0 ab 0.17.16; 2.10.0 ab 0.17.11; 2.9.0 ab 0.17.10; 2.8.0 ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
 - **Anforderung des Moduls:** `manifest.vertrag` ist ein Semver-Bereich, in der Regel `'^2.0.0'` (Minor- und Patch-Versionen des Vertrags 2 sind zulässig). Ein Modul, das einen erst mit 2.1.0 eingeführten Punkt nutzt, erklärt `'^2.1.0'`; ein Core mit 2.0.0 lehnt es dann ab.
 - **Prüfung:** `vertragKompatibel(anforderung)` (Registry). Kompatibel, wenn `MODUL_VERTRAG_VERSION` den Bereich erfüllt. Unterstützte ältere Hauptversionen (`MODUL_VERTRAG_UNTERSTUETZT`, derzeit `[1, 2]`) werden zusätzlich angenommen; sie stehen in `MODUL_VERTRAG_VERALTET` und erzeugen einen Hinweis (`VERTRAG_VERALTET`, sichtbar in `GET /module/pakete` als `hinweise`), keinen Fehler.
 - **Abbildung der Altform:** Die bis 0.13.0 übliche Zahl `vertrag: 1` gilt als `'^1.0.0'`; eine einfache Version wie `'2.0.0'` gilt als `'^2.0.0'`.
@@ -27,6 +27,8 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 | Neuer Erweiterungspunkt, neues optionales Feld in Manifest, `ServerModul`, `WebModul` oder einem Beitrag, neue optionale Slot-Prop, neuer SDK-Export | Minor (2.x.0) |
 | Klarstellung in Dokumentation oder Typkommentar ohne Formänderung | Patch (2.0.x) |
 | Entfernen oder Umbenennen eines Punkts, Exports oder Felds, neues Pflichtfeld, geänderte Signatur oder Bedeutung | Major (3.0.0) |
+
+**Was 2.24.0 gegenüber 2.22.0 ändert – Prüfprotokolle an Objekten und Stabzuschnitt als Vorschau:** keine neuen Erweiterungspunkte; 2.23.0 ist für 0.18.1 vergeben. (1) **`checklistenVorlagen`, neue optionale Angaben einer Vorlage:** Bezug `objekt` mit `objektarten`, `pruefgeraetPflicht: true` (Abschluss nur mit einem Prüfgerät mit gültiger Kalibrierung), `intervallMonate: 12` (Vorschlag für die nächste Prüfung); Feldart `messreihe` (`zeilenAus: 'frei' | 'unterobjekte'`, dazu Objektart und Bezeichnung der Zeilen mit `zeilenArt: '…'` und `zeilenTitel: '…'`, `spalten` mit `vorbelegung` aus Merkmalen des Objekts); am Messwert `regeln` (bedingte Grenzwerte, jede mit Quelle bzw. Hinweis), `betrag` und Grenzwert aus einem anderen Feld; `pflichtWenn` an jedem Prüfpunkt (Pflicht nur bei einer bestimmten Antwort). **Grenzwerte des Betriebs:** Hängt ein Grenzwert an einer Norm ohne freie Quelle, nennt die Vorlage keine Zahl, sondern `grenzwertOffen: 'min' | 'max'` am Messwert bzw. an der Regel und `freigabePflicht: true` an der Vorlage. Protokolle sind dann erst möglich, wenn der Betrieb eine eigene Kopie mit Grenzwert und Quelle angelegt und seine Fachkraft sie freigegeben hat. `bewertungNoetig: true` verlangt ohne wirksamen Grenzwert die Bewertung durch die prüfende Person. Vorlagen ohne diese Angaben verhalten sich wie bisher. (2) **Server-SDK `stabVorschau(…)`** mit `StabVorschauGruppe`, `StabVorschau` und der Grenze `STAB_VORSCHAU_STUECK_MAX` (5.000 Teile): rechnet Teile je Material mit dem Stabzuschnitt des Core (Reststäbe, Lager- und Bestelllängen, Säge-Profil) und liefert Stangen, Ausbeute und Verschnitt – ohne Zuschnittlauf und ohne Reservierung. (3) **Server-SDK `demoObjektPruefung(k, …)`:** Prüfung an einem Demo-Objekt über den regulären Weg, für die Demodaten eines Moduls; echte Objekte werden nie geprüft. `demoPruefvorlage(k, …)` legt dazu eine freigegebene Beispielvorlage an, die nur für Demo-Objekte gilt. (4) **Web-SDK:** `CustomerPicker` (Kundenauswahl), `useSchmal` (schmale Darstellung), `useListenFilter` und `useSuchbegriff` (Listenzustand in der Adresse, Suche), `ObjektDialogNachgeladen` (Dialog des Objektregisters, nachgeladen). Wer einen dieser Punkte nutzt, erklärt `vertrag: '^2.24.0'` und Core `>=0.18.2`; Module mit Vertrag bis 2.22.0 laufen unverändert.
 
 **Was 2.22.0 gegenüber 2.21.0 ändert – Engine OMNIKANT:** (1) **Manifest
 `omnikantProdukte`** (optional, `OmnikantProduktBeitrag`): Produktdefinitionen des Moduls als reine Daten im offenen Format `omnikant-definition/1`
