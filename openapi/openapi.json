@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.18.4",
+    "version": "0.18.5",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT."
   },
   "components": {
@@ -30294,6 +30294,16 @@
                   "terminerinnerungAus": {
                     "type": "boolean"
                   },
+                  "terminerinnerungWeg": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "email",
+                      "sms",
+                      "beides",
+                      null
+                    ]
+                  },
                   "kontaktRollen": {
                     "maxItems": 2,
                     "type": "array",
@@ -30868,6 +30878,71 @@
         "operationId": "getCustomersRangliste"
       }
     },
+    "/api/v1/customers/rufnummern-pruefen": {
+      "post": {
+        "tags": [
+          "Kunden"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "telefone": {
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "typ": {
+                          "type": "string",
+                          "enum": [
+                            "festnetz",
+                            "mobil",
+                            "fax",
+                            "zentrale"
+                          ]
+                        },
+                        "nummer": {
+                          "type": "string",
+                          "minLength": 3,
+                          "maxLength": 40
+                        }
+                      },
+                      "required": [
+                        "typ",
+                        "nummer"
+                      ]
+                    }
+                  },
+                  "land": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
+                  },
+                  "kundeId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "telefone"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postCustomersRufnummernPruefen"
+      }
+    },
     "/api/v1/customers/{id}": {
       "get": {
         "tags": [
@@ -31188,6 +31263,16 @@
                   },
                   "terminerinnerungAus": {
                     "type": "boolean"
+                  },
+                  "terminerinnerungWeg": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "email",
+                      "sms",
+                      "beides",
+                      null
+                    ]
                   },
                   "kontaktRollen": {
                     "maxItems": 2,
@@ -50020,6 +50105,21 @@
           {
             "schema": {
               "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "true",
+                "false",
+                ""
+              ]
+            },
+            "in": "query",
+            "name": "nurUebernahme",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
               "maxLength": 40
             },
             "in": "query",
@@ -52768,6 +52868,7 @@
                     "enum": [
                       "email",
                       "telefon",
+                      "sms",
                       "notiz",
                       "termin",
                       "brief"
@@ -71794,6 +71895,16 @@
                           "terminerinnerungAus": {
                             "type": "boolean"
                           },
+                          "terminerinnerungWeg": {
+                            "nullable": true,
+                            "type": "string",
+                            "enum": [
+                              "email",
+                              "sms",
+                              "beides",
+                              null
+                            ]
+                          },
                           "kontaktRollen": {
                             "maxItems": 2,
                             "type": "array",
@@ -87183,6 +87294,152 @@
         "operationId": "deleteTeamsById"
       }
     },
+    "/api/v1/telefonie/anrufe": {
+      "get": {
+        "tags": [
+          "Telefonie"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "kundeId",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "0",
+              "type": "string",
+              "enum": [
+                "0",
+                "1"
+              ]
+            },
+            "in": "query",
+            "name": "offen",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            "in": "query",
+            "name": "vor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "vorId",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getTelefonieAnrufe"
+      }
+    },
+    "/api/v1/telefonie/anrufe/{id}/zuordnung": {
+      "put": {
+        "tags": [
+          "Telefonie"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kundeId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      }
+                    },
+                    "required": [
+                      "kundeId"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "lieferantId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      }
+                    },
+                    "required": [
+                      "lieferantId"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putTelefonieAnrufeByIdZuordnung"
+      }
+    },
+    "/api/v1/telefonie/geraete": {
+      "get": {
+        "tags": [
+          "Telefonie"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getTelefonieGeraete"
+      }
+    },
+    "/api/v1/telefonie/kollegen": {
+      "get": {
+        "tags": [
+          "Telefonie"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getTelefonieKollegen"
+      }
+    },
     "/api/v1/terminerinnerung": {
       "get": {
         "tags": [
@@ -87266,6 +87523,25 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 5000
+                  },
+                  "weg": {
+                    "default": "email",
+                    "type": "string",
+                    "enum": [
+                      "email",
+                      "sms",
+                      "beides"
+                    ]
+                  },
+                  "smsText": {
+                    "default": "{firma}: Erinnerung an unseren Termin ({art}) am {datum} um {uhrzeit} Uhr.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 600
+                  },
+                  "smsNichtAntworten": {
+                    "default": true,
+                    "type": "boolean"
                   }
                 }
               }
@@ -92141,7 +92417,8 @@
                       "manuell",
                       "kontakt",
                       "angebot",
-                      "posteingang"
+                      "posteingang",
+                      "anruf"
                     ]
                   }
                 },
@@ -92260,7 +92537,8 @@
                       "manuell",
                       "kontakt",
                       "angebot",
-                      "posteingang"
+                      "posteingang",
+                      "anruf"
                     ]
                   }
                 },
@@ -100190,6 +100468,9 @@
     },
     {
       "name": "System"
+    },
+    {
+      "name": "Telefonie"
     },
     {
       "name": "Touren"

@@ -28,6 +28,7 @@ export { funktionAktiv } from '../services/module.js';
 export { fuellungsAuswahl, fuellungVorbereiten, fuellungsArt } from '../services/fuellung.js';
 export { fuellungAusArtikel, fuellungFrei, FUELLUNG_STANDARD_GEWICHT_KG_M2, type FuellungsRechner, type FuellungsTeil, type FuellungsBefund, type FuellungFrei, type FuellungsElementKontext } from '../../core/modulsystem/fuellung.js';
 export { routenAktuell, maschinenprofileAktuell, routeSpeichern, maschinenprofilSpeichern, profilLetzteDaten, routeVersionen, profilVersionen, RoutenFehler, type RoutenEintrag, type VersionsZeile } from '../services/arbeitsplanung/routen.js';
+export { leistungskalkulationsQuelle } from '../services/leistungskalkulationsquelle.js';
 export { STAB_VORSCHAU_STUECK_MAX, stabVorschau, type StabVorschau, type StabVorschauGruppe } from '../services/zuschnitt.js';
 export { inTransaktion, zeileSperren } from '../services/zeilensperre.js';
 export { sperreSql } from '../db/sperren.js';

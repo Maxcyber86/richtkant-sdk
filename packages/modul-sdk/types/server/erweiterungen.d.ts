@@ -219,6 +219,14 @@ export interface KalkulationsQuelle {
         }, a: KalkulationsSeitenAbfrage): Promise<KalkulationsZeile[]>;
         /** 0.16.13 (additiv): Anzahl der Kalkulationen mit denselben Filtern (ohne Cursor), für Reiter und „x von N“ */
         anzahl?(db: DbOrTx, a: Omit<KalkulationsSeitenAbfrage, 'grenze' | 'nach'>): Promise<number>;
+        seiteMitAnzahl?(db: DbOrTx, sicht: {
+            ek: boolean;
+            vk: boolean;
+            intern: boolean;
+        }, a: Omit<KalkulationsSeitenAbfrage, 'nach'>): Promise<{
+            zeilen: KalkulationsZeile[];
+            anzahl: number;
+        }>;
     };
 }
 export interface KalkulationsSeitenAbfrage {

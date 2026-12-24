@@ -145,7 +145,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "vertrieb";
     readonly name: string;
-    readonly permissions: ["kunden.lesen", "kunden.schreiben", "kommunikation.lesen", "kommunikation.senden", "belege.lesen", "belege.schreiben", "kalkulation.ausfuehren", "kalkulation.speichern", "preise.vk", "datenschutz.verwalten", "lieferscheine.lesen", "lieferscheine.schreiben", "preise.kundenpreise_verwalten", "portal.verwalten", "portal.freigeben", "portal.vertreten", "preise.kundenkonditionen", "einsaetze.eigene_planen", "rahmenvertraege.lesen", "rahmenvertraege.verwalten", "omnikant.lesen", "omnikant.konfigurieren", "omnikant.freigeben", "omnikant.portal", "omnikant.verwalten"];
+    readonly permissions: ["kunden.lesen", "kunden.schreiben", "kommunikation.lesen", "kommunikation.senden", "belege.lesen", "belege.schreiben", "kalkulation.ausfuehren", "kalkulation.speichern", "preise.vk", "telefonie.nutzen", "telefonie.verwalten", "telefonie.inhalte", "datenschutz.verwalten", "lieferscheine.lesen", "lieferscheine.schreiben", "preise.kundenpreise_verwalten", "portal.verwalten", "portal.freigeben", "portal.vertreten", "preise.kundenkonditionen", "einsaetze.eigene_planen", "rahmenvertraege.lesen", "rahmenvertraege.verwalten", "omnikant.lesen", "omnikant.konfigurieren", "omnikant.freigeben", "omnikant.portal", "omnikant.verwalten"];
 }, {
     readonly key: "einkauf";
     readonly name: string;
@@ -1561,6 +1561,21 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["bank.verwalten"];
     readonly admin: "Fachbereiche";
     readonly rang: 66.7;
+}, {
+    readonly key: "administration.telefonie";
+    readonly modul: "administration";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["telefonie.verwalten"];
+    readonly admin: "Integration";
+    readonly rang: 33.7;
 }, {
     readonly key: "administration.api_zugaenge";
     readonly modul: "administration";

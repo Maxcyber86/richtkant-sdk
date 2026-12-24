@@ -36,6 +36,9 @@ export interface Me {
         aktiv: boolean;
         sitzungsFaktor: string | null;
     };
+    telefonie?: {
+        nebenstelle: string | null;
+    } | null;
     /** 0.16.6 (WCAG 2.2.1): Ablauf der Sitzung ohne Bedienung und Höchstdauer */
     sitzung?: {
         ablaufAm: string;
@@ -82,6 +85,7 @@ export interface Customer {
     bauleistender13b: boolean;
     lohnanteilAusweisen?: boolean;
     terminerinnerungAus?: boolean;
+    terminerinnerungWeg?: 'email' | 'sms' | 'beides' | null;
     kontaktRollen?: ('versicherer' | 'gutachter')[];
     /** Eigenes Zahlungsziel in Tagen; null = Systemstandard */
     zahlungszielTage: number | null;

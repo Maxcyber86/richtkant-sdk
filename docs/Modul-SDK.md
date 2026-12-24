@@ -1,6 +1,6 @@
-# Modul-SDK und Modulvertrag 2.26.0
+# Modul-SDK und Modulvertrag 2.27.0
 
-Richtkant ERP 0.18.4 · Modulvertrag 2.26.0 · Stand 2026-12-24
+Richtkant ERP 0.18.5 · Modulvertrag 2.27.0 · Stand 2026-12-24
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Versionierter Vertrag zwischen Richtkant Core und Modulen: Versionierung, Abwärtskompatibilität und Deprecation, die vollständige
@@ -15,7 +15,7 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 
 ## 1. Vertrag und Versionierung
 
-- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.26.0'` (ab 0.18.3, mit 2.25.0 aus derselben Version; 2.24.0 ab 0.18.2; 2.23.0 belegt 0.18.1; 2.22.0 ab 0.18.0; 2.21.0 belegt die Editionen aus 0.17.23; 2.20.0 ab 0.17.22; 2.19.0 ab 0.17.21; 2.18.0 ab 0.17.19; 2.17.0 ab 0.17.18; 2.16.0 ab 0.17.17; 2.15.0 ab 0.17.16; 2.10.0 ab 0.17.11; 2.9.0 ab 0.17.10; 2.8.0 ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
+- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.27.0'` (ab 0.18.5; 2.26.0 ab 0.18.3, mit 2.25.0 aus derselben Version; 2.24.0 ab 0.18.2; 2.23.0 belegt 0.18.1; 2.22.0 ab 0.18.0; 2.21.0 belegt die Editionen aus 0.17.23; 2.20.0 ab 0.17.22; 2.19.0 ab 0.17.21; 2.18.0 ab 0.17.19; 2.17.0 ab 0.17.18; 2.16.0 ab 0.17.17; 2.15.0 ab 0.17.16; 2.10.0 ab 0.17.11; 2.9.0 ab 0.17.10; 2.8.0 ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
 - **Anforderung des Moduls:** `manifest.vertrag` ist ein Semver-Bereich, in der Regel `'^2.0.0'` (Minor- und Patch-Versionen des Vertrags 2 sind zulässig). Ein Modul, das einen erst mit 2.1.0 eingeführten Punkt nutzt, erklärt `'^2.1.0'`; ein Core mit 2.0.0 lehnt es dann ab.
 - **Prüfung:** `vertragKompatibel(anforderung)` (Registry). Kompatibel, wenn `MODUL_VERTRAG_VERSION` den Bereich erfüllt. Unterstützte ältere Hauptversionen (`MODUL_VERTRAG_UNTERSTUETZT`, derzeit `[1, 2]`) werden zusätzlich angenommen; sie stehen in `MODUL_VERTRAG_VERALTET` und erzeugen einen Hinweis (`VERTRAG_VERALTET`, sichtbar in `GET /module/pakete` als `hinweise`), keinen Fehler.
 - **Abbildung der Altform:** Die bis 0.13.0 übliche Zahl `vertrag: 1` gilt als `'^1.0.0'`; eine einfache Version wie `'2.0.0'` gilt als `'^2.0.0'`.
@@ -27,6 +27,8 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 | Neuer Erweiterungspunkt, neues optionales Feld in Manifest, `ServerModul`, `WebModul` oder einem Beitrag, neue optionale Slot-Prop, neuer SDK-Export | Minor (2.x.0) |
 | Klarstellung in Dokumentation oder Typkommentar ohne Formänderung | Patch (2.0.x) |
 | Entfernen oder Umbenennen eines Punkts, Exports oder Felds, neues Pflichtfeld, geänderte Signatur oder Bedeutung | Major (3.0.0) |
+
+**Was 2.27.0 gegenüber 2.26.0 ändert – Telefonie mit 3CX und Terminerinnerung per SMS:** keine neuen Erweiterungspunkte oder Manifestfelder; Telefonie und SMS liegen im Core. Neuer Export `leistungskalkulationsQuelle(manifest, { funktion, reihenfolge })` im Server-SDK: Kalkulationsquelle für Rechner, die Kalkulationen aus Leistungen anlegen (Reiter unter „Kalkulationen“ und Eintrag unter „Neue Kalkulation“). Funktionen eines Moduls mit `unter: 'vertrieb.kalkulationen'` (ohne eigenen Menüpunkt) erscheinen immer unter „Neue Kalkulation“, auch ohne Quelle. Die Nummer kennzeichnet den Stand der öffentlichen API (`/api/v1/telefonie/*`, `/api/v1/terminerinnerung/sms/*`). Module mit `^2.26.0` und älter laufen unverändert.
 
 **Was 2.26.0 gegenüber 2.24.0 ändert – Bauteile, Fertigungsdaten, Pläne und Aufmaß:** Modulvertrag 2.25.0 (Minor, additiv auf 2.24.0 aus 0.18.2): Bauteillisten und Fertigungsvorgaben liegen im Core. Für Module Dritter keine neuen Typen, sie nutzen die öffentliche API. Modulvertrag 2.26.0 (Minor, additiv auf 2.25.0): Erweiterungspunkt `omnikantPlan` – im Serverteil Planarten, Symbolbibliotheken und Prüfungen des Plan-Editors (`OmnikantPlanBeitrag`), im `WebModul` dieselben Angaben als nachgeladener Baustein samt `seitenfelder` (WebPlanBeitrag, WebPlanSeitenfeldProps: planId, plan, auswahl, ausfuehren, darfAendern); Typen über den neuen Einstieg `@gm/core/omnikant/plan` (`Plan`, `PlanArt`, `PlanKontext`, `PlanBefehl`, `SymbolBibliothek`), im Paket `@richtkant/modul-sdk/core/omnikant/plan`. Module mit Vertrag bis 2.24.0 laufen unverändert.
 
