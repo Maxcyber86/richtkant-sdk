@@ -27,6 +27,11 @@ declare module 'fastify' {
         zugriffImHandler?: Zugriffsregel & {
             hinweis?: string;
         };
+        /**
+         * Die Route erkennt eine Wiederholung selbst an der gespeicherten `clientUuid` und liefert das vorhandene Ergebnis
+         * (lib/idempotenz.ts): Dieselbe Eingabe darf nach Ablauf der gespeicherten Antwort wieder zu ihr durch.
+         */
+        vorgangskennung?: boolean;
         /** Lesende Methode mit schreibender Wirkung (z. B. Weiterleitung, die eine Verbindung anlegt) */
         schreibend?: boolean;
         gekapert?: boolean;

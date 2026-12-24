@@ -1,10 +1,10 @@
 # Öffentliche API (Instanz-API /api/v1)
 
-Richtkant ERP 0.18.3 · Modulvertrag 2.26.0 · Stand 2026-12-23
+Richtkant ERP 0.18.4 · Modulvertrag 2.26.0 · Stand 2026-12-24
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Die maschinenlesbare Beschreibung aller über einen API-Zugang erreichbaren Endpunkte liegt in
-[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.18.3 ohne Module; Endpunkte, die über
+[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.18.4 ohne Module; Endpunkte, die über
 die API immer gesperrt sind, sind dort nicht enthalten). Jede Instanz liefert ihre eigene, vollständige Beschreibung unter
 `GET /api/v1/openapi.json`, einschließlich der Endpunkte ihrer installierten Module.
 
@@ -76,6 +76,44 @@ Schritte, die eine Person persönlich bestätigen muss (Kennwort, zweiter Faktor
   oder Rückfragen bestehen – Artikel archivieren statt löschen). Gleichzeitige Bearbeitung ergibt bei Abwesenheiten, Feedback, Prüfterminen, Eingangsrechnungs-Entscheidung und
   GAEB-Zuordnung `409` (`KONFLIKT` bzw. `BELEG_GEAENDERT`). `PUT /api/v1/teams/{id}` und Arbeitsschritte in
   `POST/PUT /api/v1/arbeitsauftraege`: fehlende optionale Felder lassen den gespeicherten Wert unverändert (bisher gelöscht).
+
+### 3a. Wiederholungen mit `Idempotency-Key`
+
+Anlegende Aufrufe (`POST`) nehmen optional den Kopf `Idempotency-Key` an (8 bis 128 Zeichen: Buchstaben, Ziffern, `_` und `-`). Ein Schlüssel
+gilt je Zugang, Adresse und Vorgang. Gemerkt werden nur erfolgreiche Aufrufe; nach einem Fehler darf derselbe Schlüssel erneut verwendet werden.
+
+| Erneuter Aufruf mit demselben Schlüssel | Antwort |
+| --- | --- |
+| gleicher Inhalt, innerhalb von 10 Minuten | gespeicherte Antwort mit Kopf `Idempotent-Replayed: true`; in anderem Ausgabekontext (z. B. geänderte Rechte) `409 BEREITS_AUSGEFUEHRT` |
+| gleicher Inhalt, nach 10 Minuten bis 24 Stunden (ab 0.18.4) | `409 BEREITS_AUSGEFUEHRT`, nichts wird ausgeführt; `details.id` nennt den angelegten Eintrag, sofern die erste Antwort eine `id` trug. Endpunkte, die eine Wiederholung selbst an `clientUuid` erkennen (z. B. Material am Einsatz, Ad-hoc-Auftrag, Gestelle), liefern das vorhandene Ergebnis |
+| anderer Inhalt, innerhalb von 24 Stunden (ab 0.18.4) | `409 IDEMPOTENZ_KONFLIKT`, nichts wird ausgeführt |
+
+**Zu beachten ab 0.18.4:** Bis dahin führte der Server denselben Aufruf nach 10 Minuten erneut aus und lieferte bei geändertem Inhalt die alte
+Antwort. Programme mit festen Schlüsseln (z. B. ein Schlüssel je Programm statt je Vorgang) erhalten jetzt `409`. Bitte je Vorgang einen neuen
+Schlüssel erzeugen und `BEREITS_AUSGEFUEHRT` als „schon gespeichert“ behandeln. Die Angaben liegen im Arbeitsspeicher und gehen bei einem
+Neustart des Servers verloren.
+
+### 3b. Übergaben aus einem älteren Stand (`alterStand`, ab 0.18.3)
+
+Bauteillisten, Aufmaßblätter und Konfigurationen haben unveränderliche Revisionen. Ist die verwendete Revision nicht mehr aktuell oder die Quelle
+archiviert, lehnt der Server die Übergabe mit `409` ab; die Antwort nennt `aktuelleRevision` und `archiviert`. Wer den älteren Stand bewusst
+verwenden will, wiederholt den Aufruf mit `"alterStand": true` im Inhalt; das Protokoll vermerkt den Stand.
+
+| Endpunkt | Code ohne Bestätigung | ab |
+| --- | --- | --- |
+| `POST /bauteile/{id}/revisionen/{rev}/fertigung` · `…/zuschnitt` | `BAUTEILLISTE_ALTER_STAND` | 0.18.3 |
+| `POST /aufmassblaetter/{id}/revisionen/{rev}/plan` · `…/kalkulation` | `AUFMASSBLATT_ALTER_STAND` | 0.18.3 |
+| `POST /stuecklisten/aus-quelle` (Bauteilliste bzw. Aufmaßblatt) | `BAUTEILLISTE_ALTER_STAND` bzw. `AUFMASSBLATT_ALTER_STAND` | 0.18.3 |
+| `POST /zuschnitt/laeufe/{id}/freigeben` | `ZUSCHNITT_ALTER_STAND` | 0.18.4 |
+| `POST /konfigurationen/{id}/revisionen/{rev}/in-angebot` | `KONFIGURATION_ALTER_STAND` | 0.18.4 |
+
+- **KI-Zugriff:** Aus einem älteren Stand geht über KI-Assistent und KI-Zugriff nichts, auch nicht mit `alterStand`: `409 NUR_IN_ANWENDUNG`.
+- **Belegpositionen aus Konfigurationen** (Angebot aus Kalkulationen, neue Position, GAEB-Zuordnung, Schadenfall) nehmen ab 0.18.4 nur die aktuelle
+  Revision, sonst `409 KONFIGURATION_ALTER_STAND` ohne Möglichkeit der Bestätigung. Eine Revision, die schon im gespeicherten Beleg steht, bleibt dort zulässig.
+- **Zuschnittläufe:** `alterStand` ist im Lauf eine Liste von Vermerken (leer = aktuell), in der Übersicht `true` oder `false`. Jedes Teil nennt ab 0.18.4 in
+  `quelle.revision` die verwendete Revision. Bei `PATCH /zuschnitt/laeufe/{id}` mit `teile` darf die Angabe fehlen: Dann gilt die gespeicherte Revision
+  weiter; fügt die Änderung ein Teil aus einer Liste hinzu, die der Lauf noch nicht führt, und lässt die Revision weg, gilt der Stand als unbekannt und
+  die Freigabe verlangt die Bestätigung (`alterStand`). Eine abweichende Revision und das Entfernen einer Quelle lehnt der Server mit `409 QUELLE_FEST` ab.
 
 ## 4. Beschreibung der Endpunkte
 
@@ -280,7 +318,7 @@ Eine Engine für alle Produktkonfigurationen und Planer (Architektur Abschnitt 4
 | `POST …/revisionen/{rev}/freigabe-auflagen` | Freigabe unter Auflagen `{ uebersteuert, bestaetigt, auflagen (≥ 30 Zeichen), verantwortung: true, verantwortungText, bestaetigungToken }` | `omnikant.freigeben` |
 | `POST …/revisionen/{rev}/zweitfreigabe` | Zweitfreigabe (Vier-Augen) `{ entscheidung, uebersteuert, verantwortung, verantwortungText, bemerkung?, bestaetigungToken }` | `omnikant.freigeben` |
 | `POST …/revisionen/{rev}/freigabe-zurueckziehen` | `{ grund }` (nicht mehr, sobald angeboten bzw. beauftragt) | `omnikant.freigeben` |
-| `POST …/revisionen/{rev}/in-angebot` | Position mit Belegbild ins Angebot (Entwurf) `{ angebotId, ersetzePosition?: pos \| true, bildDrucken?, portal3d? }` → `{ angebotId, pos, positionId, ersetzt, bild }`; `portal3d` (im Kundenportal mit 3D/AR zeigen) zusätzlich mit `omnikant.portal` | `omnikant.konfigurieren` + `belege.schreiben` + „Verkaufspreise sehen“ |
+| `POST …/revisionen/{rev}/in-angebot` | Position mit Belegbild ins Angebot (Entwurf) `{ angebotId, ersetzePosition?: pos \| true, bildDrucken?, portal3d?, alterStand? }` → `{ angebotId, pos, positionId, ersetzt, bild }`; `portal3d` (im Kundenportal mit 3D/AR zeigen) zusätzlich mit `omnikant.portal`; `alterStand` siehe Abschnitt 3b | `omnikant.konfigurieren` + `belege.schreiben` + „Verkaufspreise sehen“ |
 | `GET …/revisionen/{rev}/dateien/{art}` | `belegbild.svg`, `glb` (`model/gltf-binary`), `usdz` (`model/vnd.usdz+zip`), `raster` (Bild der 3D-Ansicht, PNG/WebP), `stueckliste.csv` (nur mit „Einkaufspreise sehen“), `export.json`; Modelle und Bilder nur aus kundensichtbaren Bauteilen, in der Kundenansicht zugelassen; `zeichnung.pdf` folgt (bis dahin `404 OMNIKANT_DATEI_NICHT_VERFUEGBAR`) | `omnikant.lesen` |
 | `POST …/revisionen/{rev}/ar` (ab AP-10) | kurzlebige Abrufe für AR ohne Cookie `{ titel, hinweis, qr, glb: { pfad, bytes, ablauf }, usdz: {…}, safari: { pfad, ablauf } }`; Pfade unter `/api/v1/portal/m/…` (15 Minuten, an Revision und Art gebunden) | `omnikant.lesen` |
 | `POST …/revisionen/{rev}/rasterbild` (ab AP-10) | Bild der 3D-Ansicht hochladen (multipart, eine Datei, PNG/WebP über die Dateisignatur, ≤ 2 MB, ≤ 4 096 px, Virenprüfung; ersetzt ein früheres) → `201 { art, mime, bytes, breite, hoehe, sha256 }` | `omnikant.konfigurieren` |
@@ -300,7 +338,9 @@ Eine Engine für alle Produktkonfigurationen und Planer (Architektur Abschnitt 4
   `PATCH /admin/omnikant/produkte/{schluessel}`; ohne Zuordnung gilt der aktive Artikel mit gleichlautender Artikelnummer.
 - **Positionen im Angebot** haben den Typ `konfiguration`; `quelleId` ist die Kennung der **Revision**. Das Belegbild (Vorderansicht mit
   Bemaßung) ist an der Position festgehalten und erscheint im Beleg-PDF und unter `GET /documents/{id}/positionen/{pid}/bild`.
-- Fehlercodes: `KONFIGURATION_GEAENDERT`, `KONFIGURATION_NICHT_FREIGEGEBEN`, `OMNIKANT_KUNDE_ABWEICHEND`, `DEMO_QUELLE`, `OMNIKANT_GESPERRT`,
+- Ab 0.18.4: Revisionen, deren Texteingaben beim Löschen eines Kunden entfernt wurden, lassen sich nicht mehr freigeben und nicht in Belege
+  übernehmen (`409 OMNIKANT_REVISION_BEREINIGT`).
+- Fehlercodes: `KONFIGURATION_GEAENDERT`, `KONFIGURATION_ALTER_STAND`, `OMNIKANT_REVISION_BEREINIGT`, `KONFIGURATION_NICHT_FREIGEGEBEN`, `OMNIKANT_KUNDE_ABWEICHEND`, `DEMO_QUELLE`, `OMNIKANT_GESPERRT`,
   `OMNIKANT_NICHT_GUELTIG`, `OMNIKANT_OHNE_PREIS`, `NICHT_FREIGABEFAEHIG`, `HINDERNISSE_OFFEN`, `MANUELLE_PRUEFUNG_OFFEN`, `AUFLAGEN_AUS`,
   `BESTAETIGUNG_UNGUELTIG`, `VIER_AUGEN`, `OMNIKANT_RECHENGRENZE`, `OMNIKANT_BAUTEILGRENZE` (422), `OMNIKANT_VARIANTEN_GRENZE`.
 

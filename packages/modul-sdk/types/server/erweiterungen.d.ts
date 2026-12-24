@@ -37,10 +37,13 @@ export interface PositionstypErweiterung {
     /**
      * Belegposition aus einer gespeicherten Quelle (Kalkulation); wirft 404, wenn die Quelle fehlt. 0.18.1 (additiv): `ziel` = Kunde und
      * Demokennzeichen des Belegs, damit die Quelle ihre Übernahmeregeln an einer Stelle prüft (z. B. Konfigurationen: Freigabe, Kunde).
+     * 0.18.4 (additiv): `standImBeleg` = genau diese Quelle steht schon im gespeicherten Beleg (Position kopiert, erneut zugeordnet); ein
+     * inzwischen älterer Stand braucht dann keine neue Bestätigung.
      */
     positionAusQuelle(db: DbOrTx, id: string, ziel?: {
         kundeId: string | null;
         isTest: boolean;
+        standImBeleg?: boolean;
     }): Promise<{
         position: ModulPosition;
         kundeId: string | null;

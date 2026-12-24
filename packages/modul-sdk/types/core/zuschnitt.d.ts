@@ -214,7 +214,7 @@ export interface PlanBefund {
  * zwischen Teilen, Guillotine-Eigenschaft (rekursiv trennbar durch durchgehende Schnitte), Drehverbot und Maserrichtung (0.18.2).
  */
 export declare function planPruefen(b: PlattenBelegung, schnittzugabe: number, drehbar?: (teilId: string) => boolean, maserung?: (teilId: string) => Maserung | null): PlanBefund[];
-export declare function schnittplanDxf(b: PlattenBelegung, titel: string): string;
+export declare function schnittplanDxf(b: PlattenBelegung, titel: string, /** 0.18.4: Vermerke unter der Platte (z. B. älterer Stand der Quelle) */ vermerke?: readonly string[]): string;
 /** Schnittliste eines 2D-Plans als CSV (Semikolon, deutsche Dezimalzeichen; Kopfzeile mit stabilen Spaltennamen) */
 export declare function schnittplanCsv(lauf: string, platten: PlattenBelegung[]): string;
 /** Schnittliste eines 1D-Plans als CSV */
