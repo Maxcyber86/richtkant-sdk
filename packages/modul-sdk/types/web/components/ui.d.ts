@@ -211,7 +211,8 @@ export declare function FormularGueltigkeitsBereich({ children }: {
 }): import("react").JSX.Element;
 /**
  * Dialog. Mit `onSubmit` sind Inhalt und Fußzeile ein Formular: Enter in einem einzeiligen Feld löst den Knopf mit
- * `type="submit"` aus (0.15.0, UX-Prozesstest), Esc schließt wie bisher.
+ * `type="submit"` aus (0.15.0, UX-Prozesstest), Esc schließt wie bisher. Solange die Hauptaktion läuft (`busy`), bleibt der
+ * Dialog offen (0.18.6).
  */
 export declare function Dialog({ open, onClose, title, children, footer, width, onSubmit, seite, }: {
     open: boolean;

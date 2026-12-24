@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.18.5",
+    "version": "0.18.6",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT."
   },
   "components": {

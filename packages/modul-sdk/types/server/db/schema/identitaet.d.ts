@@ -6,6 +6,8 @@ export interface BenutzerEinstellungen {
     favoriten?: string[];
     adminNavZu?: string[];
     sprache?: string;
+    /** 0.18.6: geschlossene Hinweise auf neue Module (`<Modul>@<installiert am>`) */
+    moduleGesehen?: string[];
     /** Angepasste Startseite; fehlt = Standard */
     startseite?: StartAnpassung;
     /** 0.17.24: private Listenansichten (eigene Route `/listen/ansichten`; nicht Teil von `/auth/me`) */

@@ -28,7 +28,9 @@ export interface Me {
         schluessel: string;
         name: string;
         status: 'verfuegbar' | 'installiert_aktiv' | 'installiert_inaktiv' | 'deinstalliert';
-        aktiv: boolean;
+        aktiv: boolean; /** 0.18.6: in der Lizenz enthalten */
+        lizenziert?: boolean; /** 0.18.6: Zeitpunkt der Installation */
+        installiertAm?: string | null;
     }[];
     zweiFaktorEinrichten?: boolean;
     zweiFaktor?: {
@@ -51,6 +53,8 @@ export interface BenutzerEinstellungen {
     /** Funktionsschlüssel aus dem Anwendungsverzeichnis */
     favoriten?: AnyFunktionKey[];
     adminNavZu?: string[];
+    /** 0.18.6: geschlossene Hinweise auf neue Module */
+    moduleGesehen?: string[];
     /** Angepasste Startseite; fehlt bzw. null (beim Speichern) = Standard */
     startseite?: import("../../core/startseite.js").StartAnpassung | null;
     /** Profilbild (Avatar oder eigenes Bild); geändert über /konto/profilbild */
