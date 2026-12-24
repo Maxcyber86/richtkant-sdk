@@ -30,6 +30,9 @@
       "@gm/core/omnikant": [
         "./packages/modul-sdk/types/core-omnikant.d.ts"
       ],
+      "@gm/core/omnikant/plan": [
+        "./packages/modul-sdk/types/core-omnikant-plan.d.ts"
+      ],
       "@gm/server/sdk": [
         "./packages/modul-sdk/types/server.d.ts"
       ],

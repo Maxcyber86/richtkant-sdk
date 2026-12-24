@@ -1,6 +1,6 @@
 # Referenz der Erweiterungspunkte
 
-Richtkant ERP 0.18.2 · Modulvertrag 2.24.0 · Stand 2026-12-23
+Richtkant ERP 0.18.3 · Modulvertrag 2.26.0 · Stand 2026-12-23
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Erzeugt aus den Typdeklarationen in `packages/modul-sdk` (maßgeblich sind die Typen; Regeln und Aufrufstellen im Core:
@@ -31,6 +31,7 @@ Server-Teil eines Moduls
 | Feld | Pflicht | Typ | Beschreibung |
 |---|---|---|---|
 | `omnikantBausteine` | nein | `OmnikantBaustein[]` | – |
+| `omnikantPlan` | nein | `OmnikantPlanBeitrag[]` | – |
 | `chatZiele` | nein | `ChatZielBeitrag[]` | – |
 | `vorbemessungArten` | nein | `VorbemessungArtBeitrag[]` | – |
 | `zulaessigkeitsBereiche` | nein | `ZulaessigkeitBereichBeitrag[]` | – |
@@ -84,6 +85,7 @@ Web-Teil eines Moduls
 | `admin` | ja | `Record<string, WebAdminSeite \| (() => ReactNode)>` | Admin-Funktion des Moduls (unter Administration › Module › &lt;Modul>) → Inhalt |
 | `icons` | ja | `Record<string, ModulIcon>` | Symbole je Funktion bzw. Menübereich des Moduls |
 | `omnikantBausteine` | nein | `OmnikantBaustein[]` | Beiträge zu den Einhängepunkten: je Slot die Komponenten des Moduls unter einem Schlüssel (Bedeutung siehe WebSlotProps). 0.17.2 (externes Gesamt-Review, Befund am Typvertrag): je Slot gilt `WebSlotKomponente<S>` – eine Komponente, die die Props ihres Slots verlangt, ist ohne Typumwandlung registrierbar; eine Komponente, die Props eines anderen Slots verlangt, wird abgelehnt. Bis 0.17.1 verlangte der Typ für jeden Slot `ComponentType<Record<string, unknown>>`; solche Komponenten bleiben zuweisbar (Funktionskomponenten über die Props des Slots, Klassenkomponenten über die zweite Alternative). |
+| `omnikantPlan` | nein | `() => Promise<WebPlanBeitrag>` | – |
 | `slots` | nein | `{ [S in WebSlot]?: Record<string, WebSlotKomponente<S> \| ComponentClass<Record<st…` | – |
 | `hilfe` | nein | `() => Promise<Record<string, HilfeThema>>` | Hilfeartikel des Moduls (nachgeladen) |
 | `changelog` | nein | `() => Promise<readonly ModulChangelogEintrag[]>` | 0.13.1: Versionsverlauf des Moduls (eigene Versionierung), nachgeladen aus dem Subpfad `/changelog` des Kernpakets des Moduls. Der Versionsdialog zeigt ihn für installierte Module. |

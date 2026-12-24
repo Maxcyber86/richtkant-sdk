@@ -81,6 +81,11 @@ export declare const ROUTES: {
     readonly restmaterialDetail: "/restmaterial/:id";
     readonly zuschnitt: "/zuschnitt";
     readonly zuschnittLauf: "/zuschnitt/:id";
+    readonly bauteile: "/bauteile";
+    readonly bauteilliste: "/bauteile/:id";
+    readonly plaene: "/plaene";
+    readonly plan: "/plaene/:id";
+    readonly aufmassblatt: "/aufmassblaetter/:id";
     readonly leistungskalkulationen: "/leistungskalkulationen";
     readonly leistungskalkulation: "/leistungskalkulationen/:id";
     readonly stuecklisten: "/stuecklisten";
@@ -149,7 +154,7 @@ export declare const ERP_MODULE: readonly [{
     readonly key: "material";
     readonly name: string;
     readonly menue: string;
-    readonly permissions: ["artikel.lesen", "artikel.schreiben", "lager.lesen", "wareneingang.buchen", "inventur.durchfuehren", "inventur.abschliessen", "etiketten.drucken", "lager.entnehmen", "restmaterial.buchen", "restmaterial.entsorgen", "zuschnitt.optimieren", "zuschnitt.freigeben"];
+    readonly permissions: ["artikel.lesen", "artikel.schreiben", "lager.lesen", "wareneingang.buchen", "inventur.durchfuehren", "inventur.abschliessen", "etiketten.drucken", "lager.entnehmen", "restmaterial.buchen", "restmaterial.entsorgen", "zuschnitt.optimieren", "zuschnitt.freigeben", "bauteile.lesen", "bauteile.bearbeiten", "bauteile.ausgeben"];
 }, {
     readonly key: "produktion";
     readonly name: string;
@@ -157,7 +162,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "projekte";
     readonly name: string;
-    readonly permissions: ["projekte.lesen", "projekte.planen", "einsaetze.lesen", "einsaetze.planen", "einsaetze.eigene", "reklamationen.lesen", "reklamationen.schreiben", "wartung.lesen", "wartung.schreiben", "nachkalkulation.lesen", "checklisten.verwalten", "checklisten.freigeben", "checklisten.kalibrierung_ausnahme", "aufmass.formen", "schadenfaelle.lesen", "schadenfaelle.schreiben", "schadenfaelle.versicherung", "qualitaet.nachfertigung", "objekte.lesen", "objekte.schreiben", "objekte.melden", "nachweise.lesen", "nachweise.pflegen", "nachweise.freigeben"];
+    readonly permissions: ["projekte.lesen", "projekte.planen", "einsaetze.lesen", "einsaetze.planen", "einsaetze.eigene", "reklamationen.lesen", "reklamationen.schreiben", "wartung.lesen", "wartung.schreiben", "nachkalkulation.lesen", "checklisten.verwalten", "checklisten.freigeben", "checklisten.kalibrierung_ausnahme", "plaene.lesen", "plaene.bearbeiten", "aufmass.formen", "schadenfaelle.lesen", "schadenfaelle.schreiben", "schadenfaelle.versicherung", "qualitaet.nachfertigung", "objekte.lesen", "objekte.schreiben", "objekte.melden", "nachweise.lesen", "nachweise.pflegen", "nachweise.freigeben"];
 }, {
     readonly key: "betriebsmittel";
     readonly name: string;
@@ -478,6 +483,16 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["zuschnitt.optimieren"];
     readonly menue: true;
 }, {
+    readonly key: "material.bauteile";
+    readonly modul: "material";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "bauteile";
+    };
+    readonly permissions: ["bauteile.lesen"];
+    readonly menue: true;
+}, {
     readonly key: "material.stuecklisten";
     readonly modul: "material";
     readonly label: string;
@@ -682,6 +697,17 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["reklamationen.lesen"];
     readonly menue: true;
     readonly mobil: 7;
+}, {
+    readonly key: "projekte.plaene";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "plaene";
+    };
+    readonly permissions: ["plaene.lesen"];
+    readonly menue: true;
+    readonly mobil: 5.6;
 }, {
     readonly key: "projekte.objekte";
     readonly modul: "projekte";
@@ -2168,6 +2194,21 @@ export declare const FUNKTIONEN: readonly [{
     readonly admin: "Fachbereiche";
     readonly rang: 57.22;
 }, {
+    readonly key: "material.fertigungsvorgaben";
+    readonly modul: "material";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["einstellungen.verwalten"];
+    readonly admin: "Fachbereiche";
+    readonly rang: 57.23;
+}, {
     readonly key: "material.lagerplaetze";
     readonly modul: "material";
     readonly label: string;
@@ -2623,6 +2664,24 @@ export declare const ENTITAETEN: {
         readonly funktion: "material.zuschnitt";
         readonly pfad: (id: string, q?: Query) => string;
     };
+    readonly bauteilliste: {
+        readonly label: string;
+        readonly route: "bauteilliste";
+        readonly funktion: "material.bauteile";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
+    readonly plan: {
+        readonly label: string;
+        readonly route: "plan";
+        readonly funktion: "projekte.plaene";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
+    readonly aufmassblatt: {
+        readonly label: string;
+        readonly route: "aufmassblatt";
+        readonly funktion: "projekte.plaene";
+        readonly pfad: (id: string, q?: Query) => string;
+    };
     readonly pruefprotokoll: {
         readonly label: string;
         readonly route: "pruefprotokoll";
@@ -2912,6 +2971,24 @@ export declare const NUMMERNKREISE: {
     readonly zuschnittlauf: {
         readonly praefix: "ZL";
         readonly sequenz: "zuschnittlauf_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
+    };
+    readonly bauteilliste: {
+        readonly praefix: "BT";
+        readonly sequenz: "bauteilliste_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
+    };
+    readonly plan: {
+        readonly praefix: "PL";
+        readonly sequenz: "plan_nr_seq";
+        readonly stellen: 5;
+        readonly jahr: true;
+    };
+    readonly aufmassblatt: {
+        readonly praefix: "AM";
+        readonly sequenz: "aufmassblatt_nr_seq";
         readonly stellen: 5;
         readonly jahr: true;
     };

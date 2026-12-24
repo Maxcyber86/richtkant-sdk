@@ -1,18 +1,3 @@
-/**
- * Kataloge des Core mit Beiträgen der Module (0.13.0, Vorgabe „Core als eigenständiges Produkt“).
- *
- * Persistierte Auswahllisten (Artikel-Grundarten, Reklamationskategorien, Maschinentypen, Benachrichtigungsarten,
- * Etikettenarten und -quellen, Katalogformate, Importarten, Zwecke der Datenübernahme, Qualifikationsvorlagen) enthalten
- * im Core nur branchenneutrale Einträge. Module steuern ihre Einträge über das Manifest bei (`kataloge`,
- * `qualifikationsvorlagen`, `artikelGrundarten`). Die Registry trägt sie beim Start in die Kataloge des Core ein;
- * Core-Einträge haben Vorrang. Die Schlüssel sind dauerhaft gespeichert und werden nie umgeschrieben: Fehlt das Modul
- * im Image, erscheint ein gespeicherter Schlüssel unverändert (z. B. in alten Reklamationen).
- *
- * Ob ein Eintrag auswählbar ist, entscheidet der Aufrufer anhand des Modulstatus (`katalogModul()`); die Kataloge
- * selbst enthalten alle verfügbaren Module, damit gespeicherte Werte immer eine Bezeichnung haben.
- *
- * Diese Datei hat keine Abhängigkeiten; die Kataloge melden sich beim Laden ihres Moduls hier an.
- */
 /** Kataloge mit Bezeichnungen (Schlüssel → Text) */
 export declare const KATALOG_NAMEN: readonly ["artikelGrundarten", "reklamationskategorien", "maschinentypen", "benachrichtigungsarten", "benachrichtigungsKategorien", "etikettenarten", "etikettenquellen", "etikettenStandardvorlagen", "katalogformate", "importarten", "datenuebernahmeZwecke", "geraetearten", "druckzwecke"];
 export type KatalogName = (typeof KATALOG_NAMEN)[number];

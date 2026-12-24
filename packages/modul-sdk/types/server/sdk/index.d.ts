@@ -44,3 +44,4 @@ export { vorbemessungSperre } from '../services/nachweise/vorbemessung.js';
 export { feldDefinitionen, eigeneFelderEingabe, eigeneFelderAusgabe, eigeneFelderFiltern } from '../services/eigene-felder.js';
 export { eigeneFelderFilter, eigeneFelderSortierung, eigeneFelderListe, eigeneFelderExportSpalten, eigeneFelderSuche, eigeneFelderProtokoll } from '../services/eigene-felder-listen.js';
 export type { FeldDefinition, FeldArt, EigeneFelderObjekt, EigeneFelderWerte, EigeneFelderKontext } from '../../core/eigene-felder.js';
+export type { OmnikantPlanBeitrag } from '../erweiterungen.js';

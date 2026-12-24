@@ -1,6 +1,18 @@
 import { type HilfeThema } from './modell.js';
 export declare const HILFE: {
     readonly "projekte.nachweise": HilfeThema;
+    readonly "projekte.plaene": HilfeThema;
+    readonly "projekte.plaene.raum": HilfeThema;
+    readonly "projekte.plaene.dach": HilfeThema;
+    readonly "projekte.plaene.mengen": HilfeThema;
+    readonly "projekte.plaene.ausgabe": HilfeThema;
+    readonly "projekte.plaene.uebergabe": HilfeThema;
+    readonly "projekte.plaene.offline": HilfeThema;
+    readonly "material.bauteile": HilfeThema;
+    readonly "material.bauteile.bearbeitungen": HilfeThema;
+    readonly "material.bauteile.zuschnitt": HilfeThema;
+    readonly "material.bauteile.dateien": HilfeThema;
+    readonly "material.fertigungsvorgaben": HilfeThema;
     readonly "administration.omnikant": HilfeThema;
     readonly "vertrieb.omnikant": HilfeThema;
     readonly "vertrieb.omnikant.geraete": HilfeThema;

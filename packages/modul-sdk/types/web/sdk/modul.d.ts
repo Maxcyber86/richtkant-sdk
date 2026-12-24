@@ -1,4 +1,7 @@
+import type { Befund } from '../../core/omnikant/regeln.js';
 import type { OmnikantBaustein } from '../../core/omnikant/bausteine.js';
+import type { Plan, PlanArt, PlanKontext, SymbolBibliothek } from '../../core/omnikant/plan/modell.js';
+import type { PlanBefehl, PlanBefehlErgebnis, PlanSammlung } from '../../core/omnikant/plan/befehle.js';
 import type { ComponentClass, ComponentType, LazyExoticComponent, ReactNode } from 'react';
 import type { ChatKarte } from '../../core/chat.js';
 import type { ModulChangelogEintrag } from '../../core/modulsystem/changelog.js';
@@ -97,6 +100,31 @@ export interface WebAdminSeite {
     /** Suchbegriffe der Administration */
     stichworte?: string[];
 }
+export interface WebPlanSeitenfeldProps {
+    /** Kennung des Plans; null, solange er ohne Verbindung angelegt und noch nicht übertragen ist */
+    planId: string | null;
+    plan: Plan;
+    /** gewähltes Objekt des Plans */
+    auswahl: {
+        sammlung: PlanSammlung;
+        id: string;
+    } | null;
+    /** Befehl ausführen (Rückgängig, Prüfung und Speichern übernimmt der Editor) */
+    ausfuehren: (befehl: PlanBefehl) => PlanBefehlErgebnis;
+    darfAendern: boolean;
+}
+export interface WebPlanBeitrag {
+    bibliotheken?: SymbolBibliothek[];
+    planarten?: PlanArt[];
+    pruefen?: (plan: Plan, kontext: PlanKontext) => Befund[];
+    /** eigene Abschnitte neben der Zeichnung, je Planart */
+    seitenfelder?: {
+        schluessel: string;
+        titel: () => string;
+        planarten: string[];
+        komponente: ComponentType<WebPlanSeitenfeldProps>;
+    }[];
+}
 /** Web-Teil eines Moduls */
 export interface WebModul {
     manifest: ModulManifest;
@@ -114,6 +142,7 @@ export interface WebModul {
      * bleiben zuweisbar (Funktionskomponenten über die Props des Slots, Klassenkomponenten über die zweite Alternative).
      */
     omnikantBausteine?: OmnikantBaustein[];
+    omnikantPlan?: () => Promise<WebPlanBeitrag>;
     slots?: {
         [S in WebSlot]?: Record<string, WebSlotKomponente<S> | ComponentClass<Record<string, unknown>>>;
     };

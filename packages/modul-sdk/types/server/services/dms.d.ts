@@ -31,6 +31,8 @@ export interface NewDmsDocument {
     notiz?: string | null;
     quelle: 'upload' | 'beleg' | 'email' | 'import' | 'system' | 'portal';
     archivieren?: boolean;
+    /** 0.18.3: Mindestfrist in Jahren, wenn sie länger ist als die des Dokumenttyps (z. B. PDF eines Prüfprotokolls wie das Protokoll) */
+    aufbewahrungMindestensJahre?: number;
     userId: string | null;
     isTest?: boolean;
     /** MIME-Typ vorgeben (z. B. selbst erzeugte PDF) */

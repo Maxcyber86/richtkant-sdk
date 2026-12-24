@@ -140,6 +140,11 @@ export declare const PERMISSIONS: {
     readonly 'restmaterial.entsorgen': string;
     readonly 'zuschnitt.optimieren': string;
     readonly 'zuschnitt.freigeben': string;
+    readonly 'bauteile.lesen': string;
+    readonly 'bauteile.bearbeiten': string;
+    readonly 'bauteile.ausgeben': string;
+    readonly 'plaene.lesen': string;
+    readonly 'plaene.bearbeiten': string;
     readonly 'checklisten.verwalten': string;
     readonly 'checklisten.freigeben': string;
     readonly 'checklisten.kalibrierung_ausnahme': string;

@@ -1,4 +1,6 @@
+import type { Befund } from '../core/omnikant/regeln.js';
 import type { OmnikantBaustein } from '../core/omnikant/bausteine.js';
+import type { Plan, PlanArt, PlanKontext, SymbolBibliothek } from '../core/omnikant/plan/modell.js';
 import type { ModulFeldregisterBeitrag } from '../core/feldregister/typen.js';
 import type { BelegZeichnung } from '../core/belegbilder.js';
 import type { FreigabeRegelZustand } from '../core/vieraugen.js';
@@ -825,13 +827,20 @@ export interface StuecklistenQuelle {
      */
     teile(db: DbOrTx, id: string, a: {
         menge: number;
+        revision?: number;
     }): Promise<{
         nummer: string;
         bezeichnung: string;
         teile: TeilEingabe[];
         hinweise: string[];
         isTest: boolean;
+        stand?: {
+            revision: number;
+            aktuelleRevision: number;
+            archiviert: boolean;
+        };
     } | null>;
+    alterStandCode?: string;
 }
 export interface OeffnungsElement {
     /** Dauerhafte Kennung der Öffnung beim Anbieter, z. B. `holzliste:<liste>:<teil>` */
@@ -991,8 +1000,14 @@ export interface ChatZielBeitrag {
     /** Adresse zum Öffnen (Permalink des Moduls) oder null */
     link(id: string): string | null;
 }
+export interface OmnikantPlanBeitrag {
+    bibliotheken?: () => SymbolBibliothek[];
+    planarten?: () => PlanArt[];
+    pruefen?: (plan: Plan, kontext: PlanKontext) => Befund[];
+}
 export interface ErweiterungsSatz {
     omnikantBausteine?: OmnikantBaustein[];
+    omnikantPlan?: OmnikantPlanBeitrag[];
     chatZiele?: ChatZielBeitrag[];
     vorbemessungArten?: VorbemessungArtBeitrag[];
     zulaessigkeitsBereiche?: ZulaessigkeitBereichBeitrag[];
