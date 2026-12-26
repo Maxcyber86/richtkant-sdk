@@ -144,6 +144,8 @@ export interface Customer {
     }[];
 }
 export interface Supplier {
+    /** Stand des Datensatzes (0.19.1) */
+    updatedAt?: string;
     eigeneFelder?: Record<string, unknown>;
     id: string;
     smsSperren?: import("../../core/sms.js").SmsKontaktSperre[];
@@ -166,6 +168,8 @@ export interface Supplier {
     isTest: boolean;
 }
 export interface Article {
+    /** Stand des Datensatzes (0.19.1: Speichern ohne Überschreiben) */
+    updatedAt?: string;
     eigeneFelder?: Record<string, unknown>;
     id: string;
     artikelnummer: string;

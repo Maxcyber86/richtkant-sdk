@@ -4,9 +4,9 @@ import type { ModulChangelogEintrag } from '@gm/core';
 export const BEISPIEL_CHANGELOG: readonly ModulChangelogEintrag[] = [
   {
     version: '1.0.0',
-    datum: '2026-12-24',
+    datum: '2026-12-26',
     titel: 'Erste Fassung',
-    benoetigtCore: '>=0.19.0 <0.20.0',
+    benoetigtCore: '>=0.19.1 <0.20.0',
     neu: ['Prüfpunkte mit Prüfintervall anlegen, Fälligkeit sehen und als geprüft markieren.'],
     verbessert: [],
     behoben: [],

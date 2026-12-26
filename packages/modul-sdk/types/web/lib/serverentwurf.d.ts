@@ -20,5 +20,6 @@ export interface ServerEntwurf<T> {
 export declare function useServerEntwurf<T>(server: T | undefined | null, o?: {
     schluessel?: unknown;
     jeFeld?: boolean;
+    quelle?: unknown;
 }): ServerEntwurf<T>;
 export declare function useBeimOeffnen(open: boolean, schluessel: unknown, uebernehmen: () => void): void;

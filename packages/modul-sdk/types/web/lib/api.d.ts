@@ -5,11 +5,14 @@ export declare const api: {
     post: <T>(path: string, body?: unknown, signal?: AbortSignal, optionen?: {
         idempotenz?: string;
         keepalive?: boolean;
+        stand?: string;
     }) => Promise<T>;
     put: <T>(path: string, body: unknown, optionen?: {
         stand?: string;
     }) => Promise<T>;
-    patch: <T>(path: string, body: unknown) => Promise<T>;
+    patch: <T>(path: string, body: unknown, optionen?: {
+        stand?: string;
+    }) => Promise<T>;
     del: <T>(path: string) => Promise<T>;
 };
 export declare function errorMessage(err: unknown): string;

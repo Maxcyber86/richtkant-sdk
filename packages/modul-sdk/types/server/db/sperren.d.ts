@@ -37,6 +37,8 @@ export declare const SPERRKLASSEN: {
     readonly eigeneFelder: 81811;
     readonly telefonieAnruf: 81851;
     readonly smsVerbrauch: 81852;
+    /** 0.19.1: Druckzweck speichern – mitgelieferte Zwecke haben vor der ersten Änderung keine Zeile, die sich sperren ließe (Schlüssel = Druckzweck) */
+    readonly druckzweck: 81911;
     readonly smsEingang: 81853;
 };
 export type Sperrklasse = keyof typeof SPERRKLASSEN;
