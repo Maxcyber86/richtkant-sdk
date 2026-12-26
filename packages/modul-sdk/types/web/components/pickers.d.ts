@@ -5,11 +5,13 @@ import type { Customer } from '../lib/types';
  */
 /** Schlankes Antwortmodell der Kundenauswahl (`GET /customers?felder=auswahl`) */
 export type KundeAuswahl = Pick<Customer, 'id' | 'name' | 'kundennummer' | 'ort' | 'typ' | 'email'>;
-export declare function CustomerPicker({ value, onChange, allowNone, label, herkunft, ausschliessen, vorschlaege, vorschlaegeTitel, onNeu, }: {
+export declare function CustomerPicker({ value, onChange, allowNone, ohneText, label, herkunft, ausschliessen, vorschlaege, vorschlaegeTitel, onNeu, }: {
     value: string | null;
     /** 0.17.19: das zweite Argument trägt nur das schlanke Auswahlmodell (Name, Nummer, Ort, Art, E-Mail) */
     onChange: (id: string | null, c?: KundeAuswahl) => void;
     allowNone?: boolean;
+    /** Text der leeren Auswahl, z. B. „Alle Kunden“ in Filtern */
+    ohneText?: string;
     label?: string;
     /** Zusatz zur Auswahl, z. B. „aus der Kalkulation übernommen“ */
     herkunft?: string;

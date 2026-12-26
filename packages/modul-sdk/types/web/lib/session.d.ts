@@ -7,6 +7,8 @@ interface SessionContextValue {
     loading: boolean;
     /** Sitzung konnte wegen fehlender Verbindung bzw. Serverfehler nicht geprüft werden (nicht: abgemeldet) */
     verbindungsfehler: string | null;
+    /** Der Server nimmt gerade keine Anfragen dieser Person an (429); die Sitzung gilt weiter */
+    zuVieleAnfragen: boolean;
     can: (p: Permission) => boolean;
     /** Funktion eingeschaltet (Administration › Module); unbekannte Funktionen gelten als eingeschaltet */
     aktiv: (funktion: string) => boolean;

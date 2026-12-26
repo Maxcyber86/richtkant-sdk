@@ -17,6 +17,8 @@ export interface ListenFilter {
     zuruecksetzen: () => void;
     /** mindestens ein eigener Parameter weicht vom Standard ab */
     aktiv: boolean;
+    /** ein Parameter grenzt die Liste ein; Sortierung, Ansicht und erweiternde Werte zählen nicht (`grenztEin`) */
+    gefiltert: boolean;
     /** 0.17.24: Angaben für gespeicherte Ansichten – Schlüssel der Liste, gesetzte eigene Parameter und Übernahme eines Stands */
     ansicht: {
         liste: string;

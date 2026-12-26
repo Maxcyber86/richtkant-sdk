@@ -8,4 +8,4 @@ import type { ListenFilter } from './listenfilter';
  * Sitzung gemerkt, beim Öffnen über das Menü wiederhergestellt und von „Filter zurücksetzen“ geleert. Ändert sich der Wert in
  * der Adresse von außen (Wiederherstellen, Zurücksetzen, Zurück/Vor), folgt das Eingabefeld.
  */
-export declare function useSuchbegriff(param?: string, verzoegerung?: number, liste?: ListenFilter): [string, string, (v: string) => void];
+export declare function useSuchbegriff(param?: string, verzoegerung?: number, liste?: Pick<ListenFilter, 'params' | 'setze'>): [string, string, (v: string) => void];

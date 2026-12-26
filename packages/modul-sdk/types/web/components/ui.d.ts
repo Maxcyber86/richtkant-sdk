@@ -159,10 +159,6 @@ export declare function AbfrageFehler({ fehler, erneut, titel }: {
     erneut?: () => void;
     titel?: string;
 }): import("react").JSX.Element;
-/**
- * Seitenkopf. Seiten einer Funktion übergeben `funktion`; der Titel kommt dann aus dem
- * Anwendungsverzeichnis und stimmt immer mit Menü, Favoriten und Verweisen überein.
- */
 export declare function PageHeader({ title, funktion, description, actions, hilfe, kompaktMobil }: {
     title?: string;
     funktion?: AnyFunktionKey;
