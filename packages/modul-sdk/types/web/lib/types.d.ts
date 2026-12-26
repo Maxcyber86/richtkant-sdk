@@ -19,6 +19,12 @@ export interface Me {
     einstellungen?: BenutzerEinstellungen;
     /** Favoriten, die der Betrieb für die Rolle vorgibt; fehlt, sobald die Person selbst gewählt hat (auch eine leere Liste) */
     favoritenVorgabe?: AnyFunktionKey[];
+    /** Wählbare Schwerpunkte des Menüs (ab zwei): Rollen, alle Rollen, Kleinbetrieb */
+    schwerpunkte?: {
+        key: string;
+        name: string;
+        favoriten: AnyFunktionKey[];
+    }[];
     /** Abgeschaltete Funktionen (Administration › Module) */
     deaktiviert?: string[];
     edition?: {
@@ -59,6 +65,10 @@ export interface BenutzerEinstellungen {
     moduleGesehen?: string[];
     /** Version, deren Neuerungen die Person geschlossen hat */
     versionGesehen?: string;
+    /** Gewählter Schwerpunkt; null (beim Speichern) = eigene Favoriten bzw. Vorgabe */
+    schwerpunkt?: string | null;
+    /** „Alle Bereiche“ im Menü zugeklappt */
+    bereicheZu?: boolean;
     /** Angepasste Startseite; fehlt bzw. null (beim Speichern) = Standard */
     startseite?: import("../../core/startseite.js").StartAnpassung | null;
     /** Profilbild (Avatar oder eigenes Bild); geändert über /konto/profilbild */

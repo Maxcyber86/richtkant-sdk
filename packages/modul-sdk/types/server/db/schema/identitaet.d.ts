@@ -10,6 +10,10 @@ export interface BenutzerEinstellungen {
     moduleGesehen?: string[];
     /** Version, deren Neuerungen die Person auf der Startseite geschlossen hat */
     versionGesehen?: string;
+    /** Gewählter Schwerpunkt des Menüs (Rolle, alle Rollen, Kleinbetrieb) */
+    schwerpunkt?: string;
+    /** „Alle Bereiche“ im Menü zugeklappt */
+    bereicheZu?: boolean;
     /** Angepasste Startseite; fehlt = Standard */
     startseite?: StartAnpassung;
     /** 0.17.24: private Listenansichten (eigene Route `/listen/ansichten`; nicht Teil von `/auth/me`) */

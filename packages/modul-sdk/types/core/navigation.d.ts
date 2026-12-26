@@ -212,7 +212,7 @@ export type ModulKey = (typeof ERP_MODULE)[number]['key'];
  * Material, Personal …); „Module“ enthält ausschließlich die Modulverwaltung und die Einstellungen installierbarer
  * Module (Administration › Module › <Modul>). Funktionen eines Moduls erscheinen immer unter „Module“.
  */
-export type AdminGruppe = 'Zugriff' | 'Unternehmen' | 'Fachbereiche' | 'Module' | 'Integration' | 'System';
+export type AdminGruppe = 'Zugriff' | 'Unternehmen' | 'Fachbereiche' | 'Werkstatt' | 'Module' | 'Integration' | 'System';
 export declare const FUNKTIONEN: readonly [{
     readonly key: "allgemein.uebersicht";
     readonly modul: "allgemein";
@@ -1234,6 +1234,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["system.audit"];
     readonly admin: "System";
+    readonly adminEintrag: string;
     readonly rang: 0;
 }, {
     readonly key: "administration.benutzer";
@@ -1336,6 +1337,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["einstellungen.verwalten"];
     readonly admin: "Integration";
+    readonly adminEintrag: string;
     readonly rang: 30;
 }, {
     readonly key: "administration.postfach";
@@ -1351,6 +1353,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["mail.postfach"];
     readonly admin: "Integration";
+    readonly reiterVon: "administration.email";
     readonly rang: 30.5;
 }, {
     readonly key: "administration.buchhaltung";
@@ -1411,6 +1414,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["betrieb.metriken"];
     readonly admin: "System";
+    readonly reiterVon: "administration.systemuebersicht";
     readonly rang: 38;
 }, {
     readonly key: "administration.benachrichtigungen";
@@ -1426,6 +1430,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["einstellungen.verwalten"];
     readonly admin: "System";
+    readonly adminEintrag: string;
     readonly rang: 39;
 }, {
     readonly key: "administration.chat";
@@ -1441,6 +1446,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["chat.verwalten"];
     readonly admin: "System";
+    readonly reiterVon: "administration.benachrichtigungen";
     readonly rang: 39.5;
 }, {
     readonly key: "administration.sicherung";
@@ -1455,6 +1461,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["system.backup"];
     readonly admin: "System";
+    readonly adminEintrag: string;
     readonly rang: 40;
 }, {
     readonly key: "administration.speicherziele";
@@ -1470,6 +1477,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["system.speicherziele"];
     readonly admin: "System";
+    readonly reiterVon: "administration.sicherung";
     readonly rang: 40.5;
 }, {
     readonly key: "administration.exit";
@@ -1485,6 +1493,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["system.exit"];
     readonly admin: "System";
+    readonly reiterVon: "administration.sicherung";
     readonly rang: 40.7;
 }, {
     readonly key: "administration.protokoll";
@@ -1514,6 +1523,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["system.testdaten"];
     readonly admin: "System";
+    readonly reiterVon: "administration.import";
     readonly rang: 43;
 }, {
     readonly key: "administration.import";
@@ -1528,6 +1538,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["import.ausfuehren", "ki.import", "dms.verwalten", "betriebsmittel.schreiben"];
     readonly admin: "System";
+    readonly adminEintrag: string;
     readonly rang: 44;
 }, {
     readonly key: "finanzen.zahlungsverkehr";
@@ -1573,6 +1584,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["telefonie.verwalten"];
     readonly admin: "Integration";
+    readonly reiterVon: "administration.email";
     readonly rang: 33.7;
 }, {
     readonly key: "administration.sms";
@@ -1587,6 +1599,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["einstellungen.verwalten"];
     readonly admin: "Integration";
+    readonly reiterVon: "administration.email";
     readonly rang: 33.8;
 }, {
     readonly key: "administration.api_zugaenge";
@@ -1693,6 +1706,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["einstellungen.verwalten"];
     readonly admin: "Module";
+    readonly adminEintrag: string;
     readonly rang: 50;
 }, {
     readonly key: "administration.sprachen";
@@ -1707,7 +1721,8 @@ export declare const FUNKTIONEN: readonly [{
         };
     };
     readonly permissions: ["erweiterungen.verwalten"];
-    readonly admin: "System";
+    readonly admin: "Module";
+    readonly reiterVon: "administration.module";
     readonly rang: 50.5;
 }, {
     readonly key: "vertrieb.einstellungen";
@@ -1869,6 +1884,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["wissen.verwalten"];
     readonly admin: "Fachbereiche";
+    readonly adminEintrag: string;
     readonly rang: 72;
 }, {
     readonly key: "verbesserungen.einstellungen";
@@ -1885,6 +1901,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["einstellungen.verwalten", "stories.verwalten"];
     readonly admin: "Fachbereiche";
+    readonly reiterVon: "wissen.einstellungen";
     readonly rang: 73;
 }, {
     readonly key: "betriebsmittel.uebersicht";
@@ -2159,6 +2176,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["betrieb.metriken"];
     readonly admin: "System";
+    readonly reiterVon: "administration.systemuebersicht";
     readonly rang: 37;
 }, {
     readonly key: "administration.wartung";
@@ -2174,6 +2192,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["system.wartung"];
     readonly admin: "System";
+    readonly reiterVon: "administration.systemuebersicht";
     readonly rang: 37.5;
 }, {
     readonly key: "material.inventur_einstellungen";
@@ -2323,8 +2342,9 @@ export declare const FUNKTIONEN: readonly [{
         };
     };
     readonly permissions: ["einstellungen.verwalten"];
-    readonly admin: "Fachbereiche";
-    readonly rang: 62.5;
+    readonly admin: "Unternehmen";
+    readonly reiterVon: "administration.eigene_felder";
+    readonly rang: 20.8;
 }, {
     readonly key: "administration.eigene_felder";
     readonly modul: "administration";
@@ -2338,8 +2358,9 @@ export declare const FUNKTIONEN: readonly [{
         };
     };
     readonly permissions: ["felder.verwalten"];
-    readonly admin: "Fachbereiche";
-    readonly rang: 62.6;
+    readonly admin: "Unternehmen";
+    readonly adminEintrag: string;
+    readonly rang: 20.7;
 }, {
     readonly key: "administration.omnikant";
     readonly modul: "administration";
@@ -2354,6 +2375,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["omnikant.verwalten"];
     readonly admin: "Fachbereiche";
+    readonly reiterVon: "vertrieb.einstellungen";
     readonly rang: 62.7;
 }, {
     readonly key: "projekte.stundensaetze";
@@ -2428,6 +2450,7 @@ export declare const FUNKTIONEN: readonly [{
     };
     readonly permissions: ["datenhaushalt.lesen", "datenhaushalt.verwalten"];
     readonly admin: "Unternehmen";
+    readonly reiterVon: "administration.datenschutz";
     readonly rang: 20.6;
 }, {
     readonly key: "vertrieb.rabattgruppen";
