@@ -645,6 +645,7 @@ export declare const HILFE: {
     readonly "vertrieb.angebote.zahlungen": HilfeThema;
     readonly "vertrieb.angebote.erechnung": HilfeThema;
     readonly "vertrieb.angebote.versand": HilfeThema;
+    readonly "vertrieb.auftraege.storno": HilfeThema;
     readonly "vertrieb.auftraege": HilfeThema;
     readonly "vertrieb.kalkulationen": HilfeThema;
     readonly "vertrieb.einstellungen": HilfeThema;
@@ -663,6 +664,7 @@ export declare const HILFE: {
     readonly "allgemein.konto.anmeldung": HilfeThema;
     readonly "allgemein.suche": HilfeThema;
     readonly "allgemein.benachrichtigungen": HilfeThema;
+    readonly "allgemein.anmeldung.eingaben": HilfeThema;
     readonly "allgemein.anmeldung": HilfeThema;
     readonly "allgemein.app": HilfeThema;
     readonly "administration.telefonie": HilfeThema;

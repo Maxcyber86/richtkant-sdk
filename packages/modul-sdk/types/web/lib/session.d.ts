@@ -1,6 +1,7 @@
 import { type Permission } from '../../core/permissions.js';
 import { type StartstandErgebnis } from './startstand';
 import type { BenutzerEinstellungen, Me } from './types';
+import { type SitzungsHalt } from './sitzung-fortsetzen';
 interface SessionContextValue {
     me: Me | null;
     loading: boolean;
@@ -19,6 +20,10 @@ interface SessionContextValue {
     /** Persönliche Einstellungen (Darstellung, Favoriten) im Benutzerkonto speichern */
     saveSettings: (patch: BenutzerEinstellungen) => Promise<void>;
     ohneVerbindung: boolean;
+    /** Sitzung abgelaufen, die Seite wird mit den Eingaben verdeckt gehalten (lib/sitzung-fortsetzen.ts) */
+    halt: SitzungsHalt;
+    /** Gehaltene Eingaben aufgeben und zur normalen Anmeldung */
+    eingabenAufgeben: () => void;
     /** Start ohne Verbindung nicht möglich: Grund (kein bzw. verfallener Stand, abgeschaltet, PIN nicht festgelegt) */
     startHinweis: Exclude<StartstandErgebnis, {
         art: 'ok';

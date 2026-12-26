@@ -7,6 +7,8 @@ export declare const api: {
         keepalive?: boolean;
         stand?: string;
     }) => Promise<T>;
+    /** Abfrage, deren Angaben nicht in die Adresse passen; ändert nichts. Für `queryFn` statt `post` */
+    abfragen: <T>(path: string, body?: unknown, signal?: AbortSignal) => Promise<T>;
     put: <T>(path: string, body: unknown, optionen?: {
         stand?: string;
     }) => Promise<T>;

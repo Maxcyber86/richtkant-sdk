@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.19.2",
+    "version": "0.19.4",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT. Gleichzeitige Änderungen: Beim Speichern von Belegen, Kunden, Artikeln, Lieferanten, Einkauf, Projekten, Personal und Einstellungen kann der Kopf `X-Richtkant-Stand` den gelesenen Stand nennen (`updatedAt` des Datensatzes, bei Firmendaten `stand`, sonst der Wert desselben Kopfs der Leseantwort). Ist er überholt, antwortet der Server mit 409 STAND_GEAENDERT (`stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung."
   },
   "components": {
@@ -3532,6 +3532,26 @@
             },
             "in": "query",
             "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "auftragId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "projektId",
             "required": false
           }
         ],
@@ -34673,6 +34693,30 @@
                   "ohneNeueFassung": {
                     "type": "boolean"
                   },
+                  "aenderung": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "aenderung",
+                          "nachtrag"
+                        ]
+                      },
+                      "notiz": {
+                        "nullable": true,
+                        "type": "string",
+                        "maxLength": 500
+                      }
+                    },
+                    "required": [
+                      "art"
+                    ]
+                  },
+                  "aenderungPruefen": {
+                    "type": "boolean"
+                  },
                   "typ": {
                     "type": "string",
                     "enum": [
@@ -34818,6 +34862,30 @@
                     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "ohneNeueFassung": {
+                    "type": "boolean"
+                  },
+                  "aenderung": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "aenderung",
+                          "nachtrag"
+                        ]
+                      },
+                      "notiz": {
+                        "nullable": true,
+                        "type": "string",
+                        "maxLength": 500
+                      }
+                    },
+                    "required": [
+                      "art"
+                    ]
+                  },
+                  "aenderungPruefen": {
                     "type": "boolean"
                   }
                 },
@@ -36031,6 +36099,30 @@
                   },
                   "ohneNeueFassung": {
                     "type": "boolean"
+                  },
+                  "aenderung": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "art": {
+                        "type": "string",
+                        "enum": [
+                          "aenderung",
+                          "nachtrag"
+                        ]
+                      },
+                      "notiz": {
+                        "nullable": true,
+                        "type": "string",
+                        "maxLength": 500
+                      }
+                    },
+                    "required": [
+                      "art"
+                    ]
+                  },
+                  "aenderungPruefen": {
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -36419,6 +36511,32 @@
           }
         },
         "operationId": "postDocumentsByIdFinalize"
+      }
+    },
+    "/api/v1/documents/{id}/folgevorgaenge": {
+      "get": {
+        "tags": [
+          "Belege"
+        ],
+        "description": "Offene Folgevorgänge eines Auftrags (Bestellungen, Einsätze, Arbeits- und Fertigungsaufträge, Reservierungen, eingeplante Betriebsmittel, Lieferscheine, Rechnungen, Guthaben).",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getDocumentsByIdFolgevorgaenge"
       }
     },
     "/api/v1/documents/{id}/kalkulationsstreifen": {
@@ -37192,6 +37310,7 @@
         "tags": [
           "Belege"
         ],
+        "description": "Status eines Belegs setzen. Storno eines Auftrags mit offenen Folgevorgängen (`GET /documents/:id/folgevorgaenge`): `absageNotiz` ist der Grund (Pflicht), `entscheidungen` nennt je Vorgang `aufheben` oder `behalten`, `verborgenBestaetigt` die Zahl der nicht sichtbaren Vorgänge. Fehlt eine Entscheidung: 409 `FOLGEVORGAENGE` mit dem aktuellen Stand.",
         "requestBody": {
           "required": true,
           "content": {
@@ -37208,6 +37327,53 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 1000
+                  },
+                  "entscheidungen": {
+                    "default": [],
+                    "maxItems": 2000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "art": {
+                          "type": "string",
+                          "enum": [
+                            "bestellung",
+                            "einsatz",
+                            "arbeitsauftrag",
+                            "fertigungsauftrag",
+                            "reservierung",
+                            "betriebsmittel",
+                            "lieferschein",
+                            "rechnung",
+                            "guthaben"
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "wahl": {
+                          "type": "string",
+                          "enum": [
+                            "aufheben",
+                            "behalten"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "art",
+                        "id",
+                        "wahl"
+                      ]
+                    }
+                  },
+                  "verborgenBestaetigt": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000
                   },
                   "status": {
                     "type": "string",
@@ -81690,7 +81856,8 @@
                       "geplant",
                       "freigegeben",
                       "in_fertigung",
-                      "fertig"
+                      "fertig",
+                      "abgebrochen"
                     ]
                   },
                   "termin": {

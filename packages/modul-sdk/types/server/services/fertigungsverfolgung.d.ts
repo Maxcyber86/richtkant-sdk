@@ -4,10 +4,6 @@ export interface AuftragTeileStand extends TeileStand {
     /** Für den Auftrag wurde schon zurückgemeldet: dann zählt die Montagebereitschaft aus allen Teilen */
     verfolgt: boolean;
 }
-/**
- * Stand der Teile eines Auftrags (eine Abfrage, gezählt in der Datenbank). 0.17.12 (Prüfung): früher aus einer begrenzten Zeilenliste ohne
- * Sortierung – bei sehr vielen Teilen samt Nachfertigungen konnte ein offenes Teil fehlen und der Auftrag fälschlich montagebereit gelten.
- */
 export declare function auftragTeileStand(db: DbOrTx, auftragId: string): Promise<AuftragTeileStand>;
 export interface TeilAnsicht {
     id: string;
