@@ -1,6 +1,6 @@
 # Entwicklung und Test eines Moduls
 
-Richtkant ERP 0.19.9 · Modulvertrag 2.28.0 · Stand 2026-12-26
+Richtkant ERP 0.19.10 · Modulvertrag 2.28.0 · Stand 2026-12-26
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 ## 0. Abgrenzung
