@@ -39,6 +39,10 @@ export declare const SPERRKLASSEN: {
     readonly smsVerbrauch: 81852;
     /** 0.19.1: Druckzweck speichern – mitgelieferte Zwecke haben vor der ersten Änderung keine Zeile, die sich sperren ließe (Schlüssel = Druckzweck) */
     readonly druckzweck: 81911;
+    /** Vorgabezeiten eines Projekts speichern: noch nicht angelegte Zeilen lassen sich nicht sperren (Schlüssel = Projekt) */
+    readonly vorgabezeiten: 81912;
+    /** Druckvorgabe speichern (Schlüssel = Ebene, Bezug und Zweck) */
+    readonly druckvorgabe: 81913;
     readonly smsEingang: 81853;
 };
 export type Sperrklasse = keyof typeof SPERRKLASSEN;

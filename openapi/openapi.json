@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.19.12",
+    "version": "0.19.13",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT. Gleichzeitige Änderungen: Beim Speichern von Belegen, Kunden, Artikeln, Lieferanten, Einkauf, Projekten, Personal und Einstellungen kann der Kopf `X-Richtkant-Stand` den gelesenen Stand nennen (`updatedAt` des Datensatzes, bei Firmendaten `stand`, sonst der Wert desselben Kopfs der Leseantwort). Ist er überholt, antwortet der Server mit 409 STAND_GEAENDERT (`stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung."
   },
   "components": {
@@ -1906,6 +1906,15 @@
                         "parameter"
                       ],
                       "additionalProperties": false
+                    }
+                  },
+                  "zuordnungAendern": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                     }
                   }
                 },
@@ -42465,20 +42474,50 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "arbeitsauftragIds": {
-                    "maxItems": 50,
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "uuid",
-                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-                    }
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "arbeitsauftragIds": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      }
+                    },
+                    "required": [
+                      "arbeitsauftragIds"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "hinzufuegen": {
+                        "default": [],
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      },
+                      "entfernen": {
+                        "default": [],
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
                   }
-                },
-                "required": [
-                  "arbeitsauftragIds"
                 ]
               }
             }
@@ -62518,31 +62557,54 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "bis": {
-                    "nullable": true,
-                    "type": "string",
-                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-                  },
-                  "grund": {
-                    "nullable": true,
-                    "type": "string",
-                    "maxLength": 300
-                  },
-                  "versandart": {
-                    "nullable": true,
-                    "type": "string",
-                    "enum": [
-                      "email",
-                      "pdf",
-                      "portal",
-                      null
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "bis": {
+                        "nullable": true,
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "grund": {
+                        "nullable": true,
+                        "type": "string",
+                        "maxLength": 300
+                      },
+                      "versandart": {
+                        "nullable": true,
+                        "type": "string",
+                        "enum": [
+                          "email",
+                          "pdf",
+                          "portal",
+                          null
+                        ]
+                      }
+                    },
+                    "required": [
+                      "bis"
                     ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "versandart": {
+                        "nullable": true,
+                        "type": "string",
+                        "enum": [
+                          "email",
+                          "pdf",
+                          "portal",
+                          null
+                        ]
+                      }
+                    },
+                    "required": [
+                      "versandart"
+                    ],
+                    "additionalProperties": false
                   }
-                },
-                "required": [
-                  "bis"
                 ]
               }
             }

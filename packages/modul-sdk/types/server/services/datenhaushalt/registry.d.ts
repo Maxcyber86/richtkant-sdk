@@ -67,6 +67,8 @@ export interface DatenartDefinition extends DatenartRegelEingabe {
     einzeln?: boolean;
     /** Frist in einer bisherigen Einstellung (Abwärtsverträglichkeit, eine Quelle) */
     frist?: {
+        /** Schlüssel der Einstellung, in der die Frist steht: Prüfen und Schreiben laufen unter ihrer Sperre */
+        einstellung?: string;
         lesen(db: DbOrTx): Promise<number>;
         schreiben(db: DbOrTx, wert: number, wer: EinstellungAenderer): Promise<void>;
     };

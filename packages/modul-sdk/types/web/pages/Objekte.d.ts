@@ -13,6 +13,7 @@ interface ObjektZeile {
     reihenfolge: number;
     notiz: string | null;
     isTest: boolean;
+    updatedAt?: string;
     maengelOffen?: number;
     eigeneFelder?: Record<string, unknown>;
     kunde?: string;

@@ -32,6 +32,8 @@ declare module 'fastify' {
          * (lib/idempotenz.ts): Dieselbe Eingabe darf nach Ablauf der gespeicherten Antwort wieder zu ihr durch.
          */
         vorgangskennung?: boolean;
+        /** Schlüssel der Einstellungen, deren Stand diese Leseroute im Kopf nennt (Module; Core-Routen: services/einstellungsrouten.ts) */
+        einstellungsstand?: readonly string[];
         /** Lesende Methode mit schreibender Wirkung (z. B. Weiterleitung, die eine Verbindung anlegt) */
         schreibend?: boolean;
         gekapert?: boolean;
