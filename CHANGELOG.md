@@ -5,6 +5,7 @@ API-Nutzer. Änderungen für Anwenderinnen und Anwender stehen im Versionsverlau
 
 | Richtkant Core | Modulvertrag | API | Änderungen |
 |---|---|---|---|
+| 0.19.5 | 2.28.0 | /api/v1 | Modulvertrag unverändert 2.28.0. Öffentliche API: Adressen und Felder unverändert. Fehlermeldungen in gespeicherten Fehlergründen nennen keine Texte der Datenbank mehr. |
 | 0.19.4 | 2.28.0 | /api/v1 | Modulvertrag unverändert 2.28.0. Öffentliche API, geändertes Verhalten: Das Storno eines Auftrags mit offenen Folgevorgängen (`POST /documents/{id}/status`, `status: storniert`) antwortet mit 409 `FOLGEVORGAENGE`, solange nicht je Vorgang in `entscheidungen` entschieden ist. Die Vorgänge liefert `GET /documents/{id}/folgevorgaenge`. Ohne Folgevorgänge und bei Änderungen am Auftrag wie bisher. Öffentliche API: Neue Folgevorgänge zu einem stornierten Auftrag werden mit 409 `AUFTRAG_STORNIERT` abgelehnt. |
 | 0.19.3 | 2.28.0 | /api/v1 | Modulvertrag unverändert 2.28.0. Öffentliche API unverändert. |
 | 0.19.2 | 2.28.0 | /api/v1 | Modulvertrag unverändert 2.28.0. Öffentliche API unverändert. |
