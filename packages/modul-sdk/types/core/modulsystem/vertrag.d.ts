@@ -1,7 +1,7 @@
 import type { AdminGruppe, Nummernkreis } from '../navigation.js';
 import type { FunktionsSchalter } from '../modulverwaltung.js';
 import type { DemoModulDef } from '../demodaten.js';
-import type { InterneWerteKennzeichnung } from '../kundenansicht.js';
+import type { InterneWerteKennzeichnung } from '../kennzeichnung.js';
 import type { OmnikantMaterialBeitrag, OmnikantProduktBeitrag } from '../omnikant/beitraege.js';
 import type { ArtikelGrundart, BezugswegVorlageBeitrag, KatalogName, QualifikationsvorlageBeitrag } from './kataloge.js';
 export declare const MODUL_VERTRAG_VERSION = "2.28.0";

@@ -82,8 +82,8 @@ export declare const belegZeichnungSchema: z.ZodObject<{
         text: z.ZodString;
         groesse: z.ZodNumber;
         ausrichtung: z.ZodOptional<z.ZodEnum<{
-            ende: "ende";
             start: "start";
+            ende: "ende";
             mitte: "mitte";
         }>>;
         drehung: z.ZodOptional<z.ZodNumber>;

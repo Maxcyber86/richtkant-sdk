@@ -13,8 +13,8 @@ export { csvSteuerzeichenEntfernen, datumFormat, formatCent, formatNumber, forma
 export { FREMDIMPORT_FORMATE, FREMDIMPORT_GRENZEN, FremdInhalt, FremdPosition, FremdTeil, FremdUnterschiede, ImportprofilEingabe, ImportprofilZuordnung, fremdimportLesen, fremdimportVergleich, importprofilSchema, importprofilZuordnungSchema } from './fremdimport.js';
 export { HerstellerProdukt } from './herstellererklaerung.js';
 export { KostenanteileJeStueck } from './kalkulationsstreifen.js';
+export { AusblendbaresFeld, InterneWertArt, InterneWerteKennzeichnung, InternesFeld } from './kennzeichnung.js';
 export { KiGlossarEintrag } from './ki-glossar.js';
-export { AusblendbaresFeld, InterneWertArt, InterneWerteKennzeichnung, InternesFeld } from './kundenansicht.js';
 export { ModulChangelogEintrag, modulChangelogPruefen } from './modulsystem/changelog.js';
 export { FUELLUNG_STANDARD_GEWICHT_KG_M2, FuellungFrei, FuellungsBefund, FuellungsElementKontext, FuellungsKennwerte, FuellungsRechner, FuellungsTeil, KEINE_FUELLUNGS_KENNWERTE, fuellungAusArtikel, fuellungFrei, istFlaecheneinheit } from './modulsystem/fuellung.js';
 export { ArtikelGrundart, BezugswegVorlageBeitrag, KatalogName, QualifikationsvorlageBeitrag } from './modulsystem/kataloge.js';

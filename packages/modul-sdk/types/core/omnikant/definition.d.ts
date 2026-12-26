@@ -15,10 +15,10 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
     parameter: z.ZodArray<z.ZodObject<{
         schluessel: z.ZodString;
         art: z.ZodEnum<{
+            material: "material";
             text: "text";
             zahl: "zahl";
             artikel: "artikel";
-            material: "material";
             anzahl: "anzahl";
             auswahl: "auswahl";
             janein: "janein";
@@ -65,8 +65,8 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
     bauteile: z.ZodArray<z.ZodObject<{
         schluessel: z.ZodString;
         art: z.ZodEnum<{
-            referenz: "referenz";
             profil: "profil";
+            referenz: "referenz";
             quader: "quader";
             extrusion: "extrusion";
             zylinder: "zylinder";
@@ -209,9 +209,9 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
             teil: z.ZodString;
             menge: z.ZodDefault<z.ZodString>;
             einheit: z.ZodDefault<z.ZodEnum<{
+                stk: "stk";
                 kg: "kg";
                 m: "m";
-                stk: "stk";
                 m2: "m2";
                 m3: "m3";
             }>>;
@@ -324,9 +324,9 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
         titel: z.ZodString;
         menge: z.ZodString;
         einheit: z.ZodDefault<z.ZodEnum<{
+            stk: "stk";
             kg: "kg";
             m: "m";
-            stk: "stk";
             m2: "m2";
             m3: "m3";
         }>>;
@@ -338,9 +338,9 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
             titel: z.ZodOptional<z.ZodString>;
             menge: z.ZodString;
             einheit: z.ZodDefault<z.ZodEnum<{
+                stk: "stk";
                 kg: "kg";
                 m: "m";
-                stk: "stk";
                 m2: "m2";
                 m3: "m3";
             }>>;
