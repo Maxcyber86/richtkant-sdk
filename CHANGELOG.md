@@ -5,6 +5,7 @@ API-Nutzer. Änderungen für Anwenderinnen und Anwender stehen im Versionsverlau
 
 | Richtkant Core | Modulvertrag | API | Änderungen |
 |---|---|---|---|
+| 0.19.9 | 2.28.0 | /api/v1 | Modulvertrag unverändert 2.28.0. Schnittstelle, nur ergänzt: `GET /documents/:id/stand` (Recht `belege.lesen`) nennt Stufen und nächsten Schritt oder den Grund für das Warten; Belege und Beleglisten enthalten zusätzlich `begonnen`. |
 | 0.19.8 | 2.28.0 | /api/v1 | Modulvertrag unverändert 2.28.0. Öffentliche API, nur ergänzt: Beim Versand eines Angebots per E-Mail ist `portalLink` freiwillig; ohne Angabe bleibt der Versand wie bisher. `POST /portal-verwaltung/links` nimmt freiwillig `nachfassenAm` an. Kundenportal: `GET /portal/angebote/:id` liefert zusätzlich Beschreibung je Position, Geschäftsbedingungen, Ansprechperson und Fragen. |
 | 0.19.7 | 2.28.0 | /api/v1 | Modulvertrag unverändert 2.28.0. Öffentliche API, nur ergänzt: Die Antwort 429 `ZU_VIELE_ANFRAGEN` nennt in `grenze`, ob die gesamte Grenze (`gesamt`) oder nur die einer Adresse (`adresse`) erreicht ist. |
 | 0.19.6 | 2.28.0 | /api/v1 | Modulvertrag unverändert 2.28.0. Suchwörter (`stichworte`) der Hilfeartikel eines Moduls finden jetzt auch seine Seiten in der Suche. Öffentliche API, nur ergänzt: `GET /suche/zuletzt`, `GET` und `PUT /roles/favoriten`, `PUT /roles/{key}/favoriten`; `favoritenVorgabe` in `/auth/me`. In Suche und Listen dürfen mehrere Wörter in beliebiger Reihenfolge stehen. |

@@ -153,7 +153,10 @@ export declare function AbfrageZustand({ abfrage, leer, nichtGefunden, }: {
     /** Meldung, wenn der Datensatz nicht (mehr) vorhanden ist (nur bei Status 404; andere Fehler als Ladefehler) */
     nichtGefunden?: ReactNode;
 }): import("react").JSX.Element | null;
-/** Fehlerzustand einer Abfrage mit Meldung und „Erneut versuchen“ (statt endlosem Laden oder irreführender Leer- bzw. Nullwerte) */
+/**
+ * Fehlerzustand einer Abfrage mit Meldung und „Erneut versuchen“ (statt endlosem Laden oder irreführender Leer- bzw. Nullwerte).
+ * Der Knopf lädt auch die übrigen gescheiterten Abfragen der Seite neu: Fallen Kennzahlen und Liste zusammen aus, genügt ein Klick.
+ */
 export declare function AbfrageFehler({ fehler, erneut, titel }: {
     fehler: unknown;
     erneut?: () => void;
