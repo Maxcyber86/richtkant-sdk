@@ -1,6 +1,6 @@
 # Module für Richtkant ERP
 
-Richtkant ERP 0.19.11 · Modulvertrag 2.28.0 · Stand 2026-12-26
+Richtkant ERP 0.19.12 · Modulvertrag 2.28.0 · Stand 2026-12-26
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Entwicklerdokumentation für installierbare Module (Branchenmodule). „Richtkant Core“ ist das branchenneutrale Basis-ERP und

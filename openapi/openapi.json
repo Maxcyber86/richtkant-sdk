@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.19.11",
+    "version": "0.19.12",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT. Gleichzeitige Änderungen: Beim Speichern von Belegen, Kunden, Artikeln, Lieferanten, Einkauf, Projekten, Personal und Einstellungen kann der Kopf `X-Richtkant-Stand` den gelesenen Stand nennen (`updatedAt` des Datensatzes, bei Firmendaten `stand`, sonst der Wert desselben Kopfs der Leseantwort). Ist er überholt, antwortet der Server mit 409 STAND_GEAENDERT (`stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung."
   },
   "components": {
@@ -5393,6 +5393,29 @@
             },
             "in": "query",
             "name": "form",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "in": "query",
+            "name": "jeTag",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "ja",
+              "type": "string",
+              "enum": [
+                "ja",
+                "nein"
+              ]
+            },
+            "in": "query",
+            "name": "vorrat",
             "required": false
           }
         ],
@@ -32743,6 +32766,20 @@
         "operationId": "getDatenschutzVvtByIdFassungen"
       }
     },
+    "/api/v1/datenschutz/zustaendige": {
+      "get": {
+        "tags": [
+          "Datenschutz"
+        ],
+        "description": "Zuständige Personen für Löschersuchen (Name und Rolle).",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getDatenschutzZustaendige"
+      }
+    },
     "/api/v1/datenuebernahme/erkennen": {
       "post": {
         "tags": [
@@ -50118,7 +50155,20 @@
         "tags": [
           "Inventur"
         ],
+        "description": "Inventur mit Positionen. Bei laufender Blindzählung sehen nur Personen mit dem Recht „Inventur abschließen“ Soll-Mengen und Differenzen; `soll=0` lässt beides auch für sie weg.",
         "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1"
+              ]
+            },
+            "in": "query",
+            "name": "soll",
+            "required": false
+          },
           {
             "schema": {
               "type": "string",
@@ -90186,6 +90236,80 @@
         "operationId": "postVertretungenPersonById"
       }
     },
+    "/api/v1/vertretungen/person/{id}/pruefen": {
+      "post": {
+        "tags": [
+          "Vertretung"
+        ],
+        "description": "Vertretung vor dem Speichern prüfen (gleiche Regeln wie beim Benennen, ändert nichts): möglich oder nicht, mit Meldungen und bei Abwesenheit dem Zeitraum ohne Grund.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vertreterId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "rang": {
+                    "default": 1,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "von": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "bis": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "anlass": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "trotzWarnung": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "vertreterId"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postVertretungenPersonByIdPruefen"
+      }
+    },
     "/api/v1/vertretungen/regeln": {
       "get": {
         "tags": [
@@ -93481,6 +93605,12 @@
                     "nullable": true,
                     "type": "string",
                     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "erledigtAm": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                   }
                 }
               }
