@@ -193,7 +193,6 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "anfragen";
     readonly name: string;
-    readonly menue: string;
     readonly einzeln: true;
     readonly permissions: ["anfragen.stellen", "anfragen.entscheiden", "anfragen.alle_sehen", "anfragen.regelwerk_verwalten"];
 }, {
@@ -1179,7 +1178,6 @@ export declare const FUNKTIONEN: readonly [{
     readonly key: "anfragen.anfragen";
     readonly modul: "anfragen";
     readonly label: string;
-    readonly titel: string;
     readonly short: string;
     readonly ziel: {
         readonly route: "anfragen";

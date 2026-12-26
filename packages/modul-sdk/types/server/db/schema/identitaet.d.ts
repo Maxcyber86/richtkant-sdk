@@ -8,6 +8,8 @@ export interface BenutzerEinstellungen {
     sprache?: string;
     /** 0.18.6: geschlossene Hinweise auf neue Module (`<Modul>@<installiert am>`) */
     moduleGesehen?: string[];
+    /** Version, deren Neuerungen die Person auf der Startseite geschlossen hat */
+    versionGesehen?: string;
     /** Angepasste Startseite; fehlt = Standard */
     startseite?: StartAnpassung;
     /** 0.17.24: private Listenansichten (eigene Route `/listen/ansichten`; nicht Teil von `/auth/me`) */

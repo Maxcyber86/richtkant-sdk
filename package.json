@@ -1,6 +1,6 @@
 {
   "name": "richtkant-sdk",
-  "version": "0.19.5",
+  "version": "0.19.6",
   "private": true,
   "description": "Richtkant Modul-SDK: Typdeklarationen, Dokumentation, OpenAPI-Beschreibung und Beispielmodul",
   "license": "Apache-2.0",

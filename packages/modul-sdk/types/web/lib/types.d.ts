@@ -17,6 +17,8 @@ export interface Me {
     /** 0.18.1: Demo-Konto (Demo- und echte Daten bleiben im Chat getrennt) */
     istDemo?: boolean;
     einstellungen?: BenutzerEinstellungen;
+    /** Favoriten, die der Betrieb für die Rolle vorgibt; fehlt, sobald die Person selbst gewählt hat (auch eine leere Liste) */
+    favoritenVorgabe?: AnyFunktionKey[];
     /** Abgeschaltete Funktionen (Administration › Module) */
     deaktiviert?: string[];
     edition?: {
@@ -50,11 +52,13 @@ export interface Me {
 }
 export interface BenutzerEinstellungen {
     darstellung?: 'classic' | 'modern';
-    /** Funktionsschlüssel aus dem Anwendungsverzeichnis */
-    favoriten?: AnyFunktionKey[];
+    /** Funktionsschlüssel aus dem Anwendungsverzeichnis; null (beim Speichern) = eigene Auswahl entfernen, die Vorgabe der Rolle gilt */
+    favoriten?: AnyFunktionKey[] | null;
     adminNavZu?: string[];
     /** 0.18.6: geschlossene Hinweise auf neue Module */
     moduleGesehen?: string[];
+    /** Version, deren Neuerungen die Person geschlossen hat */
+    versionGesehen?: string;
     /** Angepasste Startseite; fehlt bzw. null (beim Speichern) = Standard */
     startseite?: import("../../core/startseite.js").StartAnpassung | null;
     /** Profilbild (Avatar oder eigenes Bild); geändert über /konto/profilbild */
