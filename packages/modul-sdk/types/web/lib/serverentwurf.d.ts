@@ -1,6 +1,8 @@
 export interface ServerEntwurf<T> {
     /** Bearbeiteter Stand; null, solange noch kein Serverstand geladen ist */
     wert: T | null;
+    /** 0.19.0: gemeinsam gelesener Stand, auf dem der Entwurf beruht (Abgleich beim Speichern, lib/gleichzeitig.ts) */
+    basis: T | null;
     /** Entwurf ändern (Wert oder Funktion des bisherigen Werts) */
     setze: (neu: T | ((alt: T) => T)) => void;
     geaendert: boolean;

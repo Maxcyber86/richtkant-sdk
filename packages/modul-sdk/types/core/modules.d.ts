@@ -56,6 +56,7 @@ declare const NOTIFICATION_TYPES_CORE: {
     readonly pflicht_rueckfrage: string;
     readonly mail_unzustellbar: string;
     readonly postfach: string;
+    readonly sms_eingang: string;
     readonly betriebsmittel_pruefung: string;
     readonly wareneingang_avis: string;
     readonly wareneingang_geprueft: string;

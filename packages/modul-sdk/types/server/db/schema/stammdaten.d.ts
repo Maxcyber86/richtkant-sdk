@@ -32,7 +32,7 @@ export declare const customers: import("drizzle-orm/pg-core").PgTableWithColumns
             hasDefault: true;
             isPrimaryKey: false;
             isAutoincrement: false;
-            hasRuntimeDefault: false;
+            hasRuntimeDefault: true;
             enumValues: undefined;
             baseColumn: never;
             identity: undefined;
@@ -49,7 +49,7 @@ export declare const customers: import("drizzle-orm/pg-core").PgTableWithColumns
             hasDefault: true;
             isPrimaryKey: false;
             isAutoincrement: false;
-            hasRuntimeDefault: false;
+            hasRuntimeDefault: true;
             enumValues: undefined;
             baseColumn: never;
             identity: undefined;
@@ -968,7 +968,7 @@ export declare const suppliers: import("drizzle-orm/pg-core").PgTableWithColumns
             hasDefault: true;
             isPrimaryKey: false;
             isAutoincrement: false;
-            hasRuntimeDefault: false;
+            hasRuntimeDefault: true;
             enumValues: undefined;
             baseColumn: never;
             identity: undefined;
@@ -985,7 +985,7 @@ export declare const suppliers: import("drizzle-orm/pg-core").PgTableWithColumns
             hasDefault: true;
             isPrimaryKey: false;
             isAutoincrement: false;
-            hasRuntimeDefault: false;
+            hasRuntimeDefault: true;
             enumValues: undefined;
             baseColumn: never;
             identity: undefined;
@@ -1504,7 +1504,7 @@ export declare const articles: import("drizzle-orm/pg-core").PgTableWithColumns<
             hasDefault: true;
             isPrimaryKey: false;
             isAutoincrement: false;
-            hasRuntimeDefault: false;
+            hasRuntimeDefault: true;
             enumValues: undefined;
             baseColumn: never;
             identity: undefined;
@@ -1521,7 +1521,7 @@ export declare const articles: import("drizzle-orm/pg-core").PgTableWithColumns<
             hasDefault: true;
             isPrimaryKey: false;
             isAutoincrement: false;
-            hasRuntimeDefault: false;
+            hasRuntimeDefault: true;
             enumValues: undefined;
             baseColumn: never;
             identity: undefined;

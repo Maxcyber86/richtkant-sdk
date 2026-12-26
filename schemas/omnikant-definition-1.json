@@ -332,64 +332,142 @@
       "pattern": "^[a-z][a-z0-9_.]{0,79}$"
      },
      "von": {
-      "type": "object",
-      "properties": {
-       "bauteil": {
-        "type": "string",
-        "pattern": "^[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?(\\.[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?){0,3}$"
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "bauteil": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?(\\.[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?){0,3}$"
+         },
+         "punkt": {
+          "type": "string",
+          "enum": [
+           "ul",
+           "ur",
+           "ol",
+           "or",
+           "mitte",
+           "links",
+           "rechts",
+           "unten",
+           "oben",
+           "vorn",
+           "hinten"
+          ]
+         }
+        },
+        "required": [
+         "bauteil",
+         "punkt"
+        ],
+        "additionalProperties": false
        },
-       "punkt": {
-        "type": "string",
-        "enum": [
-         "ul",
-         "ur",
-         "ol",
-         "or",
-         "mitte",
-         "links",
-         "rechts",
-         "unten",
-         "oben",
-         "vorn",
-         "hinten"
-        ]
+       {
+        "type": "object",
+        "properties": {
+         "punkt": {
+          "type": "object",
+          "properties": {
+           "x": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+           },
+           "y": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+           },
+           "z": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+           }
+          },
+          "required": [
+           "x",
+           "y",
+           "z"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "punkt"
+        ],
+        "additionalProperties": false
        }
-      },
-      "required": [
-       "bauteil",
-       "punkt"
-      ],
-      "additionalProperties": false
+      ]
      },
      "bis": {
-      "type": "object",
-      "properties": {
-       "bauteil": {
-        "type": "string",
-        "pattern": "^[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?(\\.[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?){0,3}$"
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "bauteil": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?(\\.[a-z][a-z0-9_]{0,39}(\\[\\d{1,4}\\])?){0,3}$"
+         },
+         "punkt": {
+          "type": "string",
+          "enum": [
+           "ul",
+           "ur",
+           "ol",
+           "or",
+           "mitte",
+           "links",
+           "rechts",
+           "unten",
+           "oben",
+           "vorn",
+           "hinten"
+          ]
+         }
+        },
+        "required": [
+         "bauteil",
+         "punkt"
+        ],
+        "additionalProperties": false
        },
-       "punkt": {
-        "type": "string",
-        "enum": [
-         "ul",
-         "ur",
-         "ol",
-         "or",
-         "mitte",
-         "links",
-         "rechts",
-         "unten",
-         "oben",
-         "vorn",
-         "hinten"
-        ]
+       {
+        "type": "object",
+        "properties": {
+         "punkt": {
+          "type": "object",
+          "properties": {
+           "x": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+           },
+           "y": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+           },
+           "z": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+           }
+          },
+          "required": [
+           "x",
+           "y",
+           "z"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "punkt"
+        ],
+        "additionalProperties": false
        }
-      },
-      "required": [
-       "bauteil",
-       "punkt"
-      ],
-      "additionalProperties": false
+      ]
      },
      "richtung": {
       "type": "string",
@@ -649,6 +727,10 @@
         "type": "string",
         "pattern": "^[a-z][a-z0-9_]{0,39}$"
        },
+       "titel": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_.]{0,79}$"
+       },
        "menge": {
         "type": "string",
         "minLength": 1,
@@ -669,6 +751,40 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 500
+       },
+       "platten": {
+        "minItems": 1,
+        "maxItems": 20,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "bauteil": {
+           "type": "string",
+           "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          },
+          "breite": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 500
+          },
+          "hoehe": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 500
+          }
+         },
+         "required": [
+          "bauteil"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "formzuschlag": {
+        "type": "boolean"
+       },
+       "ohneBeiFormzuschlag": {
+        "type": "boolean"
        }
       },
       "required": [

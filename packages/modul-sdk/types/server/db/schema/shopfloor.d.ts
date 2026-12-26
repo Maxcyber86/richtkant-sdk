@@ -13,7 +13,7 @@ export declare const maschinen: import("drizzle-orm/pg-core").PgTableWithColumns
             hasDefault: true;
             isPrimaryKey: false;
             isAutoincrement: false;
-            hasRuntimeDefault: false;
+            hasRuntimeDefault: true;
             enumValues: undefined;
             baseColumn: never;
             identity: undefined;
@@ -30,7 +30,7 @@ export declare const maschinen: import("drizzle-orm/pg-core").PgTableWithColumns
             hasDefault: true;
             isPrimaryKey: false;
             isAutoincrement: false;
-            hasRuntimeDefault: false;
+            hasRuntimeDefault: true;
             enumValues: undefined;
             baseColumn: never;
             identity: undefined;
@@ -292,7 +292,7 @@ export declare const fertigungsauftraege: import("drizzle-orm/pg-core").PgTableW
             hasDefault: true;
             isPrimaryKey: false;
             isAutoincrement: false;
-            hasRuntimeDefault: false;
+            hasRuntimeDefault: true;
             enumValues: undefined;
             baseColumn: never;
             identity: undefined;
@@ -309,7 +309,7 @@ export declare const fertigungsauftraege: import("drizzle-orm/pg-core").PgTableW
             hasDefault: true;
             isPrimaryKey: false;
             isAutoincrement: false;
-            hasRuntimeDefault: false;
+            hasRuntimeDefault: true;
             enumValues: undefined;
             baseColumn: never;
             identity: undefined;

@@ -37,6 +37,7 @@ export declare const SPERRKLASSEN: {
     readonly eigeneFelder: 81811;
     readonly telefonieAnruf: 81851;
     readonly smsVerbrauch: 81852;
+    readonly smsEingang: 81853;
 };
 export type Sperrklasse = keyof typeof SPERRKLASSEN;
 /** Warten auf die Sperre (bis zum Ende der Transaktion gehalten) */

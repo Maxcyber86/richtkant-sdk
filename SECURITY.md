@@ -1,6 +1,6 @@
 # Sicherheitsrichtlinie – Richtkant Modul-SDK
 
-Stand: Richtkant Core 0.18.6, 2026-12-24. Hersteller: Christian Heitzer, www.heitzer.info.
+Stand: Richtkant Core 0.19.0, 2026-12-24. Hersteller: Christian Heitzer, www.heitzer.info.
 
 ## Meldeweg
 

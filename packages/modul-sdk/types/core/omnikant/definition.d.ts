@@ -227,7 +227,7 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
     bemassungen: z.ZodDefault<z.ZodArray<z.ZodObject<{
         schluessel: z.ZodString;
         titel: z.ZodOptional<z.ZodString>;
-        von: z.ZodObject<{
+        von: z.ZodUnion<readonly [z.ZodObject<{
             bauteil: z.ZodString;
             punkt: z.ZodEnum<{
                 mitte: "mitte";
@@ -242,8 +242,14 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
                 vorn: "vorn";
                 hinten: "hinten";
             }>;
-        }, z.core.$strict>;
-        bis: z.ZodObject<{
+        }, z.core.$strict>, z.ZodObject<{
+            punkt: z.ZodObject<{
+                x: z.ZodString;
+                y: z.ZodString;
+                z: z.ZodString;
+            }, z.core.$strict>;
+        }, z.core.$strict>]>;
+        bis: z.ZodUnion<readonly [z.ZodObject<{
             bauteil: z.ZodString;
             punkt: z.ZodEnum<{
                 mitte: "mitte";
@@ -258,7 +264,13 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
                 vorn: "vorn";
                 hinten: "hinten";
             }>;
-        }, z.core.$strict>;
+        }, z.core.$strict>, z.ZodObject<{
+            punkt: z.ZodObject<{
+                x: z.ZodString;
+                y: z.ZodString;
+                z: z.ZodString;
+            }, z.core.$strict>;
+        }, z.core.$strict>]>;
         richtung: z.ZodEnum<{
             x: "x";
             y: "y";
@@ -323,6 +335,7 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
     preis: z.ZodOptional<z.ZodObject<{
         positionen: z.ZodArray<z.ZodObject<{
             artikel: z.ZodString;
+            titel: z.ZodOptional<z.ZodString>;
             menge: z.ZodString;
             einheit: z.ZodDefault<z.ZodEnum<{
                 kg: "kg";
@@ -332,6 +345,13 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
                 m3: "m3";
             }>>;
             wenn: z.ZodOptional<z.ZodString>;
+            platten: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                bauteil: z.ZodString;
+                breite: z.ZodOptional<z.ZodString>;
+                hoehe: z.ZodOptional<z.ZodString>;
+            }, z.core.$strict>>>;
+            formzuschlag: z.ZodOptional<z.ZodBoolean>;
+            ohneBeiFormzuschlag: z.ZodOptional<z.ZodBoolean>;
         }, z.core.$strict>>;
         aufschlagProzent: z.ZodDefault<z.ZodString>;
         rundungCent: z.ZodDefault<z.ZodNumber>;

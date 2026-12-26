@@ -100,7 +100,7 @@ export declare function SchalterFeld({ label, sichtbar, hint, checked, onChange,
     disabled?: boolean;
     busy?: boolean;
 }): import("react").JSX.Element;
-export declare function Segmented<T extends string>({ value, onChange, options, label }: {
+export declare function Segmented<T extends string>({ value, onChange, options, label, disabled }: {
     value: T;
     onChange: (v: T) => void;
     options: {
@@ -109,6 +109,7 @@ export declare function Segmented<T extends string>({ value, onChange, options, 
         title?: string;
     }[];
     label: string;
+    disabled?: boolean;
 }): import("react").JSX.Element;
 /** Eintrag im Aktionsmenü: Handlung (`onClick`) oder Verweis (`href`, Pfad der Anwendung) */
 export interface AktionsEintrag {
@@ -196,9 +197,15 @@ export declare function Leerhinweis({ children, abfrage }: {
     children: ReactNode;
     abfrage?: AbfrageLage;
 }): import("react").JSX.Element | null;
-export declare function Notice({ tone, children, title }: {
+/**
+ * Hinweis im Seitenfluss. Der Ton „err“ wird sofort vorgelesen (role="alert") und ist für Meldungen auf eine Eingabe oder Aktion gedacht.
+ * `bleibend` (0.19.0): gespeicherter Zustand, der bei jedem Öffnen der Seite dasteht (abgelehnt, storniert, gesperrt, letzter Fehler) –
+ * gleiche Darstellung, aber in Lesereihenfolge vorgelesen statt als Unterbrechung.
+ */
+export declare function Notice({ tone, children, title, bleibend }: {
     tone: 'info' | 'warn' | 'err' | 'ok';
     title?: string;
+    bleibend?: boolean;
     children: ReactNode;
 }): import("react").JSX.Element;
 /**
@@ -252,6 +259,13 @@ export interface ToastAktion {
     onEnde?: () => void;
 }
 export declare const useToast: () => (tone: Toast["tone"], text: string, aktion?: ToastAktion) => void;
+/**
+ * Seitlich rollender Bereich mit Schatten an den Rändern, hinter denen noch Inhalt liegt (styles.css, `.rk-rollrand`). Beim Rollen wird
+ * nur gelesen; geschrieben wird allein beim Erreichen oder Verlassen eines Rands, ohne neues Zeichnen durch React.
+ */
+export declare function RollRand({ children }: {
+    children: ReactNode;
+}): import("react").JSX.Element;
 export declare function Table({ children, className }: {
     children: ReactNode; /** 0.13.1: z. B. `table-fixed` für stabile Spaltenbreiten */
     className?: string;

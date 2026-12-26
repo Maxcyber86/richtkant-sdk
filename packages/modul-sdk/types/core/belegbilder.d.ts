@@ -33,6 +33,7 @@ export declare const belegZeichnungSchema: z.ZodObject<{
             flaeche: "flaeche";
             akzent: "akzent";
         }>>;
+        ton: z.ZodOptional<z.ZodString>;
         staerke: z.ZodOptional<z.ZodNumber>;
         gestrichelt: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strip>, z.ZodObject<{
@@ -55,6 +56,7 @@ export declare const belegZeichnungSchema: z.ZodObject<{
             flaeche: "flaeche";
             akzent: "akzent";
         }>>;
+        ton: z.ZodOptional<z.ZodString>;
         staerke: z.ZodOptional<z.ZodNumber>;
     }, z.core.$strip>, z.ZodObject<{
         bemassung: z.ZodOptional<z.ZodBoolean>;

@@ -61,6 +61,11 @@ export declare class Textschicht {
      */
     t(namensraum: string, schluessel: string, werte?: IcuWerte, sprache?: string): string;
     /**
+     * 0.19.0: Text wie `t`, die Platzhalter `{name}` bleiben für ein späteres Einsetzen stehen. Nur, wenn die deutsche Quelle des Namensraums
+     * genau `quelle` lautet: Eine ältere Fassung behält ihren Wortlaut und bekommt keine Übersetzung eines inzwischen anderen Satzes.
+     */
+    vorlage(namensraum: string, schluessel: string, quelle: string | undefined, sprache?: string): string | undefined;
+    /**
      * Ein Text ohne Platzhalter in allen geladenen Sprachen (Quelle, Pakete, eigene Begriffe), ohne Doppelte – z. B. um ein
      * Wort zu erkennen, das in einer beliebigen Sprache gespeichert wurde (Betreff des Vorbelegs in dessen Belegsprache).
      */

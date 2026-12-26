@@ -16,6 +16,7 @@ export declare const HILFE: {
     readonly "administration.omnikant": HilfeThema;
     readonly "vertrieb.omnikant": HilfeThema;
     readonly "vertrieb.omnikant.geraete": HilfeThema;
+    readonly "vertrieb.omnikant.auswahl": HilfeThema;
     readonly "vertrieb.omnikant.freigabe": HilfeThema;
     readonly "vertrieb.omnikant.portal": HilfeThema;
     readonly "projekte.objekte": HilfeThema;
@@ -109,6 +110,7 @@ export declare const HILFE: {
     readonly "allgemein.uebersicht.mein_tag": HilfeThema;
     readonly "allgemein.uebersicht.schnellaktionen": HilfeThema;
     readonly "administration.belegtexte.mailvorlagen": HilfeThema;
+    readonly "administration.sms": HilfeThema;
     readonly "administration.belegtexte.terminerinnerung": HilfeThema;
     readonly "material.inventur_einstellungen": HilfeThema;
     readonly "material.etikettenvorlagen": HilfeThema;
@@ -630,6 +632,7 @@ export declare const HILFE: {
     readonly "vertrieb.kommunikation": HilfeThema;
     readonly "vertrieb.kommunikation.zuordnung": HilfeThema;
     readonly "vertrieb.kommunikation.email": HilfeThema;
+    readonly "vertrieb.kommunikation.sms": HilfeThema;
     readonly "vertrieb.kommunikation.kontakt": HilfeThema;
     readonly "vertrieb.angebote": HilfeThema;
     readonly "vertrieb.angebote.status": HilfeThema;

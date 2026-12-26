@@ -1,6 +1,6 @@
-# Modul-SDK und Modulvertrag 2.27.0
+# Modul-SDK und Modulvertrag 2.28.0
 
-Richtkant ERP 0.18.6 · Modulvertrag 2.27.0 · Stand 2026-12-24
+Richtkant ERP 0.19.0 · Modulvertrag 2.28.0 · Stand 2026-12-24
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Versionierter Vertrag zwischen Richtkant Core und Modulen: Versionierung, Abwärtskompatibilität und Deprecation, die vollständige
@@ -15,7 +15,7 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 
 ## 1. Vertrag und Versionierung
 
-- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.27.0'` (ab 0.18.5; 2.26.0 ab 0.18.3, mit 2.25.0 aus derselben Version; 2.24.0 ab 0.18.2; 2.23.0 belegt 0.18.1; 2.22.0 ab 0.18.0; 2.21.0 belegt die Editionen aus 0.17.23; 2.20.0 ab 0.17.22; 2.19.0 ab 0.17.21; 2.18.0 ab 0.17.19; 2.17.0 ab 0.17.18; 2.16.0 ab 0.17.17; 2.15.0 ab 0.17.16; 2.10.0 ab 0.17.11; 2.9.0 ab 0.17.10; 2.8.0 ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
+- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.28.0'` (ab 0.19.0; 2.27.0 ab 0.18.5; 2.26.0 ab 0.18.3, mit 2.25.0 aus derselben Version; 2.24.0 ab 0.18.2; 2.23.0 belegt 0.18.1; 2.22.0 ab 0.18.0; 2.21.0 belegt die Editionen aus 0.17.23; 2.20.0 ab 0.17.22; 2.19.0 ab 0.17.21; 2.18.0 ab 0.17.19; 2.17.0 ab 0.17.18; 2.16.0 ab 0.17.17; 2.15.0 ab 0.17.16; 2.10.0 ab 0.17.11; 2.9.0 ab 0.17.10; 2.8.0 ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
 - **Anforderung des Moduls:** `manifest.vertrag` ist ein Semver-Bereich, in der Regel `'^2.0.0'` (Minor- und Patch-Versionen des Vertrags 2 sind zulässig). Ein Modul, das einen erst mit 2.1.0 eingeführten Punkt nutzt, erklärt `'^2.1.0'`; ein Core mit 2.0.0 lehnt es dann ab.
 - **Prüfung:** `vertragKompatibel(anforderung)` (Registry). Kompatibel, wenn `MODUL_VERTRAG_VERSION` den Bereich erfüllt. Unterstützte ältere Hauptversionen (`MODUL_VERTRAG_UNTERSTUETZT`, derzeit `[1, 2]`) werden zusätzlich angenommen; sie stehen in `MODUL_VERTRAG_VERALTET` und erzeugen einen Hinweis (`VERTRAG_VERALTET`, sichtbar in `GET /module/pakete` als `hinweise`), keinen Fehler.
 - **Abbildung der Altform:** Die bis 0.13.0 übliche Zahl `vertrag: 1` gilt als `'^1.0.0'`; eine einfache Version wie `'2.0.0'` gilt als `'^2.0.0'`.
@@ -28,6 +28,42 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 | Klarstellung in Dokumentation oder Typkommentar ohne Formänderung | Patch (2.0.x) |
 | Entfernen oder Umbenennen eines Punkts, Exports oder Felds, neues Pflichtfeld, geänderte Signatur oder Bedeutung | Major (3.0.0) |
 
+**Was 2.28.0 gegenüber 2.27.0 ändert – Produkte der Module im Browser rechnen:** (1) **`WebModul.omnikantBausteineLaden`**
+(optional, `() => Promise<readonly OmnikantBaustein[]>`): dieselben Rechenbausteine wie im Server, im Browser nachgeladen. Der Browser rechnet
+Produkte mit Rechenbausteinen damit selbst – sofort bei jeder Eingabe und ohne Netz („Für unterwegs bereitstellen“ lädt die Bausteine mit). Fehlt
+ein Baustein, rechnet wie bisher der Server. Der Name jedes Bausteins beginnt mit dem Modulschlüssel (`<modul>.<name>`), daran erkennt die
+Oberfläche das Modul. Nur mit `import(…)` einbinden; `omnikantBausteine` (statisch) bleibt möglich, liegt aber im Startbündel. (2) **Erweiterungspunkt
+`omnikantAuswertungen`** (`ErweiterungsSatz`, Typ `OmnikantAuswertungBeitrag`: `modul`, `produkte`, optional `teile(k)` und `blaetter(k)`): reine
+Funktionen auf dem gespeicherten Ergebnis einer Revision. `teile` liefert die Stückliste für ein Stück (Eingabeform der Stückliste, `artikel` =
+Platzhalter der Definition; Menge und Artikel setzt der Core ein), `blaetter` Listen wie Fundamentplan oder Elementliste (Schlüssel, Titel, Spalten,
+Zeilen, Summe, Hinweise; höchstens 12 Listen mit je 5 000 Zeilen, `teile` ist vergeben). Der Core zeigt sie an der Konfiguration, gibt sie als CSV
+aus und legt sie dem Exit-Paket bei; Beträge gehören nicht hinein, Pflichthinweise in `hinweise` (stehen auch in der CSV). (3) **Stücklistenquelle
+`konfiguration`** des Core: Stückliste je Revision und aus Angebot bzw. Auftrag; ein Produkt ohne Beitrag nutzt die Stückliste seines Ergebnisses.
+Module melden für ihre Produkte keine eigene Stücklistenquelle.
+
+```ts
+// Server-Teil des Moduls
+erweiterungen: {
+  omnikantBausteine: BAUSTEINE,
+  omnikantAuswertungen: [{
+    modul: 'beispiel',
+    produkte: ['beispiel.tisch'],
+    teile: ({ ergebnis }) => ({ teile: [{ baugruppe: 'Gestell', bezeichnung: 'Bein', art: 'stab', stueck: 4, laenge: 720, breite: 60, hoehe: 60, artikel: 'kantholz' }] }),
+    blaetter: ({ parameter }) => [{ schluessel: 'bohrplan', titel: 'Bohrplan', spalten: [{ titel: 'x (mm)', art: 'zahl' }], zeilen: [[Number(parameter.breite) / 2]] }],
+  }],
+}
+// Web-Teil des Moduls
+omnikantBausteineLaden: () => import('@rk-modul/beispiel-core/omnikant').then((m) => m.BAUSTEINE),
+```
+
+**Ebenfalls in 2.28.0 – wählbare Varianten im Angebot und Demodaten der Produkte:** (1) **`PositionstypErweiterung.varianteAusQuelle`**
+(optional): macht eine Quelle des Fachmoduls zur wählbaren Variante einer Angebotsposition. Der Beitrag sagt, ob die Quelle anbietbar ist, und liefert die
+Merkmale (`VariantenMerkmal` aus `@gm/core`) für den Vergleich im Kundenportal. Verwaltung, Auswahl, Annahme, PDF und Übernahme in den Auftrag macht der Core;
+Konfigurationen der Engine OMNIKANT brauchen keinen eigenen Beitrag. (2) **Erweiterungspunkt `omnikantDemo`** (Server, `OmnikantDemoBeitrag` aus `@gm/server/sdk`):
+Demodaten je Produkt – Artikel zu den Platzhaltern der Definition, Konfigurationen (mit `freigeben: true` regulär freigegeben) und Angebote mit Varianten. Der Core legt sie über seine Dienste an und
+löscht sie mit den Demodaten. Alle Preise darin sind erfunden. (3) **Erweiterungspunkt `omnikantQuellen`** (Server, `OmnikantQuellenBeitrag`: `modul`, `quellen`, `regeln`): Fundstellen und
+Fachregeln, auf die Produktdefinitionen mit `quelle: { art: 'register', schluessel }` verweisen. Sie stehen im Quellenregister neben denen der Vorbemessung.
+
 **Was 2.27.0 gegenüber 2.26.0 ändert – Telefonie mit 3CX und Terminerinnerung per SMS:** keine neuen Erweiterungspunkte oder Manifestfelder; Telefonie und SMS liegen im Core. Neuer Export `leistungskalkulationsQuelle(manifest, { funktion, reihenfolge })` im Server-SDK: Kalkulationsquelle für Rechner, die Kalkulationen aus Leistungen anlegen (Reiter unter „Kalkulationen“ und Eintrag unter „Neue Kalkulation“). Funktionen eines Moduls mit `unter: 'vertrieb.kalkulationen'` (ohne eigenen Menüpunkt) erscheinen immer unter „Neue Kalkulation“, auch ohne Quelle. Die Nummer kennzeichnet den Stand der öffentlichen API (`/api/v1/telefonie/*`, `/api/v1/terminerinnerung/sms/*`). Module mit `^2.26.0` und älter laufen unverändert.
 
 **Was 2.26.0 gegenüber 2.24.0 ändert – Bauteile, Fertigungsdaten, Pläne und Aufmaß:** Modulvertrag 2.25.0 (Minor, additiv auf 2.24.0 aus 0.18.2): Bauteillisten und Fertigungsvorgaben liegen im Core. Für Module Dritter keine neuen Typen, sie nutzen die öffentliche API. Modulvertrag 2.26.0 (Minor, additiv auf 2.25.0): Erweiterungspunkt `omnikantPlan` – im Serverteil Planarten, Symbolbibliotheken und Prüfungen des Plan-Editors (`OmnikantPlanBeitrag`), im `WebModul` dieselben Angaben als nachgeladener Baustein samt `seitenfelder` (WebPlanBeitrag, WebPlanSeitenfeldProps: planId, plan, auswahl, ausfuehren, darfAendern); Typen über den neuen Einstieg `@gm/core/omnikant/plan` (`Plan`, `PlanArt`, `PlanKontext`, `PlanBefehl`, `SymbolBibliothek`), im Paket `@richtkant/modul-sdk/core/omnikant/plan`. Module mit Vertrag bis 2.24.0 laufen unverändert.
@@ -39,6 +75,9 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 (JSON-Schema veröffentlicht, Zod-Prüfung mit harten Grenzen, keine Code-Ausführung aus Daten); `kopf.modul` = Modulschlüssel, Schlüssel
 `<modul>.<produkt>`; je Produkt optional `funktion` (Funktionsschalter des Moduls, der es freischaltet) und `recht` (zusätzliches Recht neben
 `omnikant.konfigurieren`). Der Server prüft jede Definition beim Start; eine ungültige wird nicht angeboten (Protokoll), das Modul läuft weiter.
+**Texte (ab 0.19.0):** `texte.de` und `texte.en` kommen aus `texte/{de,en}/modul.<modul>.omnikant.produkt.<produkt>.json` des Moduls (Punkte im Produktnamen als `_`) und
+werden in der Definition importiert. Nur einfache Platzhalter `{name}`, keine weiteren Sprachen im Code: Die übrigen liefern die Sprachpakete. Wächter: `v0190-produkttexte`.
+Ein geänderter deutscher Text verlangt wie jede Änderung der Definition eine neue `kopf.version`.
 Definitionen sind mit dem Modul lizenziert und verschwinden mit ihm (keine Teil-Lizenzen); bestehende Revisionen bleiben lesbar (die verwendete
 Fassung liegt unveränderlich in `omnikant_definitionen`). (2) **Manifest `omnikantMaterialien`** (optional, `OmnikantMaterialBeitrag`): Materialien
 mit PBR-Werten und optionalem Referenzmodell (glTF der Medienablage mit Herkunft, Lizenz und Hüllmaßen).
@@ -135,7 +174,7 @@ Alle Typen sind im SDK exportiert. Ein Beitrag zählt nur, solange sein Modul wi
 | Punkt | Typ | Aufrufstelle im Core |
 |---|---|---|
 | `positionstypen` | `PositionstypErweiterung` | Belege: EK je Stück, Position aus Kalkulation (`positionAusQuelle` liefert ab 2.7.0 eine `ModulPosition` mit dem eigenen `typ` des Moduls), Demo-Sperre, Angebotsbetreff; optional `kostenanteileJeStueck` – Lohnanteil des EK je Stück für den Kalkulationsstreifen (Rest Material, auf den EK begrenzt); ab 2.6.0 Typ `KostenanteileJeStueck` mit optional `materialCent`, `fremdleistungCent` (Summe der Cent-Anteile = `ekJeStueck`) und `fertigungMinuten` (Fertigungszeit je Stück außerhalb des EK, bewertet vom Core mit dem internen Stundensatz); beim Speichern an der Position festgehalten. optional (2.12.0, 0.17.13, additiv) `artikelDerQuellen(db, quelleIds)` – Artikel des Produkts je Quelle mit Lieferant der Beschaffung (`null` = Lieferant des Artikels) für die Vererbung der Produktnachweise (Artikel, Lieferant, Wareneingang, Pflichtnachweise der Warengruppe); |
-| `bedarfsQuellen` | `BedarfsQuelle` | Einkauf, Bestellvorschlag, Material bestellen; 0.17.10 (Vertrag 2.9.0, optional) `bestellAnhaenge` – Anhänge der Bestellung an den Lieferanten |
+| `bedarfsQuellen` | `BedarfsQuelle` | Einkauf, Bestellvorschlag, Material bestellen; 0.17.10 (Vertrag 2.9.0, optional) `bestellAnhaenge` – Anhänge der Bestellung an den Lieferanten; 0.19.0 (Vertrag 2.28.0, optional) `nettobedarf` – Mengen am Beleg wie bei Artikelpositionen gegen Bestelltes, Entnahmen und freien Bestand rechnen – und `hinweise` im Ergebnis für Material, das der Vorschlag nicht enthält; dazu `quelle.zuschnitt` je Position (Gruppe, Maße, Anzahl) mit `zuschnittRest`: Zuschnitte sind nur durch denselben Zuschnitt gedeckt, eine Nachbestellung nennt die fehlenden Maße und, ob dafür eine Zeichnung beizulegen ist. `konfiguration` ist als Quelle des Core belegt |
 | `etikettenQuellen` | `EtikettenQuelle` | Etiketten zu Kalkulation bzw. Auftrag |
 | `aaQuellen` | `AaQuelle` | Arbeitsaufträge: Material, Maße, Schritte, Detail, Blatt, Zeichnung |
 | `insightQuellen` | `InsightQuelle` | Lieferanten-Kennzahlen |
@@ -170,7 +209,12 @@ Alle Typen sind im SDK exportiert. Ein Beitrag zählt nur, solange sein Modul wi
 | `stuecklistenQuellen` | `StuecklistenQuelle` (`quelleTyp`, optional `positionstyp`, `titel`, `recht`, `auswahl`, `teile`) | 0.17.16: Quellen der mehrstufigen Stückliste (Element → Baugruppe → Teil); |
 | `oeffnungsElemente` | `OeffnungsElementBeitrag` (`modul`, `titel`, `recht`, `oeffnungen`) | 0.17.16: Öffnungen mit Rohbaumaß für Elemente anderer Module; Holzbau liefert Öffnungen der Wandelemente |
 | `anschlussBedarfe` | `AnschlussBedarfBeitrag` (`modul`, `titel`, `recht`, `bedarfe`) | 0.17.16: elektrische Anschlüsse für das Modul Elektro; |
-| `omnikantBausteine` | `OmnikantBaustein` (`name`, `version`, `eingabe`, `ausgabe`, `rechnen`) | 0.18.0: Rechenbausteine der Engine OMNIKANT für Fachlogik, die sich nicht als Ausdruck fassen lässt; reine Funktionen, gleich im `WebModul` (vorgesehen für das Rechnen im Browser; in 0.18.0 rechnet der Server Definitionen mit Rechenbausteinen, die Oberfläche bleibt dieselbe). Produktdefinitionen und Materialien kommen über das Manifest (`omnikantProdukte`, `omnikantMaterialien`) |
+| `omnikantAuswertungen` | `OmnikantAuswertungBeitrag` (`modul`, `produkte`, optional `teile`, `blaetter`) | 0.19.0: Teile für die Stückliste und Listen mit CSV je Produkt der Engine OMNIKANT; reine Funktionen auf dem gespeicherten Ergebnis, ohne Beträge |
+| `omnikantDemo` | `OmnikantDemoBeitrag` (`produkt`, `artikel`, `konfigurationen`, `angebote`) | 0.19.0: Demodaten je Produkt der Engine OMNIKANT |
+| `omnikantBestellanhaenge` | `OmnikantBestellAnhangBeitrag` (`modul`, `produkte`, `verzeichnis`, `erzeugen`) | 0.19.1: Einzelzeichnungen und Fertigungsdateien zu den eigenen Produkten für die Bestellung der Zuschnitte. Der Core stellt die Ansicht voran, benennt die Dateien und legt sie im DMS ab; `vollstaendig: false` führt zum Hinweis vor dem Bestellen. `unterAuflagen` meldet eine Freigabe unter Auflagen: Stempel und feste Zeile auf der Zeichnung, nie Namen oder Auflagentext. Beide Methoden erhalten die bestellten `zuschnitte` und liefern nur, was dazu gehört. `verzeichnis` meldet mit `zeichnungen`, ob es Einzelzeichnungen gibt. Ohne Dateien des Moduls hängen Ansicht und Zuschnittliste (CSV) an |
+| `omnikantAbrechnung` | `OmnikantAbrechnungBeitrag` (`modul`, `laden`) | 0.19.0: Abrechnung von Platten je Artikel nach der Preisliste seines Lieferanten (`FlaechenAbrechnung`: Rechteck oder echte Fläche, Raster, Mindestfläche, Formzuschlag, Aufschlag ohne Verkaufspreis). Gilt für Preispositionen mit `platten` in der Produktdefinition; `formzuschlag` rechnet den Zuschlag dazu, `ohneBeiFormzuschlag` lässt eine Position dann entfallen. Die Vorgaben stehen im Preisstand der Revision. Ohne Beitrag zählt der Mengenausdruck `menge` |
+| `omnikantQuellen` | `OmnikantQuellenBeitrag` (`modul`, `quellen`, `regeln`) | 0.19.0: Fundstellen und Fachregeln der Produktdefinitionen für das Quellenregister |
+| `omnikantBausteine` | `OmnikantBaustein` (`name`, `version`, `eingabe`, `ausgabe`, `rechnen`) | 0.18.0: Rechenbausteine der Engine OMNIKANT für Fachlogik, die sich nicht als Ausdruck fassen lässt; reine Funktionen, gleich im `WebModul` (ab Vertrag 2.28.0 über `omnikantBausteineLaden` im Browser gerechnet; ohne diese Angabe rechnet der Server, die Oberfläche bleibt dieselbe). Produktdefinitionen und Materialien kommen über das Manifest (`omnikantProdukte`, `omnikantMaterialien`) |
 | `chatZiele` | `ChatZielBeitrag` (`art` = `<modul>.<art>`, `befehl`, `label`, `rechte`, `klasse`, `vorhanden`, optional `verborgen`, `anzeige`, `suchen`, `link`) | 0.17.21: Ziele des Moduls für `/`-Befehle und Karten im Chat. Der Core prüft je Betrachter (P1–P5): Recht (eines von `rechte`), danach `verborgen` (Zeilenrechte); `anzeige` erhält nur Ziele mit Zugriff, Beträge nur mit `preise.vk`/`preise.ek` der Sicht; ohne aktives Modul erscheint die Karte als „nicht mehr vorhanden“. `suchen` beachtet `isTest`. Core-Befehle haben Vorrang bei gleichem Namen. |
 | `datenarten` | `DatenartBeitrag` (`@gm/server/sdk`; Regel als Daten plus Rückrufe `kandidaten`, `ausfuehren`, `statistik`, optional `einzeln`, `frist`, `hinweis`) | 0.17.1: Datenarten des Moduls im Datenhaushalt (Abschnitt 3b). Angezeigt immer; ausgeführt nur bei wirksam aktivem Modul |
 
@@ -180,8 +224,8 @@ Katalogarten, Importadapter und Laufzwecke registrieren Module beim Laden über 
 
 **0.17.1:** `KatalogArtDefinition.datenuebernahme` (Typ `KatalogArtDatenuebernahme`, Angaben `DatenuebernahmeModulArt` aus `@gm/core`): Titel, Formate (`key`, `label`, `endungen`, `ki`) und Pflichtangaben je Format sowie `starten(ctx, akteur, datei, { format, felder })`. Damit startet die zentrale Datenübernahme (Administration › Datenübernahme) Läufe der Katalogart; Rechte der Katalogart (bei Formaten mit `ki` zusätzlich `ki.import`), Format und Pflichtangaben prüft der Core. Ohne Angabe verweist die Datenübernahme wie bisher auf den Einstieg des Moduls – Module sollen ihre Importe jedoch dort anmelden statt eigene Importe zu bauen. Zusätzlich optionale Haken an `laufZweckRegistrieren`: `nachAusfuehren` (Nacharbeit nach den Importläufen, idempotent) und `vorRueckgaengig` (Vorarbeit der Rücknahme mit `wiederherstellen`). Vorschlag an die Integration: Vertrag 2.6.0 (Minor).
 
-**Web: `WebModul`** (`@gm/web/sdk`): ab 0.18.0 (Vertrag 2.22.0) zusätzlich `omnikantBausteine` (dieselben Rechenbausteine wie im
-Server; in 0.18.0 rechnet der Server Definitionen mit Rechenbausteinen, das Rechnen im Browser folgt mit der Überführung in 0.20.0); `seiten` (je Routenschlüssel, nachgeladen), `admin` (je Admin-Funktion), `icons`, `slots`, `hilfe`, `changelog` (Abschnitt 10). Bausteine der Oberfläche kommen ausschließlich aus `@gm/web/sdk`, ab 0.16.13 auch die Listenbausteine `useNachladeListe`, `NachladenLeiste`, `SuchHinweis` und `useAlleSeiten`, darunter ab 0.13.1 `Tooltip` und `useTooltip` sowie `IconButton`/`Button` mit Prop `tooltip` und `ModulFehlergrenze`. Slots mit Props (`WebSlotProps`, Komponente `WebSlotKomponente<S>`; ab 0.17.2 ist `WebModul.slots` je Slot so typisiert, Beispiel unten):
+**Web: `WebModul`** (`@gm/web/sdk`): ab 0.18.0 (Vertrag 2.22.0) zusätzlich `omnikantBausteine` und ab 0.19.0 (Vertrag
+2.28.0) `omnikantBausteineLaden` (dieselben Rechenbausteine wie im Server, nachgeladen; der Browser rechnet damit selbst); `seiten` (je Routenschlüssel, nachgeladen), `admin` (je Admin-Funktion), `icons`, `slots`, `hilfe`, `changelog` (Abschnitt 10). Bausteine der Oberfläche kommen ausschließlich aus `@gm/web/sdk`, ab 0.16.13 auch die Listenbausteine `useNachladeListe`, `NachladenLeiste`, `SuchHinweis` und `useAlleSeiten`, darunter ab 0.13.1 `Tooltip` und `useTooltip` sowie `IconButton`/`Button` mit Prop `tooltip` und `ModulFehlergrenze`. Slots mit Props (`WebSlotProps`, Komponente `WebSlotKomponente<S>`; ab 0.17.2 ist `WebModul.slots` je Slot so typisiert, Beispiel unten):
 
 **Eingaben und Gerätespeicher:** `@gm/web/sdk` exportiert `useServerEntwurf` (Formularentwurf zu einem Serverstand; ein Hintergrund-Refetch überschreibt keine Eingaben, Option `schluessel` für Dialoge, `jeFeld` für Sammlungen), `useBeimOeffnen` (Abbild beim Öffnen eines Dialogs), `EntwurfKonfliktHinweis` sowie `lokalerSpeicher`/`sitzungsSpeicher` (Gerätespeicher; jeder Schlüssel muss mit Zweck und Personenbezug registriert sein, personenbezogene Einträge werden beim Abmelden und beim Wechsel der Person geleert).
 

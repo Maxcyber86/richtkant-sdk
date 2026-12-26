@@ -142,6 +142,7 @@ export interface WebModul {
      * bleiben zuweisbar (Funktionskomponenten über die Props des Slots, Klassenkomponenten über die zweite Alternative).
      */
     omnikantBausteine?: OmnikantBaustein[];
+    omnikantBausteineLaden?: () => Promise<readonly OmnikantBaustein[]>;
     omnikantPlan?: () => Promise<WebPlanBeitrag>;
     slots?: {
         [S in WebSlot]?: Record<string, WebSlotKomponente<S> | ComponentClass<Record<string, unknown>>>;

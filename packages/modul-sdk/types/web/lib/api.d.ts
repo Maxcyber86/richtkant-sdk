@@ -6,7 +6,9 @@ export declare const api: {
         idempotenz?: string;
         keepalive?: boolean;
     }) => Promise<T>;
-    put: <T>(path: string, body: unknown) => Promise<T>;
+    put: <T>(path: string, body: unknown, optionen?: {
+        stand?: string;
+    }) => Promise<T>;
     patch: <T>(path: string, body: unknown) => Promise<T>;
     del: <T>(path: string) => Promise<T>;
 };

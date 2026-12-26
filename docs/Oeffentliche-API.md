@@ -1,10 +1,10 @@
 # Öffentliche API (Instanz-API /api/v1)
 
-Richtkant ERP 0.18.6 · Modulvertrag 2.27.0 · Stand 2026-12-24
+Richtkant ERP 0.19.0 · Modulvertrag 2.28.0 · Stand 2026-12-24
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Die maschinenlesbare Beschreibung aller über einen API-Zugang erreichbaren Endpunkte liegt in
-[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.18.6 ohne Module; Endpunkte, die über
+[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.19.0 ohne Module; Endpunkte, die über
 die API immer gesperrt sind, sind dort nicht enthalten). Jede Instanz liefert ihre eigene, vollständige Beschreibung unter
 `GET /api/v1/openapi.json`, einschließlich der Endpunkte ihrer installierten Module.
 
@@ -320,6 +320,8 @@ Eine Engine für alle Produktkonfigurationen und Planer (Architektur Abschnitt 4
 | `POST …/revisionen/{rev}/freigabe-zurueckziehen` | `{ grund }` (nicht mehr, sobald angeboten bzw. beauftragt) | `omnikant.freigeben` |
 | `POST …/revisionen/{rev}/in-angebot` | Position mit Belegbild ins Angebot (Entwurf) `{ angebotId, ersetzePosition?: pos \| true, bildDrucken?, portal3d?, alterStand? }` → `{ angebotId, pos, positionId, ersetzt, bild }`; `portal3d` (im Kundenportal mit 3D/AR zeigen) zusätzlich mit `omnikant.portal`; `alterStand` siehe Abschnitt 3b | `omnikant.konfigurieren` + `belege.schreiben` + „Verkaufspreise sehen“ |
 | `GET …/revisionen/{rev}/dateien/{art}` | `belegbild.svg`, `glb` (`model/gltf-binary`), `usdz` (`model/vnd.usdz+zip`), `raster` (Bild der 3D-Ansicht, PNG/WebP), `stueckliste.csv` (nur mit „Einkaufspreise sehen“), `export.json`; Modelle und Bilder nur aus kundensichtbaren Bauteilen, in der Kundenansicht zugelassen; `zeichnung.pdf` folgt (bis dahin `404 OMNIKANT_DATEI_NICHT_VERFUEGBAR`) | `omnikant.lesen` |
+| `GET …/revisionen/{rev}/auswertungen` (ab 0.19.0) | Listen und Teile der Revision `{ nummer, revision, quelleId, stueckliste, blaetter: [{ schluessel, titel, spalten, zeilen (höchstens 200), zeilenGesamt, summe?, hinweise? }] }`; Stückliste anlegen mit `POST /stuecklisten/aus-quelle` `{ quelleTyp: "konfiguration", id: quelleId, menge }`; nicht in der Kundenansicht | `omnikant.lesen` + (`kalkulation.ausfuehren` oder „Einkaufspreise sehen“) |
+| `GET …/revisionen/{rev}/auswertungen/{blatt}` (ab 0.19.0) | dieselbe Liste vollständig als CSV (UTF-8 mit BOM, Semikolon) | wie oben |
 | `POST …/revisionen/{rev}/ar` (ab AP-10) | kurzlebige Abrufe für AR ohne Cookie `{ titel, hinweis, qr, glb: { pfad, bytes, ablauf }, usdz: {…}, safari: { pfad, ablauf } }`; Pfade unter `/api/v1/portal/m/…` (15 Minuten, an Revision und Art gebunden) | `omnikant.lesen` |
 | `POST …/revisionen/{rev}/rasterbild` (ab AP-10) | Bild der 3D-Ansicht hochladen (multipart, eine Datei, PNG/WebP über die Dateisignatur, ≤ 2 MB, ≤ 4 096 px, Virenprüfung; ersetzt ein früheres) → `201 { art, mime, bytes, breite, hoehe, sha256 }` | `omnikant.konfigurieren` |
 | `POST …/revisionen/{rev}/portal` (ab AP-10) | Positionen dieser Revision in Angeboten und Aufträgen im Kundenportal mit 3D/AR zeigen bzw. zurückziehen `{ zeigen, belegId? }` → `{ zeigen, positionen: [{ belegId, nummer, pos }] }`; `404` ohne passende Position | `omnikant.portal` |

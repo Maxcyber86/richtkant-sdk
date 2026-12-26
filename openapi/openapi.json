@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.18.6",
+    "version": "0.19.0",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT."
   },
   "components": {
@@ -30971,6 +30971,7 @@
         "tags": [
           "Kunden"
         ],
+        "description": "Optionaler Kopf `X-Richtkant-Stand`: Stand aus der Leseantwort, auf dem die Änderung beruht. Wurde der Datensatz inzwischen geändert, antwortet der Server mit 409 `STAND_GEAENDERT` (Felder `stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung.",
         "requestBody": {
           "required": true,
           "content": {
@@ -35552,6 +35553,7 @@
         "tags": [
           "Belege"
         ],
+        "description": "Optionaler Kopf `X-Richtkant-Stand`: Stand aus der Leseantwort, auf dem die Änderung beruht. Wurde der Datensatz inzwischen geändert, antwortet der Server mit 409 `STAND_GEAENDERT` (Felder `stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung.",
         "requestBody": {
           "required": true,
           "content": {
@@ -36986,6 +36988,151 @@
         "operationId": "getDocumentsByIdPositionenByPidBild"
       }
     },
+    "/api/v1/documents/{id}/positionen/{pid}/varianten": {
+      "put": {
+        "tags": [
+          "Belege"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "varianten": {
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "typ": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]{1,39}$"
+                        },
+                        "quelleId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "titel": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "empfohlen": {
+                          "default": false,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "typ",
+                        "quelleId",
+                        "titel"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "varianten"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "pid",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putDocumentsByIdPositionenByPidVarianten"
+      }
+    },
+    "/api/v1/documents/{id}/positionen/{pid}/varianten/{vid}/waehlen": {
+      "post": {
+        "tags": [
+          "Belege"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "nullable": true,
+                "type": "object",
+                "properties": {
+                  "ohneNeueFassung": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "pid",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "vid",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postDocumentsByIdPositionenByPidVariantenByVidWaehlen"
+      }
+    },
     "/api/v1/documents/{id}/prognose": {
       "put": {
         "tags": [
@@ -37383,6 +37530,88 @@
           }
         },
         "operationId": "getDocumentsByIdUnterschriftenByUidNachweis"
+      }
+    },
+    "/api/v1/documents/{id}/varianten/{vid}/bild": {
+      "get": {
+        "tags": [
+          "Belege"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": "vorschau",
+              "type": "string",
+              "enum": [
+                "vorschau",
+                "liste",
+                "detail",
+                "druck",
+                "voll"
+              ]
+            },
+            "in": "query",
+            "name": "groesse",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "raster",
+              "type": "string",
+              "enum": [
+                "webp",
+                "raster"
+              ]
+            },
+            "in": "query",
+            "name": "format",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "in": "query",
+            "name": "v",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "in": "query",
+            "name": "m",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "vid",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getDocumentsByIdVariantenByVidBild"
       }
     },
     "/api/v1/documents/{id}/versendet": {
@@ -52965,6 +53194,60 @@
         "operationId": "postKommunikationPostfachAbrufen"
       }
     },
+    "/api/v1/kommunikation/sms-abbestellung": {
+      "put": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kundeId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "lieferantId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "nummer": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 40
+                  },
+                  "abbestellt": {
+                    "type": "boolean"
+                  },
+                  "gesehen": {
+                    "type": "string",
+                    "enum": [
+                      "abbestellt",
+                      "pruefen"
+                    ]
+                  }
+                },
+                "required": [
+                  "nummer",
+                  "abbestellt"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putKommunikationSmsAbbestellung"
+      }
+    },
     "/api/v1/kommunikation/versandwege": {
       "get": {
         "tags": [
@@ -53001,6 +53284,124 @@
           }
         },
         "operationId": "getKommunikationById"
+      }
+    },
+    "/api/v1/kommunikation/{id}/sms": {
+      "get": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getKommunikationByIdSms"
+      },
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 700
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postKommunikationByIdSms"
+      }
+    },
+    "/api/v1/kommunikation/{id}/sms-abbestellung": {
+      "put": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "abbestellt": {
+                    "type": "boolean"
+                  },
+                  "gesehen": {
+                    "type": "string",
+                    "enum": [
+                      "abbestellt",
+                      "pruefen"
+                    ]
+                  }
+                },
+                "required": [
+                  "abbestellt"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putKommunikationByIdSmsAbbestellung"
       }
     },
     "/api/v1/konfigurationen": {
@@ -53408,6 +53809,85 @@
         "operationId": "postKonfigurationenByIdRevisionenByRevAr"
       }
     },
+    "/api/v1/konfigurationen/{id}/revisionen/{rev}/auswertungen": {
+      "get": {
+        "tags": [
+          "OMNIKANT"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            "in": "path",
+            "name": "rev",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getKonfigurationenByIdRevisionenByRevAuswertungen"
+      }
+    },
+    "/api/v1/konfigurationen/{id}/revisionen/{rev}/auswertungen/{blatt}": {
+      "get": {
+        "tags": [
+          "OMNIKANT"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            "in": "path",
+            "name": "rev",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,39}$"
+            },
+            "in": "path",
+            "name": "blatt",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getKonfigurationenByIdRevisionenByRevAuswertungenByBlatt"
+      }
+    },
     "/api/v1/konfigurationen/{id}/revisionen/{rev}/dateien/{art}": {
       "get": {
         "tags": [
@@ -53791,6 +54271,41 @@
                   },
                   "portal3d": {
                     "type": "boolean"
+                  },
+                  "varianten": {
+                    "minItems": 2,
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "konfigurationId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "revision": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1000000
+                        },
+                        "titel": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "empfohlen": {
+                          "default": false,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "konfigurationId",
+                        "revision",
+                        "titel"
+                      ],
+                      "additionalProperties": false
+                    }
                   },
                   "alterStand": {
                     "type": "boolean"
@@ -65208,6 +65723,9 @@
                         }
                       ]
                     }
+                  },
+                  "demo": {
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -65249,6 +65767,18 @@
           {
             "schema": {
               "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "in": "query",
+            "name": "demo",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
               "pattern": "^[a-z][a-z0-9_.]{2,63}$"
             },
             "in": "path",
@@ -65262,6 +65792,39 @@
           }
         },
         "operationId": "getOmnikantProdukteBySchluessel"
+      }
+    },
+    "/api/v1/omnikant/produkte/{schluessel}/bild.svg": {
+      "get": {
+        "tags": [
+          "OMNIKANT"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "in": "query",
+            "name": "v",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.]{2,63}$"
+            },
+            "in": "path",
+            "name": "schluessel",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getOmnikantProdukteBySchluesselBildSvg"
       }
     },
     "/api/v1/peppol/einstellungen": {
@@ -71584,6 +72147,79 @@
           }
         },
         "operationId": "postPostfachByIdKeinJunk"
+      }
+    },
+    "/api/v1/postfach/{id}/sms-abbestellung": {
+      "get": {
+        "tags": [
+          "Postfach"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getPostfachByIdSmsAbbestellung"
+      },
+      "put": {
+        "tags": [
+          "Postfach"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "abbestellt": {
+                    "type": "boolean"
+                  },
+                  "gesehen": {
+                    "type": "string",
+                    "enum": [
+                      "abbestellt",
+                      "pruefen"
+                    ]
+                  }
+                },
+                "required": [
+                  "abbestellt"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putPostfachByIdSmsAbbestellung"
       }
     },
     "/api/v1/postfach/{id}/unbekannt": {
@@ -79803,6 +80439,7 @@
         "tags": [
           "Einstellungen"
         ],
+        "description": "Optionaler Kopf `X-Richtkant-Stand`: Stand aus der Leseantwort, auf dem die Änderung beruht. Wurde der Datensatz inzwischen geändert, antwortet der Server mit 409 `STAND_GEAENDERT` (Felder `stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung.",
         "requestBody": {
           "required": true,
           "content": {

@@ -1577,6 +1577,20 @@ export declare const FUNKTIONEN: readonly [{
     readonly admin: "Integration";
     readonly rang: 33.7;
 }, {
+    readonly key: "administration.sms";
+    readonly modul: "administration";
+    readonly label: string;
+    readonly ziel: {
+        query?: Record<string, string> | undefined;
+        route: "admin";
+        params: {
+            bereich: string;
+        };
+    };
+    readonly permissions: ["einstellungen.verwalten"];
+    readonly admin: "Integration";
+    readonly rang: 33.8;
+}, {
     readonly key: "administration.api_zugaenge";
     readonly modul: "administration";
     readonly label: string;

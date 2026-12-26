@@ -5,6 +5,13 @@ export interface Bedarf {
         quelle: string;
         text: string;
     }[];
+    /** 0.19.0: Material, das der Vorschlag nicht enthält (Hinweis, sperrt nicht) */
+    hinweise?: {
+        quelle: string;
+        text: string;
+    }[];
+    /** 0.19.0: Zuschnitte, deren Deckung der Betrieb prüfen muss (Hinweis, sperrt nicht) */
+    zuschnittPruefen?: string[];
     isTest: boolean;
     /** Vorschlag für Projekt und Auftrag (aus der Quelle) */
     auftragId: string | null;

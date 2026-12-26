@@ -68,6 +68,7 @@ export interface Phone {
 export interface Customer {
     eigeneFelder?: Record<string, unknown>;
     id: string;
+    smsSperren?: import("../../core/sms.js").SmsKontaktSperre[];
     kundennummer: string;
     name: string;
     typ: 'firma' | 'privat';
@@ -115,6 +116,8 @@ export interface Customer {
     telefone: Phone[];
     isTest: boolean;
     betreuerId?: string | null;
+    /** 0.19.0: Stand für den Abgleich beim Speichern */
+    updatedAt?: string;
     betreuerName?: string | null;
     betreuerAktiv?: boolean | null;
     /** Rabattgruppe für Kundenpreise */
@@ -143,6 +146,7 @@ export interface Customer {
 export interface Supplier {
     eigeneFelder?: Record<string, unknown>;
     id: string;
+    smsSperren?: import("../../core/sms.js").SmsKontaktSperre[];
     lieferantennummer: string;
     name: string;
     kundennummerBeiLieferant: string | null;

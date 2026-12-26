@@ -1,6 +1,9 @@
+import type { AuswertungKontext, OmnikantAuswertungBeitrag } from '../core/omnikant/auswertung.js';
 import type { Befund } from '../core/omnikant/regeln.js';
+import type { FlaechenAbrechnung } from '../core/omnikant/flaechenabrechnung.js';
 import type { OmnikantBaustein } from '../core/omnikant/bausteine.js';
 import type { Plan, PlanArt, PlanKontext, SymbolBibliothek } from '../core/omnikant/plan/modell.js';
+import type { BedarfsPosition, BedarfsZuschnittTeil } from '../core/einkauf.js';
 import type { ModulFeldregisterBeitrag } from '../core/feldregister/typen.js';
 import type { BelegZeichnung } from '../core/belegbilder.js';
 import type { FreigabeRegelZustand } from '../core/vieraugen.js';
@@ -8,6 +11,7 @@ import type { FuellungsRechner } from '../core/modulsystem/fuellung.js';
 import type { KiGlossarEintrag } from '../core/ki-glossar.js';
 import type { KostenanteileJeStueck } from '../core/kalkulationsstreifen.js';
 import type { PositionInput } from '../core/schemas2.js';
+import type { VariantenMerkmal } from '../core/belegvarianten.js';
 import type { MerkmalDefinition, ObjektArtDefinition } from '../core/objekte.js';
 import type { TeilEingabe } from '../core/stueckliste.js';
 import type { FachRegel, Lastannahme, QuelleEintrag, VorbemessungErgebnis } from '../core/vorbemessung.js';
@@ -59,6 +63,11 @@ export interface PositionstypErweiterung {
         artikelId: string;
         lieferantId: string | null;
     }[]>>;
+    varianteAusQuelle?(db: DbOrTx, id: string): Promise<{
+        anbietbar: boolean;
+        grund: string | null;
+        merkmale: VariantenMerkmal[];
+    }>;
 }
 /**
  * Anfrage an `bestellAnhaenge` bzw. `bestellAnhangVerzeichnis`. 0.17.10: `revisionen` – je Quelle die bestellte Revision (aus der
@@ -83,9 +92,20 @@ export interface BedarfsQuelle {
         pos: number;
         quelleId: string;
         menge: number;
-    }, wahl: Record<string, string>): Promise<Pick<Bedarf, 'positionen' | 'technischeFehler'> | null>;
+    }, wahl: Record<string, string>): Promise<Pick<Bedarf, 'positionen' | 'technischeFehler' | 'hinweise'> | null>;
     /** Hinweis, wenn die Quelle einer Belegposition fehlt */
     fehltText: string;
+    /**
+     * 0.19.0 (Vertrag 2.28.0, optional): Mengen dieser Quelle am Beleg als Netto-Bedarf rechnen wie bei Artikelpositionen (bereits bestellt,
+     * Entnahmen für den Auftrag, freier Bestand). Voraussetzung: `menge` steht in der Lagereinheit des Artikels. Ohne Angabe gilt der volle Bedarf.
+     */
+    nettobedarf?: boolean;
+    /**
+     * 0.19.0 (Vertrag 2.28.0, optional; nötig, wenn Positionen `quelle.zuschnitt` tragen): Angaben der Position, wenn ein Teil schon bestellt ist und
+     * nur `teile` nachbestellt werden: Ausführungstext und, ob dafür eine Zeichnung beizulegen ist (kann bei einem Teil nötig sein, obwohl die
+     * ganze Position vollständig beschrieben ist, z. B. gleiche Maße mit verschiedenen Bohrungen).
+     */
+    zuschnittRest?(ctx: Ctx, p: BedarfsPosition, teile: readonly BedarfsZuschnittTeil[]): Promise<Pick<BedarfsPosition, 'spezifikation' | 'zeichnungBeilegen'>>;
     bestellAnhaenge?(db: DbOrTx, a: BestellAnhangAnfrage): Promise<BestellAnhang[]>;
     /**
      * 0.17.10 (Vertrag 2.9.0, optional; unabhängige Prüfung B7): Verzeichnis der Anhänge ohne sie zu erzeugen (Name, Art, Quelle) in
@@ -336,6 +356,41 @@ export interface DemoBeitrag {
     nachBaustein?(baustein: string, k: DemoKontext): Promise<void>;
     /** Wissensbereich mit Artikeln und Fragen für den Core-Baustein „wissen“ (dessen Regeln für Anlage und Kennzeichen) */
     wissen?(): DemoWissenBeitrag;
+}
+/** Artikel zu einem Platzhalter einer Produktdefinition (Artikelnummer = Platzhalter in Großbuchstaben; Preise erfunden) */
+export interface OmnikantDemoArtikel {
+    platzhalter: string;
+    bezeichnung: string;
+    kategorie: 'material' | 'zubehoer' | 'beschlag' | 'dienstleistung';
+    einheit: string;
+    ekCent: number | null;
+    /** Verkaufspreis je Einheit; ohne Angabe rechnet die Definition Einkauf + Aufschlag */
+    vkCent: number | null;
+    /** Name eines Demo-Lieferanten; fehlt er in der Instanz, bleibt der Artikel ohne Lieferanten */
+    lieferant: string | null;
+}
+export interface OmnikantDemoBeitrag {
+    /** Schlüssel des Produkts (`<modul>.<name>`) */
+    produkt: string;
+    artikel: readonly OmnikantDemoArtikel[];
+    konfigurationen: readonly {
+        /** beginnt mit „DEMO-“ und ist im Beitrag eindeutig */
+        bezeichnung: string;
+        parameter: Record<string, number | boolean | string>;
+        /** Konfigurationen mit gleicher Gruppe stehen in einer Vergleichsgruppe */
+        gruppe?: string | undefined;
+        /** Titel als wählbare Variante im Angebot der Gruppe */
+        variante?: string | undefined;
+        empfohlen?: boolean | undefined;
+        /** Revision 1 regulär freigeben (Geschäftsführung der Demowelt bestätigt die offenen Prüfungen); nur ohne Fehler möglich */
+        freigeben?: boolean | undefined;
+    }[];
+    /** Angebote mit einer Position je Gruppe; ihre Konfigurationen werden als wählbare Varianten angeboten (mit 3D im Kundenportal) */
+    angebote?: readonly {
+        gruppe: string;
+        betreff: string;
+        status: 'entwurf' | 'versendet';
+    }[] | undefined;
 }
 /** Inhalte eines Moduls für den Demo-Baustein „wissen“ (Personen als Benutzernamen der Demo-Zugänge) */
 export interface DemoWissenBeitrag {
@@ -630,6 +685,46 @@ export interface BestellAnhang {
     inhalt: Buffer;
     /** Quelle (Protokoll, Anzeige) */
     quelleId: string;
+}
+/** Bestellter Zuschnitt: Maße in mm (Länge, Breite, Dicke; Stangen nur Länge) und Stückzahl über alle Elemente; `null`, wenn die Position von Hand geändert wurde */
+export interface BestellterZuschnittTeil {
+    masse: number[];
+    n: number | null;
+}
+export interface OmnikantBestellAnhangBeitrag {
+    modul: string;
+    /** Schlüssel der eigenen Produkte (`<modul>.<produkt>`) */
+    produkte: readonly string[];
+    /**
+     * Dateien ohne Inhalt (gleiche Namen und Reihenfolge wie `erzeugen`). `vollstaendig: false`: die Fertigung braucht weitere Angaben, die
+     * das Modul nicht kennt; der Core weist dann vor dem Bestellen und in der Bestellung darauf hin. Beide Methoden liefern nur, was zu den
+     * bestellten `zuschnitte` gehört (Nachbestellung: ein Teil der Scheiben). `zeichnungen`: ob `erzeugen` mindestens eine Zeichnung liefert.
+     */
+    verzeichnis(db: DbOrTx, k: AuswertungKontext, zuschnitte: readonly BestellterZuschnittTeil[]): Promise<{
+        dateien: {
+            name: string;
+            mime: string;
+        }[];
+        zeichnungen: boolean;
+        vollstaendig: boolean;
+    }>;
+    erzeugen(db: DbOrTx, k: AuswertungKontext, a: {
+        lieferantId: string;
+        nummer: string;
+        revision: number;
+        material: string;
+        freigegeben: boolean;
+        unterAuflagen: boolean;
+        erstellt: Date;
+        zuschnitte: readonly BestellterZuschnittTeil[];
+    }): Promise<{
+        zeichnungen: Buffer[];
+        dateien: {
+            name: string;
+            mime: string;
+            inhalt: Buffer;
+        }[];
+    }>;
 }
 export interface ChecklistenVorlageBeitrag {
     schluessel: string;
@@ -933,6 +1028,11 @@ export interface VorbemessungArtBeitrag {
     regeln: readonly FachRegel[];
     rechnen(eingaben: unknown, lastannahmen: readonly Lastannahme[]): VorbemessungErgebnis;
 }
+export interface OmnikantQuellenBeitrag {
+    modul: string;
+    quellen: readonly QuelleEintrag[];
+    regeln: readonly FachRegel[];
+}
 export interface ZulaessigkeitBereichBeitrag {
     modul: string;
     /** `<modul>.<bereich>` */
@@ -1016,8 +1116,17 @@ export interface OmnikantPlanBeitrag {
     planarten?: () => PlanArt[];
     pruefen?: (plan: Plan, kontext: PlanKontext) => Befund[];
 }
+export interface OmnikantAbrechnungBeitrag {
+    modul: string;
+    laden(db: DbOrTx, artikelIds: readonly string[]): Promise<ReadonlyMap<string, FlaechenAbrechnung>>;
+}
 export interface ErweiterungsSatz {
     omnikantBausteine?: OmnikantBaustein[];
+    omnikantDemo?: OmnikantDemoBeitrag[];
+    omnikantAuswertungen?: OmnikantAuswertungBeitrag[];
+    omnikantBestellanhaenge?: OmnikantBestellAnhangBeitrag[];
+    omnikantAbrechnung?: OmnikantAbrechnungBeitrag[];
+    omnikantQuellen?: OmnikantQuellenBeitrag[];
     omnikantPlan?: OmnikantPlanBeitrag[];
     chatZiele?: ChatZielBeitrag[];
     vorbemessungArten?: VorbemessungArtBeitrag[];
