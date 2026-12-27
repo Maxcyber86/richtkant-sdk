@@ -162,6 +162,11 @@ export declare function AbfrageFehler({ fehler, erneut, titel }: {
     erneut?: () => void;
     titel?: string;
 }): import("react").JSX.Element;
+/** Seitentitel nur für Vorleseprogramme, wo der sichtbare Kopf am Telefon dem nächsten Schritt Platz macht */
+export declare const TitelNurVorgelesen: ({ children, className }: {
+    children: ReactNode;
+    className?: string;
+}) => import("react").JSX.Element;
 export declare function PageHeader({ title, funktion, description, actions, hilfe, kompaktMobil }: {
     title?: string;
     funktion?: AnyFunktionKey;
@@ -260,6 +265,8 @@ export interface ToastAktion {
     onEnde?: () => void;
 }
 export declare const useToast: () => (tone: Toast["tone"], text: string, aktion?: ToastAktion) => void;
+/** Schließt alle Meldungen, sobald `kundeSieht` gilt: Sie liegen über jedem Dialog und sind für das Team geschrieben, nicht für den Kunden */
+export declare function useMeldungenRaeumen(kundeSieht: boolean): void;
 /**
  * Seitlich rollender Bereich mit Schatten an den Rändern, hinter denen noch Inhalt liegt (styles.css, `.rk-rollrand`). Beim Rollen wird
  * nur gelesen; geschrieben wird allein beim Erreichen oder Verlassen eines Rands, ohne neues Zeichnen durch React.

@@ -13,6 +13,8 @@ export declare const ROUTES: {
     readonly beleg: "/belege/:id";
     readonly kalkulationen: "/kalkulationen";
     readonly einsaetze: "/einsaetze";
+    /** PE-8: Leseansicht des Einsatzes; Bearbeiten über `einsaetze` mit `einsatz=<id>` */
+    readonly einsatz: "/einsaetze/:id";
     readonly meineEinsaetze: "/meine-einsaetze";
     readonly reklamationen: "/reklamationen";
     readonly reklamation: "/reklamationen/:id";
@@ -784,6 +786,7 @@ export declare const FUNKTIONEN: readonly [{
 }, {
     readonly key: "projekte.offline";
     readonly modul: "projekte";
+    readonly menueBereich: "montage";
     readonly label: string;
 }, {
     readonly key: "finanzen.rechnungen";
@@ -2540,9 +2543,10 @@ export declare const ENTITAETEN: {
     };
     readonly einsatz: {
         readonly label: string;
-        readonly route: "einsaetze";
+        readonly route: "einsatz";
         readonly funktion: "projekte.einsatzplanung";
         readonly pfad: (id: string, q?: Query) => string;
+        readonly zugriff: ["einsaetze.eigene"];
     };
     readonly reklamation: {
         readonly label: string;

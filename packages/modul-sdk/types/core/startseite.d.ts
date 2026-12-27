@@ -1,5 +1,5 @@
 /** Abschnitte in der Reihenfolge des Standards */
-export declare const START_ABSCHNITTE: readonly ["aufgaben", "heute", "schnellaktionen", "dashboard", "kennzahlen", "umsatz", "angebote"];
+export declare const START_ABSCHNITTE: readonly ["stempeln", "aufgaben", "heute", "schnellaktionen", "dashboard", "kennzahlen", "umsatz", "angebote"];
 export type StartAbschnitt = (typeof START_ABSCHNITTE)[number];
 /** Kennzahlen in der Reihenfolge des Standards */
 export declare const START_KENNZAHLEN: readonly ["angebote", "rechnungen", "ueberfaellig", "interessenten", "reklamationen", "arbeitsauftraege", "fertigung", "geplant"];

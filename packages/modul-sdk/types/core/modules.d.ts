@@ -64,6 +64,7 @@ declare const NOTIFICATION_TYPES_CORE: {
     readonly einsatz_rueckmeldung: string;
     readonly einsatz_teilleistung: string;
     readonly einsatz_ausfall: string;
+    readonly einsatz_problem: string;
     readonly wiedervorlage_faellig: string;
     readonly auftrag_storniert: string;
     readonly schadenfall_versicherung: string;

@@ -1,4 +1,4 @@
-type Wert = string | number | boolean | null;
+import { type Wert } from '../components/objekte/merkmalfelder';
 interface ObjektZeile {
     id: string;
     nummer: string;

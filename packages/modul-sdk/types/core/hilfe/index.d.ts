@@ -588,6 +588,8 @@ export declare const HILFE: {
     readonly "projekte.meine_einsaetze.restarbeiten": HilfeThema;
     readonly "projekte.meine_einsaetze.material": HilfeThema;
     readonly "projekte.meine_einsaetze.anlagen": HilfeThema;
+    readonly "projekte.meine_einsaetze.problem": HilfeThema;
+    readonly "projekte.meine_einsaetze.ladeliste": HilfeThema;
     readonly "projekte.meine_einsaetze.unterschrift": HilfeThema;
     readonly "projekte.reklamationen": HilfeThema;
     readonly "projekte.reklamationen.erfassen": HilfeThema;

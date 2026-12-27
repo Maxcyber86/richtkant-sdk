@@ -43,6 +43,7 @@ export declare const SPERRKLASSEN: {
     readonly vorgabezeiten: 81912;
     /** Druckvorgabe speichern (Schlüssel = Ebene, Bezug und Zweck) */
     readonly druckvorgabe: 81913;
+    readonly anwesenheit: 81914;
     readonly smsEingang: 81853;
 };
 export type Sperrklasse = keyof typeof SPERRKLASSEN;
