@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.19.14",
+    "version": "0.19.15",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT. Gleichzeitige Änderungen: Beim Speichern von Belegen, Kunden, Artikeln, Lieferanten, Einkauf, Projekten, Personal und Einstellungen kann der Kopf `X-Richtkant-Stand` den gelesenen Stand nennen (`updatedAt` des Datensatzes, bei Firmendaten `stand`, sonst der Wert desselben Kopfs der Leseantwort). Ist er überholt, antwortet der Server mit 409 STAND_GEAENDERT (`stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung."
   },
   "components": {
@@ -3120,6 +3120,18 @@
               ]
             },
             "in": "query",
+            "name": "ohneZuteilung",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "in": "query",
             "name": "demo",
             "required": false
           },
@@ -3525,6 +3537,31 @@
                       "type": "string",
                       "format": "uuid",
                       "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "zuteilung": {
+                    "type": "object",
+                    "properties": {
+                      "mitarbeiterIds": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      },
+                      "maschineId": {
+                        "nullable": true,
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "arbeitsplatz": {
+                        "nullable": true,
+                        "type": "string",
+                        "maxLength": 100
+                      }
                     }
                   }
                 },
@@ -4174,6 +4211,31 @@
         "operationId": "postArbeitsauftraegeByIdAnhaengeByDmsIdEntfernen"
       }
     },
+    "/api/v1/arbeitsauftraege/{id}/bereitschaft": {
+      "get": {
+        "tags": [
+          "Arbeitsaufträge"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getArbeitsauftraegeByIdBereitschaft"
+      }
+    },
     "/api/v1/arbeitsauftraege/{id}/blatt": {
       "get": {
         "tags": [
@@ -4600,6 +4662,31 @@
           }
         },
         "operationId": "postArbeitsauftraegeByIdSchritteBySchrittId"
+      }
+    },
+    "/api/v1/arbeitsauftraege/{id}/uebernehmen": {
+      "post": {
+        "tags": [
+          "Arbeitsaufträge"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postArbeitsauftraegeByIdUebernehmen"
       }
     },
     "/api/v1/arbeitsauftraege/{id}/wieder-oeffnen": {
@@ -10604,7 +10691,7 @@
         "tags": [
           "Belege"
         ],
-        "description": "Fertigung anstoßen. Ohne `positionen` für alle Positionen nach den Schaltern `arbeitsauftraege` und `fertigungsauftraege`. Seit 0.17.0 (BL-062) mit `positionen` je Position: `manuell` legt einen Arbeitsauftrag an, `maschine` zusätzlich einen Fertigungsauftrag (CNC-Programm), mit dem der Arbeitsauftrag verknüpft wird; die Schalter gelten dann nicht, nicht genannte Positionen bleiben unberührt.",
+        "description": "Fertigung anstoßen. Ohne `positionen` für alle Positionen nach den Schaltern `arbeitsauftraege` und `fertigungsauftraege`. Seit 0.17.0 (BL-062) mit `positionen` je Position: `manuell` legt einen Arbeitsauftrag an, `maschine` zusätzlich einen Fertigungsauftrag (CNC-Programm), mit dem der Arbeitsauftrag verknüpft wird; die Schalter gelten dann nicht, nicht genannte Positionen bleiben unberührt. `zuteilung` weist die neuen Arbeitsaufträge Personen, einer Maschine oder einem Arbeitsplatz zu; ohne Zuteilung gilt die Einstellung des Betriebs (Vorrat der Werkstatt, Aufgabe der Planung oder Pflicht).",
         "requestBody": {
           "required": true,
           "content": {
@@ -10644,6 +10731,31 @@
                         "positionId",
                         "weg"
                       ]
+                    }
+                  },
+                  "zuteilung": {
+                    "type": "object",
+                    "properties": {
+                      "mitarbeiterIds": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      },
+                      "maschineId": {
+                        "nullable": true,
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "arbeitsplatz": {
+                        "nullable": true,
+                        "type": "string",
+                        "maxLength": 100
+                      }
                     }
                   }
                 }
@@ -35414,6 +35526,27 @@
           },
           {
             "schema": {
+              "type": "string",
+              "enum": [
+                "angebotOhneAuftrag",
+                "auftragOhneFertigung",
+                "auftragOhneMaterial",
+                "auftragOhneTermin",
+                "einsatzOhneRueckmeldung",
+                "lieferungOffen",
+                "abnahmeOffen",
+                "rechnungStellen",
+                "auftragAbschliessen",
+                "rechnungFestschreiben",
+                "rechnungVersenden"
+              ]
+            },
+            "in": "query",
+            "name": "uebergabe",
+            "required": false
+          },
+          {
+            "schema": {
               "anyOf": [
                 {
                   "type": "string",
@@ -40883,6 +41016,11 @@
                   "trotzKonflikt": {
                     "type": "boolean"
                   },
+                  "planungBegruendung": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 500
+                  },
                   "teamId": {
                     "nullable": true,
                     "type": "string",
@@ -41629,6 +41767,11 @@
                   "trotzKonflikt": {
                     "default": false,
                     "type": "boolean"
+                  },
+                  "planungBegruendung": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 500
                   }
                 },
                 "required": [
@@ -41748,6 +41891,31 @@
           }
         },
         "operationId": "postEinsaetzeAusfallByIdZuruecknehmen"
+      }
+    },
+    "/api/v1/einsaetze/bereitschaft": {
+      "get": {
+        "tags": [
+          "Einsatzplanung"
+        ],
+        "description": "Material- und Fertigungsstand je Einsatz (höchstens 30 Kennungen, durch Komma getrennt); nur kommende Ausführungstermine mit Auftrag oder Projekt.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 1200
+            },
+            "in": "query",
+            "name": "ids",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getEinsaetzeBereitschaft"
       }
     },
     "/api/v1/einsaetze/einplanbarkeit": {
@@ -42458,6 +42626,11 @@
                   },
                   "trotzKonflikt": {
                     "type": "boolean"
+                  },
+                  "planungBegruendung": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 500
                   },
                   "teamId": {
                     "nullable": true,
@@ -43356,6 +43529,106 @@
           }
         },
         "operationId": "postEinsaetzeByIdKalenderByUserId"
+      }
+    },
+    "/api/v1/einsaetze/{id}/kundennachricht": {
+      "get": {
+        "tags": [
+          "Einsatzplanung"
+        ],
+        "description": "Entwurf an den Kunden in dessen Sprache; `vorherBeginn` und `vorherEnde` nennen den bisherigen Termin, `weitere` (Kennungen mit Komma) die übrigen Einsätze derselben Planung für eine gemeinsame Nachricht.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "in": "query",
+            "name": "vorherBeginn",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "in": "query",
+            "name": "vorherEnde",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "in": "query",
+            "name": "weitere",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getEinsaetzeByIdKundennachricht"
+      }
+    },
+    "/api/v1/einsaetze/{id}/kundennachricht/sms": {
+      "post": {
+        "tags": [
+          "Einsatzplanung"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 700
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postEinsaetzeByIdKundennachrichtSms"
       }
     },
     "/api/v1/einsaetze/{id}/leistungen": {
@@ -64518,6 +64791,51 @@
         "operationId": "getMontageUnterlagenById"
       }
     },
+    "/api/v1/montagebereitschaft": {
+      "get": {
+        "tags": [
+          "Projekte"
+        ],
+        "description": "Ampel aus Fertigung, Bestellungen und Lager für einen Auftrag bzw. ein Projekt; mit `tag` geprüft gegen den Tag des Einsatzes.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "auftragId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "projektId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "in": "query",
+            "name": "tag",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getMontagebereitschaft"
+      }
+    },
     "/api/v1/nachkalkulation/auftraege": {
       "get": {
         "tags": [
@@ -66898,6 +67216,14 @@
                     "type": "string",
                     "minLength": 2,
                     "maxLength": 40
+                  },
+                  "von": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "bis": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
                   }
                 },
                 "required": [
@@ -90374,6 +90700,19 @@
         "operationId": "postUebergabemappenByIdPortal"
       }
     },
+    "/api/v1/uebergaben/rollen": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getUebergabenRollen"
+      }
+    },
     "/api/v1/users": {
       "get": {
         "tags": [
@@ -92056,6 +92395,143 @@
         "operationId": "postVorbemessungenByIdFreigabe"
       }
     },
+    "/api/v1/vorgangsnotizen": {
+      "get": {
+        "tags": [
+          "Belege"
+        ],
+        "description": "Interne Notizen des Vorgangs zu einem Beleg (Recht „belege.lesen“) oder zum Auftrag einer Bestellung (ohne Belegrecht nur Notizen „wichtig für Fertigung“)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "belegId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "bestellungId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getVorgangsnotizen"
+      },
+      "post": {
+        "tags": [
+          "Belege"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "belegId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "wichtigFuer": {
+                    "maxItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "fertigung",
+                        "vor_ort"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "belegId",
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postVorgangsnotizen"
+      }
+    },
+    "/api/v1/vorgangsnotizen/{id}": {
+      "put": {
+        "tags": [
+          "Belege"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kennzeichen": {
+                    "type": "string",
+                    "enum": [
+                      "fertigung",
+                      "vor_ort",
+                      "ueberholt"
+                    ]
+                  },
+                  "an": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kennzeichen",
+                  "an"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putVorgangsnotizenById"
+      }
+    },
     "/api/v1/wareneingaenge/{id}/lieferschein": {
       "post": {
         "tags": [
@@ -92367,6 +92843,10 @@
                     "default": false,
                     "type": "boolean"
                   },
+                  "reklamationAnlegen": {
+                    "default": false,
+                    "type": "boolean"
+                  },
                   "positionen": {
                     "minItems": 1,
                     "maxItems": 500,
@@ -92392,6 +92872,13 @@
                             "fehlt",
                             "falsch"
                           ]
+                        },
+                        "mengeBeanstandet": {
+                          "nullable": true,
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 1000000
                         },
                         "fotoDmsIds": {
                           "default": [],

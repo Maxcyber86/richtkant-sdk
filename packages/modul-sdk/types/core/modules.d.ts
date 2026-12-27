@@ -68,6 +68,10 @@ declare const NOTIFICATION_TYPES_CORE: {
     readonly auftrag_storniert: string;
     readonly schadenfall_versicherung: string;
     readonly auftrag_geaendert: string;
+    readonly uebergabe: string;
+    readonly reklamation_neu: string;
+    readonly reklamation_abschliessen: string;
+    readonly einsatz_material: string;
     readonly auftrag_montagebereit: string;
     readonly gewaehrleistung_endet: string;
     readonly lieferschein_entwurf: string;

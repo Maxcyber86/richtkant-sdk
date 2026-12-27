@@ -230,7 +230,7 @@ export declare function Dialog({ open, onClose, title, children, footer, width, 
     onSubmit?: () => void;
     seite?: boolean;
 }): import("react").JSX.Element;
-export declare function ConfirmDialog({ open, title, children, confirmLabel, onConfirm, onClose, busy, danger, }: {
+export declare function ConfirmDialog({ open, title, children, confirmLabel, onConfirm, onClose, busy, danger, gesperrt, }: {
     open: boolean;
     title: string;
     children: ReactNode;
@@ -239,6 +239,8 @@ export declare function ConfirmDialog({ open, title, children, confirmLabel, onC
     onClose: () => void;
     busy?: boolean;
     danger?: boolean;
+    /** Bestätigen erst möglich, wenn eine Angabe im Dialog vollständig ist */
+    gesperrt?: boolean;
 }): import("react").JSX.Element;
 interface Toast {
     id: number;

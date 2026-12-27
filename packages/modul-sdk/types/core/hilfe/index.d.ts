@@ -635,6 +635,7 @@ export declare const HILFE: {
     readonly "vertrieb.kommunikation.email": HilfeThema;
     readonly "vertrieb.kommunikation.sms": HilfeThema;
     readonly "vertrieb.kommunikation.kontakt": HilfeThema;
+    readonly "vertrieb.kommunikation.vorgangsnotizen": HilfeThema;
     readonly "vertrieb.angebote": HilfeThema;
     readonly "vertrieb.angebote.status": HilfeThema;
     readonly "vertrieb.angebote.kopf": HilfeThema;
@@ -650,6 +651,7 @@ export declare const HILFE: {
     readonly "vertrieb.auftraege": HilfeThema;
     readonly "vertrieb.kalkulationen": HilfeThema;
     readonly "vertrieb.einstellungen": HilfeThema;
+    readonly "vertrieb.einstellungen.uebergaben": HilfeThema;
     readonly "administration.belegtexte": HilfeThema;
     readonly "modul.allgemein": HilfeThema;
     readonly "allgemein.uebersicht": HilfeThema;
