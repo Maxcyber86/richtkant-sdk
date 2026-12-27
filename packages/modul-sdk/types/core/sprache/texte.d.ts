@@ -50,6 +50,9 @@ export declare class Textschicht {
     /** Server: Sprache des laufenden Vorgangs (AsyncLocalStorage); null = gemeinsame Sprache der Schicht */
     private spracheQuelle;
     spracheQuelleSetzen(f: (() => string | undefined) | null): void;
+    /** Oberfläche: letzter Schritt vor der Anzeige (Zahlenspannen in Sprachen von rechts nach links); der Server setzt ihn nicht */
+    private anzeige;
+    anzeigeSetzen(f: ((text: string) => string) | null): void;
     get sprache(): string;
     spracheSetzen(sprache: string): void;
     /** Für useSyncExternalStore */
@@ -72,6 +75,7 @@ export declare class Textschicht {
     inAllenSprachen(namensraum: string, schluessel: string): string[];
     /** Lücken (fehlende bzw. ungültige Übersetzungen) seit dem Start, ohne Inhalte */
     lueckenListe(): Luecke[];
+    private fertig;
     private knoten;
     private luecke;
     private geaendert;

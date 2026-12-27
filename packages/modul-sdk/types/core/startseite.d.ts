@@ -12,3 +12,6 @@ export interface StartAnpassung {
     /** fehlt = Auswahl des Standards */
     kennzahlen?: StartKennzahl[];
 }
+/** Dichte der Oberfläche, je Person wählbar (docs/product-excellence/DESIGN_SYSTEM.md, Abschnitt 3); ohne Wahl entscheidet das Gerät */
+export declare const DICHTEN: readonly ["kompakt", "standard", "gross"];
+export type Dichte = (typeof DICHTEN)[number];

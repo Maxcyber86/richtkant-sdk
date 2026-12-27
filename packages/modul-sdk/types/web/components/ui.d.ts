@@ -137,7 +137,7 @@ export declare function AktionsMenue({ label, eintraege, className, nurSymbol }:
     nurSymbol?: boolean;
 }): import("react").JSX.Element | null;
 export declare function Badge({ tone, children }: {
-    tone?: 'neutral' | 'float' | 'warn' | 'err' | 'test';
+    tone?: 'neutral' | 'float' | 'info' | 'warn' | 'err' | 'test';
     children: ReactNode;
 }): import("react").JSX.Element;
 export declare function TestBadge({ show }: {

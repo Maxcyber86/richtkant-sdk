@@ -51,7 +51,12 @@ export interface Me {
     };
 }
 export interface BenutzerEinstellungen {
+    /** `classic` = Hell, `modern` = Dunkle Navigation */
     darstellung?: 'classic' | 'modern';
+    /** Dichte der Oberfläche; fehlt bzw. null (beim Speichern) = passend zum Gerät */
+    dichte?: import("../../core/startseite.js").Dichte | null;
+    /** Hinweis auf das gemeinsame Erscheinungsbild geschlossen */
+    erscheinungsbildGesehen?: boolean;
     /** Funktionsschlüssel aus dem Anwendungsverzeichnis; null (beim Speichern) = eigene Auswahl entfernen, die Vorgabe der Rolle gilt */
     favoriten?: AnyFunktionKey[] | null;
     adminNavZu?: string[];

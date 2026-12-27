@@ -1,8 +1,13 @@
+import type { Dichte, StartAnpassung } from '../../../core/startseite.js';
 import type { ListenAnsicht } from '../../../core/listenansichten.js';
 import type { Profilbild } from '../../../core/profilbild.js';
-import type { StartAnpassung } from '../../../core/startseite.js';
 export interface BenutzerEinstellungen {
+    /** `classic` = Hell, `modern` = Dunkle Navigation (Werte unverändert, damit ältere Programmstände sie verstehen) */
     darstellung?: 'classic' | 'modern';
+    /** Dichte der Oberfläche; fehlt = passend zum Gerät */
+    dichte?: Dichte;
+    /** Hinweis auf das gemeinsame Erscheinungsbild geschlossen */
+    erscheinungsbildGesehen?: boolean;
     favoriten?: string[];
     adminNavZu?: string[];
     sprache?: string;

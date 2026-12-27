@@ -1,3 +1,4 @@
+import { type ComponentProps, type ComponentType } from 'react';
 export type { ModulIcon, WebAdminSeite, WebModul, WebReiterAngaben, WebSlot, WebSlotKomponente, WebSlotProps } from './modul';
 export { ModulFehlergrenze } from '../modulsystem/fehlergrenze';
 export * from '../components/ui';
@@ -24,4 +25,4 @@ export { CustomerPicker } from '../components/pickers';
 export { useSchmal } from '../lib/bildschirm';
 export { useListenFilter } from '../lib/listenfilter';
 export { useSuchbegriff } from '../lib/suche';
-export declare const ObjektDialogNachgeladen: import("react").LazyExoticComponent<typeof import("../pages/Objekte").ObjektDialog>;
+export declare const ObjektDialogNachgeladen: ComponentType<ComponentProps<typeof import('../pages/Objekte').ObjektDialog>>;
