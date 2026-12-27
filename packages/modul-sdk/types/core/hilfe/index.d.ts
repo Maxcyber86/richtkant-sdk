@@ -263,6 +263,7 @@ export declare const HILFE: {
     readonly "administration.mcp.protokoll": HilfeThema;
     readonly "allgemein.ki_freigabe": HilfeThema;
     readonly "allgemein.konto.ki_zugriffe": HilfeThema;
+    readonly "finanzen.liquiditaet": HilfeThema;
     readonly "finanzen.zahlungseingaenge": HilfeThema;
     readonly "finanzen.zahlungseingaenge.ampel": HilfeThema;
     readonly "finanzen.zahlungseingaenge.freigabe": HilfeThema;
@@ -313,6 +314,7 @@ export declare const HILFE: {
     readonly "vertrieb.kunden.preise": HilfeThema;
     readonly "projekte.nachkalkulation": HilfeThema;
     readonly "projekte.nachkalkulation.berechnung": HilfeThema;
+    readonly "projekte.nachkalkulation.jahre": HilfeThema;
     readonly "projekte.nachkalkulation.stundensaetze": HilfeThema;
     readonly "finanzen.buchhaltung.datev_paket": HilfeThema;
     readonly "finanzen.eingangsrechnungen.kontierung": HilfeThema;
@@ -566,16 +568,21 @@ export declare const HILFE: {
     readonly "finanzen.freigaberegeln.freigabe": HilfeThema;
     readonly "finanzen.freigaberegeln.uebermittlung": HilfeThema;
     readonly "finanzen.betriebspruefung": HilfeThema;
+    readonly "finanzen.betriebspruefung.nummernkreis": HilfeThema;
+    readonly "finanzen.betriebspruefung.verfahren": HilfeThema;
     readonly "finanzen.betriebspruefung.z1": HilfeThema;
     readonly "finanzen.einstellungen": HilfeThema;
     readonly "modul.projekte": HilfeThema;
     readonly "projekte.projekte": HilfeThema;
     readonly "projekte.projekte.zeitplan": HilfeThema;
+    readonly "projekte.projekte.ampel": HilfeThema;
+    readonly "projekte.projekte.behinderungen": HilfeThema;
     readonly "projekte.projekte.personal": HilfeThema;
     readonly "projekte.projekte.material": HilfeThema;
     readonly "projekte.projekte.einsaetze": HilfeThema;
     readonly "projekte.einsatzplanung": HilfeThema;
     readonly "projekte.einsatzplanung.wochenplan": HilfeThema;
+    readonly "projekte.wochenliste": HilfeThema;
     readonly "projekte.einsatzplanung.einsatz": HilfeThema;
     readonly "projekte.einsatzplanung.ausfall": HilfeThema;
     readonly "projekte.kapazitaet": HilfeThema;
@@ -613,6 +620,7 @@ export declare const HILFE: {
     readonly "modul.einkauf": HilfeThema;
     readonly "einkauf.bestellungen": HilfeThema;
     readonly "einkauf.bestellungen.versand": HilfeThema;
+    readonly "einkauf.bestellungen.freigabe": HilfeThema;
     readonly "einkauf.bestellungen.lieferstand": HilfeThema;
     readonly "einkauf.bestellungen.wareneingang": HilfeThema;
     readonly "einkauf.bestellungen.material-bestellen": HilfeThema;

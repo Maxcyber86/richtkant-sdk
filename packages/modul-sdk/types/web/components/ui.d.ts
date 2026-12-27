@@ -245,7 +245,7 @@ export declare function FormularGueltigkeitsBereich({ children }: {
  * `type="submit"` aus (0.15.0, UX-Prozesstest), Esc schließt wie bisher. Solange die Hauptaktion läuft (`busy`), bleibt der
  * Dialog offen (0.18.6).
  */
-export declare function Dialog({ open, onClose, title, children, footer, width, onSubmit, seite, rueckfrage, }: {
+export declare function Dialog({ open, onClose, title, children, footer, width, onSubmit, seite, rueckfrage, feldfokus, }: {
     open: boolean;
     onClose: () => void;
     title: string;
@@ -256,6 +256,8 @@ export declare function Dialog({ open, onClose, title, children, footer, width, 
     seite?: boolean;
     /** Rückfrage zu einem Schritt der Fläche darunter (lib/verlorene-antwort.ts) */
     rueckfrage?: boolean;
+    /** Auch mit dem Finger das Feld fokussieren: nur wenn die Person genau dieses Feld angetippt hat (Suche) */
+    feldfokus?: boolean;
 }): import("react").JSX.Element;
 export declare function ConfirmDialog({ open, title, children, confirmLabel, onConfirm, onClose, busy, danger, gesperrt, }: {
     open: boolean;

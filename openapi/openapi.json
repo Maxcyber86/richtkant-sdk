@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.19.17",
+    "version": "0.19.18",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT. Gleichzeitige Änderungen: Beim Speichern von Belegen, Kunden, Artikeln, Lieferanten, Einkauf, Projekten, Personal und Einstellungen kann der Kopf `X-Richtkant-Stand` den gelesenen Stand nennen (`updatedAt` des Datensatzes, bei Firmendaten `stand`, sonst der Wert desselben Kopfs der Leseantwort). Ist er überholt, antwortet der Server mit 409 STAND_GEAENDERT (`stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung."
   },
   "components": {
@@ -2591,6 +2591,59 @@
           }
         },
         "operationId": "getAnfragenBelegByIdPruefung"
+      }
+    },
+    "/api/v1/anfragen/bestellung/{id}": {
+      "post": {
+        "tags": [
+          "Anfragen"
+        ],
+        "description": "Fehlende Freigaben eines Bestellentwurfs anfragen (je Stufe eine Anfrage an verschiedene Personen). 409, wenn keine Freigabe nötig, schon angefragt oder zu wenige Personen freigeben dürfen.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "notiz": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 1500
+                  },
+                  "dringlichkeit": {
+                    "default": "normal",
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "hoch",
+                      "sofort"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postAnfragenBestellungById"
       }
     },
     "/api/v1/anfragen/bezug/{art}/{id}": {
@@ -21052,6 +21105,53 @@
         "operationId": "getBetriebsmittelEinplanungenAuswahl"
       }
     },
+    "/api/v1/betriebsmittel/einplanungen/einstellungen": {
+      "get": {
+        "tags": [
+          "Betriebsmittel"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getBetriebsmittelEinplanungenEinstellungen"
+      },
+      "put": {
+        "tags": [
+          "Betriebsmittel"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pruefungAbgelaufen": {
+                    "type": "string",
+                    "enum": [
+                      "hinweis",
+                      "sperre",
+                      "keine"
+                    ]
+                  }
+                },
+                "required": [
+                  "pruefungAbgelaufen"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putBetriebsmittelEinplanungenEinstellungen"
+      }
+    },
     "/api/v1/betriebsmittel/einplanungen/pruefen": {
       "post": {
         "tags": [
@@ -23521,6 +23621,111 @@
           }
         },
         "operationId": "getBetriebsmittelByIdVerlauf"
+      }
+    },
+    "/api/v1/betriebspruefung/nummernkreis": {
+      "get": {
+        "tags": [
+          "Buchhaltung"
+        ],
+        "description": "Nummernkreis der Ausgangsrechnungen im Zeitraum (Belegdatum): erste und letzte Nummer, fehlende Nummern, Erklärungen.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "von",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "bis",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getBetriebspruefungNummernkreis"
+      }
+    },
+    "/api/v1/betriebspruefung/nummernkreis/erklaerung": {
+      "post": {
+        "tags": [
+          "Buchhaltung"
+        ],
+        "description": "Lücke im Nummernkreis erklären; die Erklärung ist ein Eintrag im Änderungsprotokoll und lässt sich ergänzen, nicht überschreiben.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "von": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 999999999999999
+                  },
+                  "bis": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 999999999999999
+                  },
+                  "erklaerung": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "von",
+                  "bis",
+                  "erklaerung"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postBetriebspruefungNummernkreisErklaerung"
+      }
+    },
+    "/api/v1/betriebspruefung/verfahrensdokumentation": {
+      "get": {
+        "tags": [
+          "Buchhaltung"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getBetriebspruefungVerfahrensdokumentation"
+      }
+    },
+    "/api/v1/betriebspruefung/verfahrensdokumentation/vorlage": {
+      "get": {
+        "tags": [
+          "Buchhaltung"
+        ],
+        "description": "Vorlage der Verfahrensdokumentation als Word-Datei zum Ergänzen.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getBetriebspruefungVerfahrensdokumentationVorlage"
       }
     },
     "/api/v1/branding": {
@@ -42586,6 +42791,77 @@
           }
         },
         "operationId": "getEinsaetzeVorbelegung"
+      }
+    },
+    "/api/v1/einsaetze/wochenliste": {
+      "get": {
+        "tags": [
+          "Einsatzplanung"
+        ],
+        "description": "Einsätze der Woche, in der `woche` liegt (Vorgabe: heute), ohne Preise und ohne Gründe von Abwesenheiten.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "woche",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getEinsaetzeWochenliste"
+      }
+    },
+    "/api/v1/einsaetze/wochenliste/pdf": {
+      "get": {
+        "tags": [
+          "Einsatzplanung"
+        ],
+        "description": "Einsatzliste der Woche als PDF, je Person oder je Tag; mit `person` nur deren Woche.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "woche",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": "person",
+              "type": "string",
+              "enum": [
+                "person",
+                "tag"
+              ]
+            },
+            "in": "query",
+            "name": "gliederung",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "person",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getEinsaetzeWochenlistePdf"
       }
     },
     "/api/v1/einsaetze/{id}": {
@@ -62080,6 +62356,133 @@
         "operationId": "postLieferscheineByIdWarenausgang"
       }
     },
+    "/api/v1/liquiditaet": {
+      "get": {
+        "tags": [
+          "Finanzen"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLiquiditaet"
+      }
+    },
+    "/api/v1/liquiditaet/planung": {
+      "put": {
+        "tags": [
+          "Finanzen"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "quelle": {
+                    "default": "hand",
+                    "type": "string",
+                    "enum": [
+                      "hand",
+                      "bank"
+                    ]
+                  },
+                  "kontostandCent": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": -10000000000,
+                    "maximum": 10000000000
+                  },
+                  "kontostandAm": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "grenzeCent": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": -10000000000,
+                    "maximum": 10000000000
+                  },
+                  "ueberfaelligProzent": {
+                    "default": 50,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "ueberfaelligWoche": {
+                    "default": 4,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "posten": {
+                    "default": [],
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "bezeichnung": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "betragCent": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10000000000
+                        },
+                        "rhythmus": {
+                          "type": "string",
+                          "enum": [
+                            "woechentlich",
+                            "monatlich",
+                            "vierteljaehrlich",
+                            "halbjaehrlich",
+                            "jaehrlich",
+                            "einmalig"
+                          ]
+                        },
+                        "ab": {
+                          "type": "string"
+                        },
+                        "bis": {
+                          "default": null,
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "bezeichnung",
+                        "betragCent",
+                        "rhythmus",
+                        "ab"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putLiquiditaetPlanung"
+      }
+    },
     "/api/v1/listen/ansichten": {
       "get": {
         "tags": [
@@ -62963,6 +63366,9 @@
                     "minimum": 0,
                     "maximum": 100000
                   },
+                  "auslassenNurMitGrund": {
+                    "type": "boolean"
+                  },
                   "jeKundeZusammenfassen": {
                     "type": "boolean"
                   },
@@ -63196,6 +63602,31 @@
         "operationId": "postMahnwesenLaeufeByIdFreigeben"
       }
     },
+    "/api/v1/mahnwesen/laeufe/{id}/pruefung": {
+      "get": {
+        "tags": [
+          "Mahnwesen"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getMahnwesenLaeufeByIdPruefung"
+      }
+    },
     "/api/v1/mahnwesen/laeufe/{id}/sammel.pdf": {
       "get": {
         "tags": [
@@ -63345,6 +63776,16 @@
                       "pdf",
                       "portal"
                     ]
+                  },
+                  "bis": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "grund": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 300
                   }
                 }
               }
@@ -66039,6 +66480,32 @@
           }
         },
         "operationId": "putNachkalkulationEinstellungen"
+      }
+    },
+    "/api/v1/nachkalkulation/jahre": {
+      "get": {
+        "tags": [
+          "Nachkalkulation"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": 3,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "in": "query",
+            "name": "anzahl",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getNachkalkulationJahre"
       }
     },
     "/api/v1/nachkalkulation/projekte/{id}": {
@@ -70949,6 +71416,9 @@
                   "abschlussBeimLohnexport": {
                     "type": "boolean"
                   },
+                  "freigabeNurVollstaendig": {
+                    "type": "boolean"
+                  },
                   "resturlaubNegativ": {
                     "type": "string",
                     "enum": [
@@ -75811,6 +76281,19 @@
           },
           {
             "schema": {
+              "type": "string",
+              "enum": [
+                "mit",
+                "auffaellig"
+              ]
+            },
+            "in": "query",
+            "name": "ampel",
+            "required": false,
+            "description": "mit = Ampel mit Gründen je Projekt; auffaellig = nur laufende und geplante Projekte mit Ampel rot oder gelb"
+          },
+          {
+            "schema": {
               "anyOf": [
                 {
                   "type": "string",
@@ -76015,6 +76498,19 @@
         "operationId": "getProjekteMontagebereitschaft"
       }
     },
+    "/api/v1/projekte/ampel-zahlen": {
+      "get": {
+        "tags": [
+          "Projekte"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getProjekteAmpelZahlen"
+      }
+    },
     "/api/v1/projekte/aus-auftrag/{id}": {
       "post": {
         "tags": [
@@ -76073,6 +76569,95 @@
           }
         },
         "operationId": "postProjekteAusAuftragById"
+      }
+    },
+    "/api/v1/projekte/behinderungen/{id}": {
+      "put": {
+        "tags": [
+          "Projekte"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vorgangId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "beginn": {
+                    "type": "string"
+                  },
+                  "ende": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 4000
+                  },
+                  "angezeigtAm": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "beginn",
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "putProjekteBehinderungenById"
+      },
+      "delete": {
+        "tags": [
+          "Projekte"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "deleteProjekteBehinderungenById"
       }
     },
     "/api/v1/projekte/kennzahlen": {
@@ -76249,6 +76834,12 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 2000
+                  },
+                  "fortschritt": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
                   }
                 },
                 "required": [
@@ -76589,6 +77180,97 @@
         "operationId": "getProjekteByIdAkte"
       }
     },
+    "/api/v1/projekte/{id}/ampel": {
+      "get": {
+        "tags": [
+          "Projekte"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getProjekteByIdAmpel"
+      }
+    },
+    "/api/v1/projekte/{id}/behinderungen": {
+      "post": {
+        "tags": [
+          "Projekte"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vorgangId": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "beginn": {
+                    "type": "string"
+                  },
+                  "ende": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 4000
+                  },
+                  "angezeigtAm": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "beginn",
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postProjekteByIdBehinderungen"
+      }
+    },
     "/api/v1/projekte/{id}/belege": {
       "post": {
         "tags": [
@@ -76898,6 +77580,12 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 2000
+                  },
+                  "fortschritt": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
                   }
                 },
                 "required": [
@@ -91698,6 +92386,31 @@
         "operationId": "getUsersByIdLoeschen"
       }
     },
+    "/api/v1/users/{id}/rechteuebernahmen": {
+      "get": {
+        "tags": [
+          "Benutzer"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getUsersByIdRechteuebernahmen"
+      }
+    },
     "/api/v1/users/{id}/sitzungen": {
       "get": {
         "tags": [
@@ -91833,7 +92546,7 @@
         "tags": [
           "Vertretung"
         ],
-        "description": "Auswahl möglicher Vertretungen: aktive Personalakten mit Namen (ohne weitere Personaldaten), suchbar.",
+        "description": "Auswahl möglicher Vertretungen: aktive Personalakten mit Namen (ohne weitere Personaldaten; bei gleichem Namen mit einem Zusatz, den die abrufende Person ohnehin sehen darf), suchbar.",
         "parameters": [
           {
             "schema": {
@@ -96102,6 +96815,34 @@
         "tags": [
           "Wissen"
         ],
+        "description": "Pflichtlektüre bestätigen. Verlangt der Betrieb die Ansicht des ganzen Textes, sind die Angaben im Body nötig (sonst 409 ANSICHT_FEHLT bzw. SPRACHE_FEHLT).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "nullable": true,
+                "type": "object",
+                "properties": {
+                  "ganzAngesehen": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "sprache": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "verstandenTrotzSprache": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
         "parameters": [
           {
             "schema": {
@@ -96857,7 +97598,8 @@
                         "krank",
                         "kind_krank",
                         "sonstiges"
-                      ]
+                      ],
+                      "bestaetigungNachAnsicht": false
                     },
                     "type": "object",
                     "properties": {
@@ -96935,6 +97677,10 @@
                           "minLength": 1,
                           "maxLength": 40
                         }
+                      },
+                      "bestaetigungNachAnsicht": {
+                        "default": false,
+                        "type": "boolean"
                       }
                     }
                   },
@@ -100464,6 +101210,49 @@
         "operationId": "postZeitenMonatsabschlussBestaetigen"
       }
     },
+    "/api/v1/zeiten/monatsabschluss/erinnern": {
+      "post": {
+        "tags": [
+          "Arbeitszeit"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "monat": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+                  },
+                  "mitarbeiterIds": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  }
+                },
+                "required": [
+                  "monat",
+                  "mitarbeiterIds"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postZeitenMonatsabschlussErinnern"
+      }
+    },
     "/api/v1/zeiten/monatsabschluss/freigeben": {
       "post": {
         "tags": [
@@ -103307,6 +104096,9 @@
     },
     {
       "name": "Fertigungsverfolgung"
+    },
+    {
+      "name": "Finanzen"
     },
     {
       "name": "Führerscheinkontrolle"

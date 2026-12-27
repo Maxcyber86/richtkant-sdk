@@ -15,6 +15,7 @@ export declare const ROUTES: {
     readonly einsaetze: "/einsaetze";
     /** PE-8: Leseansicht des Einsatzes; Bearbeiten über `einsaetze` mit `einsatz=<id>` */
     readonly einsatz: "/einsaetze/:id";
+    readonly wochenliste: "/einsatzliste";
     readonly meineEinsaetze: "/meine-einsaetze";
     readonly reklamationen: "/reklamationen";
     readonly reklamation: "/reklamationen/:id";
@@ -111,6 +112,7 @@ export declare const ROUTES: {
     readonly meineTour: "/meine-tour";
     readonly etiketten: "/etiketten";
     readonly zahlungseingaenge: "/finanzen/zahlungseingaenge";
+    readonly liquiditaet: "/finanzen/liquiditaet";
     readonly kiImport: "/ki-import";
     readonly kiImportLauf: "/ki-import/:id";
     /** Zustimmungsseite für KI-Clients (OAuth-Autorisierung des MCP-Zugangs) */
@@ -635,6 +637,16 @@ export declare const FUNKTIONEN: readonly [{
     readonly menue: true;
     readonly mobil: 3;
 }, {
+    readonly key: "projekte.wochenliste";
+    readonly modul: "projekte";
+    readonly label: string;
+    readonly titel: string;
+    readonly ziel: {
+        readonly route: "wochenliste";
+    };
+    readonly permissions: ["einsaetze.lesen"];
+    readonly unter: "projekte.einsatzplanung";
+}, {
     readonly key: "projekte.kapazitaet";
     readonly modul: "projekte";
     readonly label: string;
@@ -885,7 +897,7 @@ export declare const FUNKTIONEN: readonly [{
     readonly ziel: {
         readonly route: "buchhaltung";
         readonly query: {
-            readonly tab: "exporte";
+            readonly tab: "pruefung";
         };
     };
     readonly permissions: ["gobd.export"];
@@ -899,6 +911,15 @@ export declare const FUNKTIONEN: readonly [{
         readonly route: "zahlungseingaenge";
     };
     readonly permissions: ["bank.abgleich", "buchhaltung.export_ausfuehren", "buchhaltung.protokoll_einsehen"];
+    readonly menue: true;
+}, {
+    readonly key: "finanzen.liquiditaet";
+    readonly modul: "finanzen";
+    readonly label: string;
+    readonly ziel: {
+        readonly route: "liquiditaet";
+    };
+    readonly permissions: ["bank.abgleich"];
     readonly menue: true;
 }, {
     readonly key: "personal.mein_bereich";

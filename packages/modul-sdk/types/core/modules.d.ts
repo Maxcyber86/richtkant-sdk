@@ -17,6 +17,7 @@ declare const NOTIFICATION_TYPES_CORE: {
     readonly abwesenheit_storniert: string;
     readonly krankmeldung: string;
     readonly monatsabschluss: string;
+    readonly monatsabschluss_erinnerung: string;
     readonly zeit_korrektur: string;
     readonly personal_frist: string;
     readonly urlaub_verfall: string;
