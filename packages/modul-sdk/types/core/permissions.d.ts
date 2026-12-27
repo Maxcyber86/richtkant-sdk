@@ -13,6 +13,7 @@ export declare const PERMISSIONS: {
     readonly 'kalkulation.speichern': string;
     readonly 'belege.lesen': string;
     readonly 'belege.schreiben': string;
+    readonly 'rechnungen.anlegen': string;
     readonly 'rechnungen.festschreiben': string;
     readonly 'einsaetze.lesen': string;
     readonly 'einsaetze.planen': string;

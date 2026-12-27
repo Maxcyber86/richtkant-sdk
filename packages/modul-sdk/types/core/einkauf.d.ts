@@ -4,6 +4,8 @@ export interface BedarfsQuelle {
     id: string;
     bezeichnung: string;
     revision?: number;
+    /** Position des Auftrags, aus der frei bestellt wurde (nur `typ: beleg`; additiv) */
+    positionId?: string;
     /**
      * 0.19.0 (optional, additiv): Zuschnitte der Position. Eine Nachbestellung für denselben Auftrag nennt damit nur die noch fehlenden Maße;
      * Bestand und Bestellungen ohne Maße decken einen Zuschnitt nicht. `gruppe` verbindet die Revisionen derselben Quelle; `menge` und

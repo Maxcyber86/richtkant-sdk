@@ -577,6 +577,7 @@ export declare const HILFE: {
     readonly "projekte.einsatzplanung": HilfeThema;
     readonly "projekte.einsatzplanung.wochenplan": HilfeThema;
     readonly "projekte.einsatzplanung.einsatz": HilfeThema;
+    readonly "projekte.einsatzplanung.ausfall": HilfeThema;
     readonly "projekte.kapazitaet": HilfeThema;
     readonly "projekte.einsatzplanung.terminerinnerung": HilfeThema;
     readonly "projekte.einsatzplanung.helfer": HilfeThema;

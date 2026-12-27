@@ -171,7 +171,7 @@ export declare const ERP_MODULE: readonly [{
     readonly key: "finanzen";
     readonly name: string;
     readonly menue: string;
-    readonly permissions: ["rechnungen.festschreiben", "eingangsrechnungen.pruefen", "eingangsrechnungen.freigeben", "eingangsrechnungen.freigeben_unbegrenzt", "gobd.export", "buchhaltung.schnittstellen_verwalten", "buchhaltung.export_ausfuehren", "buchhaltung.protokoll_einsehen", "mahnwesen.lesen", "mahnwesen.vorschlag_bearbeiten", "mahnwesen.versenden", "mahnwesen.verwalten", "sepa.freigeben", "zahlungsrichtlinien.verwalten", "bankdaten.bestaetigen", "bank.verwalten", "bank.abgleich"];
+    readonly permissions: ["rechnungen.anlegen", "rechnungen.festschreiben", "eingangsrechnungen.pruefen", "eingangsrechnungen.freigeben", "eingangsrechnungen.freigeben_unbegrenzt", "gobd.export", "buchhaltung.schnittstellen_verwalten", "buchhaltung.export_ausfuehren", "buchhaltung.protokoll_einsehen", "mahnwesen.lesen", "mahnwesen.vorschlag_bearbeiten", "mahnwesen.versenden", "mahnwesen.verwalten", "sepa.freigeben", "zahlungsrichtlinien.verwalten", "bankdaten.bestaetigen", "bank.verwalten", "bank.abgleich"];
 }, {
     readonly key: "personal";
     readonly name: string;
