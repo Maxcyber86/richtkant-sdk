@@ -259,11 +259,13 @@ export declare function Dialog({ open, onClose, title, children, footer, width, 
     /** Auch mit dem Finger das Feld fokussieren: nur wenn die Person genau dieses Feld angetippt hat (Suche) */
     feldfokus?: boolean;
 }): import("react").JSX.Element;
-export declare function ConfirmDialog({ open, title, children, confirmLabel, onConfirm, onClose, busy, danger, gesperrt, }: {
+export declare function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel, onConfirm, onClose, busy, danger, gesperrt, }: {
     open: boolean;
     title: string;
     children: ReactNode;
     confirmLabel: string;
+    /** Beschriftung zum Schließen der Rückfrage, wenn „Abbrechen“ neben dem Dialog dahinter mehrdeutig wäre */
+    cancelLabel?: string;
     onConfirm: () => void;
     onClose: () => void;
     busy?: boolean;
@@ -289,6 +291,8 @@ export interface ToastAktion {
     onEnde?: () => void;
 }
 export declare const useToast: () => (tone: Toast["tone"], text: string, aktion?: ToastAktion) => void;
+/** Offene Meldungen schließen, wenn der neue Stand sie überholt (z. B. Ablehnung, danach Erfolg auf anderem Weg) */
+export declare const useMeldungenSchliessen: () => () => void;
 /** Schließt alle Meldungen, sobald `kundeSieht` gilt: Sie liegen über jedem Dialog und sind für das Team geschrieben, nicht für den Kunden */
 export declare function useMeldungenRaeumen(kundeSieht: boolean): void;
 /**

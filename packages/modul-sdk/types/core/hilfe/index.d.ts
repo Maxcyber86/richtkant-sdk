@@ -95,6 +95,7 @@ export declare const HILFE: {
     readonly "personal.mitarbeiter.loeschvorschlaege": HilfeThema;
     readonly "vertrieb.angebote.fassungen": HilfeThema;
     readonly "vertrieb.angebote.pipeline": HilfeThema;
+    readonly "vertrieb.kunden.reparatur": HilfeThema;
     readonly "vertrieb.kunden.termine": HilfeThema;
     readonly "vertrieb.auftraege.direkt": HilfeThema;
     readonly "vertrieb.kunden.konditionen": HilfeThema;
@@ -563,6 +564,7 @@ export declare const HILFE: {
     readonly "finanzen.rechnungen": HilfeThema;
     readonly "finanzen.eingangsrechnungen": HilfeThema;
     readonly "finanzen.eingangsrechnungen.entscheidung": HilfeThema;
+    readonly "finanzen.eingangsrechnungen.quittung": HilfeThema;
     readonly "finanzen.eingangsrechnungen.rechnungsdaten": HilfeThema;
     readonly "finanzen.freigaberegeln": HilfeThema;
     readonly "finanzen.freigaberegeln.freigabe": HilfeThema;

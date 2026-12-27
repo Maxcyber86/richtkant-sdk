@@ -45,6 +45,8 @@ export declare const SPERRKLASSEN: {
     readonly druckvorgabe: 81913;
     readonly anwesenheit: 81914;
     readonly smsEingang: 81853;
+    /** PE-7: bezahlte Quittung erfassen – dieselbe Datei nur einmal (Schlüssel = Prüfsumme der Datei) */
+    readonly quittung: 81919;
 };
 export type Sperrklasse = keyof typeof SPERRKLASSEN;
 /** Warten auf die Sperre (bis zum Ende der Transaktion gehalten) */
