@@ -1,6 +1,7 @@
 import { type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
 import { type AnyFunktionKey } from '../../core/navigation.js';
 import { type AbfrageLage } from '../lib/ladestand';
+import { type FormularGueltigkeit } from '../lib/zahleingabe';
 export { Tooltip, useTooltip, type TooltipSeite } from './tooltip';
 export declare function cx(...parts: (string | false | null | undefined)[]): string;
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -20,6 +21,10 @@ export declare const IconButton: import("react").ForwardRefExoticComponent<Butto
     label: string;
     tooltip?: string;
 } & import("react").RefAttributes<HTMLButtonElement>>;
+/** `feld`: Pfad in der Eingabe der Schnittstelle (z. B. `rechnungEmail`); das Formular ordnet Fehler darüber zu (components/feldfehler.tsx) */
+type MitFeld = {
+    feld?: string;
+};
 export declare function Field({ label, hint, error, children, className, htmlFor, hinweisId: hinweisIdVorgabe }: {
     label: string;
     hint?: ReactNode;
@@ -33,15 +38,15 @@ export declare const TextInput: import("react").ForwardRefExoticComponent<InputH
     label?: string;
     hint?: ReactNode;
     error?: string | null;
-} & import("react").RefAttributes<HTMLInputElement>>;
-export declare function SelectInput({ label, hint, error, className, id, children, busy, onChange, ...rest }: SelectHTMLAttributes<HTMLSelectElement> & {
+} & MitFeld & import("react").RefAttributes<HTMLInputElement>>;
+export declare function SelectInput({ label, hint, error: eigener, feld, className, id, children, busy, onChange, ...rest }: SelectHTMLAttributes<HTMLSelectElement> & {
     label?: string;
     hint?: ReactNode;
     error?: string | null;
     busy?: boolean;
-}): import("react").JSX.Element;
+} & MitFeld): import("react").JSX.Element;
 /** Zahleneingabe mit deutschem Dezimalkomma. Liefert null bei leerer Eingabe. */
-export declare function NumberInput({ label, value, onChange, unit, digits, min, max, hint, className, id, disabled, placeholder, required, fixed, ariaLabel, onScanCode, error, }: {
+export declare function NumberInput({ label, value, onChange, unit, digits, min, max, hint, className, id, disabled, placeholder, required, fixed, ariaLabel, onScanCode, error: eigener, feld, }: MitFeld & {
     error?: string | null;
     /** Zugänglicher Name, wenn keine sichtbare Beschriftung vorhanden ist */
     ariaLabel?: string;
@@ -122,7 +127,7 @@ export interface AktionsEintrag {
     hidden?: boolean;
 }
 /**
- * 0.15.0 (VT-19): Überlaufmenü „Weitere“ für seltenere Aktionen, vor allem in Kopfzeilen auf dem Smartphone. Bedienung wie das
+ * 0.15.0 (VT-19): Überlaufmenü „Weitere Aktionen“ für seltenere Aktionen, vor allem in Kopfzeilen auf dem Smartphone. Bedienung wie das
  * Benutzermenü: Pfeiltasten, Pos1/Ende, Esc (Fokus zurück zum Knopf), Tab bzw. Klick außerhalb schließt.
  */
 export declare function AktionsMenue({ label, eintraege, className, nurSymbol }: {
@@ -213,6 +218,21 @@ export declare function Notice({ tone, children, title, bleibend }: {
     children: ReactNode;
 }): import("react").JSX.Element;
 /**
+ * 0.16.11 (F-02): Gültigkeit der Felder eines Dialogs. `NumberInput` meldet ungültige Eingaben an; der Dialog schickt dann
+ * nicht ab (Enter bzw. Absendeknopf), sondern setzt den Fokus auf das erste ungültige Feld (seine Meldung ist verknüpft).
+ */
+interface FormularKontextWert {
+    gueltigkeit: FormularGueltigkeit;
+    anhalten: () => void;
+    /** Formular mit Fehlerzusammenfassung (components/feldfehler.tsx): übernimmt das Anhalten und zeigt alle Fehler */
+    uebernahme: {
+        current: (() => void) | null;
+    };
+    /** Dialog: Hauptaktion in der Fußzeile übernimmt; Bereich (Seite): jede Hauptaktion `primary` übernimmt */
+    art: 'dialog' | 'bereich';
+}
+export declare const useFormular: () => FormularKontextWert | null;
+/**
  * Gültigkeit für Formulare außerhalb von Dialogen: Ungültige Zahlenfelder halten jede Hauptaktion (`primary`, z. B.
  * „Speichern“) bzw. jeden Absendeknopf im Bereich an. Die Anwendung schließt jede Seite darin ein (AppShell); Dialoge bilden
  * darin einen eigenen Bereich.
@@ -225,7 +245,7 @@ export declare function FormularGueltigkeitsBereich({ children }: {
  * `type="submit"` aus (0.15.0, UX-Prozesstest), Esc schließt wie bisher. Solange die Hauptaktion läuft (`busy`), bleibt der
  * Dialog offen (0.18.6).
  */
-export declare function Dialog({ open, onClose, title, children, footer, width, onSubmit, seite, }: {
+export declare function Dialog({ open, onClose, title, children, footer, width, onSubmit, seite, rueckfrage, }: {
     open: boolean;
     onClose: () => void;
     title: string;
@@ -234,6 +254,8 @@ export declare function Dialog({ open, onClose, title, children, footer, width, 
     width?: number;
     onSubmit?: () => void;
     seite?: boolean;
+    /** Rückfrage zu einem Schritt der Fläche darunter (lib/verlorene-antwort.ts) */
+    rueckfrage?: boolean;
 }): import("react").JSX.Element;
 export declare function ConfirmDialog({ open, title, children, confirmLabel, onConfirm, onClose, busy, danger, gesperrt, }: {
     open: boolean;

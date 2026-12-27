@@ -13,6 +13,8 @@ export interface Startstand {
     regeln: StartOhneNetzEinstellungen;
     pin: PinHash | null;
     fehlversuche: number;
+    /** Nur der Name für den Hinweis auf wartende Vorgänge; kein Start ohne Netz (`geraetedaten-loeschen.ts`) */
+    nurHinweis?: true;
 }
 export type StartstandErgebnis = {
     art: 'ok';

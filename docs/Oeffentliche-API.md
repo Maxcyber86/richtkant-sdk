@@ -1,10 +1,10 @@
 # Öffentliche API (Instanz-API /api/v1)
 
-Richtkant ERP 0.19.16 · Modulvertrag 2.28.0 · Stand 2026-12-26
+Richtkant ERP 0.19.17 · Modulvertrag 2.28.0 · Stand 2026-12-27
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Die maschinenlesbare Beschreibung aller über einen API-Zugang erreichbaren Endpunkte liegt in
-[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.19.16 ohne Module; Endpunkte, die über
+[openapi/openapi.json](../openapi/openapi.json) (OpenAPI 3, erzeugt aus Richtkant Core 0.19.17 ohne Module; Endpunkte, die über
 die API immer gesperrt sind, sind dort nicht enthalten). Jede Instanz liefert ihre eigene, vollständige Beschreibung unter
 `GET /api/v1/openapi.json`, einschließlich der Endpunkte ihrer installierten Module.
 
@@ -87,6 +87,7 @@ gilt je Zugang, Adresse und Vorgang. Gemerkt werden nur erfolgreiche Aufrufe; na
 | gleicher Inhalt, innerhalb von 10 Minuten | gespeicherte Antwort mit Kopf `Idempotent-Replayed: true`; in anderem Ausgabekontext (z. B. geänderte Rechte) `409 BEREITS_AUSGEFUEHRT` |
 | gleicher Inhalt, nach 10 Minuten bis 24 Stunden (ab 0.18.4) | `409 BEREITS_AUSGEFUEHRT`, nichts wird ausgeführt; `details.id` nennt den angelegten Eintrag, sofern die erste Antwort eine `id` trug. Endpunkte, die eine Wiederholung selbst an `clientUuid` erkennen (z. B. Material am Einsatz, Ad-hoc-Auftrag, Gestelle), liefern das vorhandene Ergebnis |
 | anderer Inhalt, innerhalb von 24 Stunden (ab 0.18.4) | `409 IDEMPOTENZ_KONFLIKT`, nichts wird ausgeführt |
+| später oder nach einem Neustart des Servers (ab 0.19.17), solange der angelegte Eintrag besteht: Kunden, Belege, Artikel, Projekte, Lieferanten, Bestellungen, Zahlungseingänge, Einsätze | `409 IDEMPOTENZ_KONFLIKT`, auch bei gleichem Inhalt; für einen neuen Eintrag einen neuen Schlüssel verwenden |
 
 **Zu beachten ab 0.18.4:** Bis dahin führte der Server denselben Aufruf nach 10 Minuten erneut aus und lieferte bei geändertem Inhalt die alte
 Antwort. Programme mit festen Schlüsseln (z. B. ein Schlüssel je Programm statt je Vorgang) erhalten jetzt `409`. Bitte je Vorgang einen neuen
