@@ -1,8 +1,8 @@
 {
   "produkt": "Richtkant ERP",
-  "core": "0.19.23",
+  "core": "0.19.24",
   "vertrag": "2.28.0",
   "api": "/api/v1",
   "datum": "2026-12-27",
-  "quelle": "d4272cf35d"
+  "quelle": "5a77598873"
 }

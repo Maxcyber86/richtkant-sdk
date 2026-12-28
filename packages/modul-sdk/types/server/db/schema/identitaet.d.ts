@@ -15,6 +15,8 @@ export interface BenutzerEinstellungen {
     moduleGesehen?: string[];
     /** Version, deren Neuerungen die Person auf der Startseite geschlossen hat */
     versionGesehen?: string;
+    /** Geschlossene Banner von Aktionen des Anbieters (`<ID>@<Fassung>`) */
+    aktionenGesehen?: string[];
     /** Ohne Wirkung seit 0.19.18 (Auswahl im Menü entfallen); steht noch in Konten, die früher gewählt haben */
     schwerpunkt?: string;
     /** „Alle Bereiche“ im Menü zugeklappt */

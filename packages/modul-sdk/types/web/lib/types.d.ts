@@ -64,6 +64,8 @@ export interface BenutzerEinstellungen {
     moduleGesehen?: string[];
     /** Version, deren Neuerungen die Person geschlossen hat */
     versionGesehen?: string;
+    /** Geschlossene Banner von Aktionen des Anbieters */
+    aktionenGesehen?: string[];
     /** „Alle Bereiche“ im Menü zugeklappt */
     bereicheZu?: boolean;
     /** Angepasste Startseite; fehlt bzw. null (beim Speichern) = Standard */
