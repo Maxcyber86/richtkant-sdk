@@ -6,7 +6,7 @@ export const BEISPIEL_CHANGELOG: readonly ModulChangelogEintrag[] = [
     version: '1.0.0',
     datum: '2026-12-27',
     titel: 'Erste Fassung',
-    benoetigtCore: '>=0.19.22 <0.20.0',
+    benoetigtCore: '>=0.19.23 <0.20.0',
     neu: ['Prüfpunkte mit Prüfintervall anlegen, Fälligkeit sehen und als geprüft markieren.'],
     verbessert: [],
     behoben: [],

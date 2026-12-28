@@ -142,6 +142,7 @@ export declare const HILFE: {
     readonly "administration.vertrag.verlauf": HilfeThema;
     readonly "administration.vertrag.laufzeit": HilfeThema;
     readonly "administration.vertrag.laufzeitwahl": HilfeThema;
+    readonly "administration.vertrag.ki_fragen": HilfeThema;
     readonly "verbesserungen.stories.anbieter": HilfeThema;
     readonly "finanzen.rechnungen.aufwand": HilfeThema;
     readonly "finanzen.rechnungen.korrektur": HilfeThema;

@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.19.22",
+    "version": "0.19.23",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT. Gleichzeitige Änderungen: Beim Speichern von Belegen, Kunden, Artikeln, Lieferanten, Einkauf, Projekten, Personal und Einstellungen kann der Kopf `X-Richtkant-Stand` den gelesenen Stand nennen (`updatedAt` des Datensatzes, bei Firmendaten `stand`, sonst der Wert desselben Kopfs der Leseantwort). Ist er überholt, antwortet der Server mit 409 STAND_GEAENDERT (`stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung."
   },
   "components": {
@@ -18673,6 +18673,31 @@
         "operationId": "putBestellungenByIdAuftragsbestaetigung"
       }
     },
+    "/api/v1/bestellungen/{id}/kurz": {
+      "get": {
+        "tags": [
+          "Einkauf"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getBestellungenByIdKurz"
+      }
+    },
     "/api/v1/bestellungen/{id}/pdf": {
       "get": {
         "tags": [
@@ -19430,10 +19455,10 @@
                     "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
                   },
                   "wiederherstellungstestMaxMb": {
-                    "default": 512,
+                    "default": 20480,
                     "type": "integer",
                     "minimum": 50,
-                    "maximum": 8192
+                    "maximum": 102400
                   },
                   "zertifikatPruefen": {
                     "default": true,
@@ -40231,6 +40256,31 @@
         "operationId": "putEingangsrechnungenByIdKontierung"
       }
     },
+    "/api/v1/eingangsrechnungen/{id}/kurz": {
+      "get": {
+        "tags": [
+          "Eingangsrechnungen"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getEingangsrechnungenByIdKurz"
+      }
+    },
     "/api/v1/eingangsrechnungen/{id}/pruefprotokoll": {
       "get": {
         "tags": [
@@ -42863,7 +42913,8 @@
               "type": "string",
               "enum": [
                 "liste",
-                "seite"
+                "seite",
+                "uebersicht"
               ]
             },
             "in": "query",
@@ -44665,7 +44716,7 @@
         "tags": [
           "Einsatzplanung"
         ],
-        "description": "Gemeldete Zeiten einer Person am Einsatz mit den Angaben für die Korrektur durch die Planung.",
+        "description": "Gemeldete Zeiten einer Person am Einsatz mit den Angaben für die Korrektur durch Planung oder Arbeitszeitverwaltung.",
         "parameters": [
           {
             "schema": {
@@ -66748,6 +66799,17 @@
             },
             "in": "query",
             "name": "anzahl",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "in": "query",
+            "name": "zurueck",
             "required": false
           }
         ],

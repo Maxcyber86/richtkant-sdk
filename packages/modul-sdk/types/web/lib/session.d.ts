@@ -50,6 +50,7 @@ interface SessionContextValue {
         anzeigename: string;
         benutzername: string;
         anzahl: number;
+        eingaben: number;
     }[];
 }
 export declare function useSession(): SessionContextValue;

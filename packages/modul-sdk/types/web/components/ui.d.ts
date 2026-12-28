@@ -1,4 +1,4 @@
-import { type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
+import { type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactElement, type ReactNode, type SelectHTMLAttributes } from 'react';
 import { type AnyFunktionKey } from '../../core/navigation.js';
 import { type AbfrageLage } from '../lib/ladestand';
 import { type FormularGueltigkeit } from '../lib/zahleingabe';
@@ -6,13 +6,31 @@ export { Tooltip, useTooltip, type TooltipSeite } from './tooltip';
 export declare function cx(...parts: (string | false | null | undefined)[]): string;
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export declare function buttonClass(variant?: Variant, size?: 'sm' | 'md', extra?: string): string;
+interface KnopfOffen {
+    /**
+     * Noch nicht ausführbar: Der Knopf bleibt bedienbar. `true`: Die Pflichtfelder (`required`, `mindestens`, `fehlt`, Baustein `Pflicht`) zeigen
+     * beim Drücken, was fehlt. Text: Hinweis neben dem Knopf nach dem Drücken, wenn im selben
+     * Formular kein Feld mehr etwas vermisst.
+     */
+    offen?: boolean | string | null;
+    /** Fehlendes Recht oder unpassender Stand: Der Grund steht von Anfang an neben dem Knopf */
+    grund?: string | null | false;
+}
+/** Hinweise für `offen`, die viele Formulare brauchen */
+export declare const nichtsGeaendert: () => string;
+export declare const nichtsGewaehlt: () => string;
+export declare const dateiFehlt: () => string;
+export declare const vorschauFehlt: () => string;
+export declare const vorschauMitFehlern: () => string;
+export declare const nurMitVerbindung: () => string;
+export declare const rechtFehlt: () => string;
 export declare const Button: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: Variant;
     size?: "sm" | "md";
     busy?: boolean;
     icon?: ReactNode; /** 0.13.1: Erklärung als Tooltip (statt nativem `title`) */
     tooltip?: string;
-} & import("react").RefAttributes<HTMLButtonElement>>;
+} & KnopfOffen & import("react").RefAttributes<HTMLButtonElement>>;
 /**
  * Knopf nur mit Symbol. `label` ist der zugängliche Name und zugleich der Tooltip (0.13.1: gestaltet wie das Symbol
  * „Kundenansicht“, bei Hover, Tastaturfokus und langem Druck). `tooltip` (bzw. `title`) ergänzt eine kurze Erklärung.
@@ -25,6 +43,20 @@ export declare const IconButton: import("react").ForwardRefExoticComponent<Butto
 type MitFeld = {
     feld?: string;
 };
+/** Pflichtangabe: `required` verlangt eine Angabe, `mindestens` die kleinste Zahl der Zeichen, `fehlt` sagt es das Formular selbst (Text: eigene Meldung) */
+type MitPflicht = {
+    mindestens?: number;
+    fehlt?: boolean | string | null;
+};
+/**
+ * Pflichtangabe ohne TextInput, SelectInput oder NumberInput: Textfeld, Auswahlbaustein, Häkchen. Umschließt genau ein Element und liest
+ * dessen `value` bzw. `checked`; sonst nennt `fehlt` die Bedingung.
+ */
+export declare function Pflicht({ children, mindestens, fehlt, className, 'aria-describedby': beschrieben }: MitPflicht & {
+    children: ReactElement;
+    className?: string;
+    'aria-describedby'?: string;
+}): import("react").JSX.Element;
 export declare function Field({ label, hint, error, children, className, htmlFor, hinweisId: hinweisIdVorgabe }: {
     label: string;
     hint?: ReactNode;
@@ -38,15 +70,17 @@ export declare const TextInput: import("react").ForwardRefExoticComponent<InputH
     label?: string;
     hint?: ReactNode;
     error?: string | null;
-} & MitFeld & import("react").RefAttributes<HTMLInputElement>>;
-export declare function SelectInput({ label, hint, error: eigener, feld, className, id, children, busy, onChange, ...rest }: SelectHTMLAttributes<HTMLSelectElement> & {
+} & MitFeld & MitPflicht & import("react").RefAttributes<HTMLInputElement>>;
+export declare function SelectInput({ label, hint, error: eigener, feld, className, id, children, busy, onChange, mindestens, fehlt, ...rest }: SelectHTMLAttributes<HTMLSelectElement> & {
     label?: string;
     hint?: ReactNode;
     error?: string | null;
     busy?: boolean;
-} & MitFeld): import("react").JSX.Element;
+} & MitFeld & MitPflicht): import("react").JSX.Element;
 /** Zahleneingabe mit deutschem Dezimalkomma. Liefert null bei leerer Eingabe. */
-export declare function NumberInput({ label, value, onChange, unit, digits, min, max, hint, className, id, disabled, placeholder, required, fixed, ariaLabel, onScanCode, error: eigener, feld, }: MitFeld & {
+export declare function NumberInput({ label, value, onChange, unit, digits, min, max, hint, className, id, disabled, placeholder, required, fixed, ariaLabel, onScanCode, error: eigener, feld, fehlt, }: MitFeld & {
+    /** Pflichtangabe mit eigener Bedingung, z. B. `fehlt={!(menge > 0)}` */
+    fehlt?: boolean | string | null;
     error?: string | null;
     /** Zugänglicher Name, wenn keine sichtbare Beschriftung vorhanden ist */
     ariaLabel?: string;
@@ -245,13 +279,15 @@ export declare function FormularGueltigkeitsBereich({ children }: {
  * `type="submit"` aus (0.15.0, UX-Prozesstest), Esc schließt wie bisher. Solange die Hauptaktion läuft (`busy`), bleibt der
  * Dialog offen (0.18.6).
  */
-export declare function Dialog({ open, onClose, title, children, footer, width, onSubmit, seite, rueckfrage, feldfokus, }: {
+export declare function Dialog({ open, onClose, title, children, footer, width, onSubmit, seite, rueckfrage, feldfokus, bereich, }: {
     open: boolean;
     onClose: () => void;
     title: string;
     children: ReactNode;
     footer?: ReactNode;
     width?: number;
+    /** Der Dialog sichert seine Eingaben auf dem Gerät, in diesem Bereich (lib/geraeteentwurf.ts, lib/sitzung-fortsetzen.ts) */
+    bereich?: 'eingaben';
     onSubmit?: () => void;
     seite?: boolean;
     /** Rückfrage zu einem Schritt der Fläche darunter (lib/verlorene-antwort.ts) */
@@ -259,7 +295,7 @@ export declare function Dialog({ open, onClose, title, children, footer, width, 
     /** Auch mit dem Finger das Feld fokussieren: nur wenn die Person genau dieses Feld angetippt hat (Suche) */
     feldfokus?: boolean;
 }): import("react").JSX.Element;
-export declare function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel, onConfirm, onClose, busy, danger, gesperrt, }: {
+export declare function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel, onConfirm, onClose, busy, danger, offen, gesperrt, }: {
     open: boolean;
     title: string;
     children: ReactNode;
@@ -270,7 +306,9 @@ export declare function ConfirmDialog({ open, title, children, confirmLabel, can
     onClose: () => void;
     busy?: boolean;
     danger?: boolean;
-    /** Bestätigen erst möglich, wenn eine Angabe im Dialog vollständig ist */
+    /** Bestätigen erst möglich, wenn die Angaben im Dialog vollständig sind; beim Drücken steht dort, was fehlt (wie `offen` am Knopf) */
+    offen?: boolean | string | null;
+    /** @deprecated Seit 0.19.23 `offen`; bleibt für Module, die gegen einen älteren Stand des SDK gebaut sind, und wirkt gleich */
     gesperrt?: boolean;
 }): import("react").JSX.Element;
 interface Toast {

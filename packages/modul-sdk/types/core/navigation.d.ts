@@ -208,7 +208,7 @@ export declare const ERP_MODULE: readonly [{
     readonly key: "administration";
     readonly name: string;
     readonly einzeln: true;
-    readonly permissions: ["einstellungen.verwalten", "benutzer.verwalten", "system.backup", "system.speicherziele", "system.exit", "system.audit", "system.testdaten", "sicherheit.verwalten", "betrieb.metriken", "import.ausfuehren", "ki.nutzen", "ki.import", "ki.verwalten", "ki.assistent", "api.verwalten", "erweiterungen.verwalten", "felder.verwalten", "vertrag.lesen", "vertrag.laufzeit_waehlen", "mail.postfach", "system.wartung", "betrieb.fernzugriff", "geraete.lesen", "geraete.verwalten", "druckvorgaben.verwalten", "datenhaushalt.lesen", "datenhaushalt.verwalten"];
+    readonly permissions: ["einstellungen.verwalten", "benutzer.verwalten", "system.backup", "system.speicherziele", "system.exit", "system.audit", "system.testdaten", "sicherheit.verwalten", "betrieb.metriken", "import.ausfuehren", "ki.nutzen", "ki.import", "ki.verwalten", "ki.assistent", "api.verwalten", "erweiterungen.verwalten", "felder.verwalten", "vertrag.lesen", "vertrag.laufzeit_waehlen", "vertrag.guthaben_kaufen", "mail.postfach", "system.wartung", "betrieb.fernzugriff", "geraete.lesen", "geraete.verwalten", "druckvorgaben.verwalten", "datenhaushalt.lesen", "datenhaushalt.verwalten"];
 }];
 export type ModulKey = (typeof ERP_MODULE)[number]['key'];
 /**

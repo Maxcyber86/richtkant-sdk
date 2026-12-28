@@ -168,6 +168,7 @@ export declare const PERMISSIONS: {
     readonly 'chat.gesamtexport': string;
     readonly 'vertrag.lesen': string;
     readonly 'vertrag.laufzeit_waehlen': string;
+    readonly 'vertrag.guthaben_kaufen': string;
     readonly 'telefonie.nutzen': string;
     readonly 'telefonie.verwalten': string;
     readonly 'telefonie.inhalte': string;
