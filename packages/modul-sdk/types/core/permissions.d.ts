@@ -51,6 +51,8 @@ export declare const PERMISSIONS: {
     readonly 'eingangsrechnungen.pruefen': string;
     readonly 'eingangsrechnungen.freigeben': string;
     readonly 'eingangsrechnungen.freigeben_unbegrenzt': string;
+    /** 0.19.25: eigene bezahlte Belege unterwegs; zeigt nie Belege anderer, Lieferanten oder Kosten, prüft und gibt nichts frei */
+    readonly 'quittungen.eigene': string;
     readonly 'bestellungen.lesen': string;
     readonly 'bestellungen.ausloesen': string;
     readonly 'lager.lesen': string;

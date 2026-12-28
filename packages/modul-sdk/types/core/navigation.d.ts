@@ -49,6 +49,8 @@ export declare const ROUTES: {
     readonly kapazitaet: "/kapazitaet";
     readonly qualifikationen: "/qualifikationen";
     readonly fuehrerschein: "/fuehrerschein";
+    /** 0.19.25: eigene bezahlte Belege, auch ohne Verbindung */
+    readonly meineQuittungen: "/meine-quittungen";
     readonly entwicklung: "/entwicklung";
     readonly feedback: "/entwicklung/feedback/:id";
     readonly auswertungen: "/auswertungen";
@@ -179,7 +181,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "personal";
     readonly name: string;
-    readonly permissions: ["personal.eigene", "zeiten.eigene", "zeiten.verwalten", "personal.lesen", "personal.verwalten", "abwesenheiten.genehmigen", "personalentwicklung.verwalten", "lohn.export", "fuehrerschein.pruefen", "fuehrerschein.uebersteuern"];
+    readonly permissions: ["personal.eigene", "quittungen.eigene", "zeiten.eigene", "zeiten.verwalten", "personal.lesen", "personal.verwalten", "abwesenheiten.genehmigen", "personalentwicklung.verwalten", "lohn.export", "fuehrerschein.pruefen", "fuehrerschein.uebersteuern"];
 }, {
     readonly key: "auswertungen";
     readonly name: string;
@@ -932,6 +934,16 @@ export declare const FUNKTIONEN: readonly [{
     readonly permissions: ["personal.eigene"];
     readonly menue: true;
     readonly mobil: 12;
+}, {
+    readonly key: "personal.quittungen";
+    readonly modul: "personal";
+    readonly label: string;
+    readonly short: string;
+    readonly ziel: {
+        readonly route: "meineQuittungen";
+    };
+    readonly permissions: ["quittungen.eigene"];
+    readonly menue: true;
 }, {
     readonly key: "personal.arbeitszeit";
     readonly modul: "personal";

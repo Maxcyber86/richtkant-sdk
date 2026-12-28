@@ -40,8 +40,12 @@ export interface NewDmsDocument {
     /** Feste Dokumentnummer (Import) */
     nummer?: string;
 }
-/** 0.16.14: nimmt auch eine laufende Transaktion (die eigene Transaktion wird dann ein Sicherungspunkt) */
-export declare function createDmsDocument(db: DbOrTx, store: FileStore, input: NewDmsDocument): Promise<{
+export declare function createDmsDocument(db: DbOrTx, store: FileStore, input: NewDmsDocument, nachweis?: (tx: DbOrTx, d: {
+    id: string;
+    nummer: string;
+    titel: string;
+    typ: string;
+}) => Promise<void>): Promise<{
     quelle: string;
     typ: string;
     id: string;

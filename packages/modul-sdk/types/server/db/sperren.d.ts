@@ -44,6 +44,11 @@ export declare const SPERRKLASSEN: {
     /** Druckvorgabe speichern (Schlüssel = Ebene, Bezug und Zweck) */
     readonly druckvorgabe: 81913;
     readonly anwesenheit: 81914;
+    /**
+     * 0.19.25: Zahlungseingang erfassen (Schlüssel = Fingerabdruck der Buchung). Einfügen und Dublettenprüfung liegen in einer Transaktion; ohne
+     * die Sperre sähen Kontoauszug und Bankabruf dieselbe Buchung gleichzeitig nicht und beide blieben offen.
+     */
+    readonly zahlungseingang: 81925;
     readonly smsEingang: 81853;
     /** PE-7: bezahlte Quittung erfassen – dieselbe Datei nur einmal (Schlüssel = Prüfsumme der Datei) */
     readonly quittung: 81919;

@@ -231,9 +231,9 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
             bauteil: z.ZodString;
             punkt: z.ZodEnum<{
                 mitte: "mitte";
+                rechts: "rechts";
                 links: "links";
                 oben: "oben";
-                rechts: "rechts";
                 unten: "unten";
                 ul: "ul";
                 ur: "ur";
@@ -253,9 +253,9 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
             bauteil: z.ZodString;
             punkt: z.ZodEnum<{
                 mitte: "mitte";
+                rechts: "rechts";
                 links: "links";
                 oben: "oben";
-                rechts: "rechts";
                 unten: "unten";
                 ul: "ul";
                 ur: "ur";

@@ -510,6 +510,7 @@ export declare const HILFE: {
     readonly "modul.personal": HilfeThema;
     readonly "personal.mein_bereich": HilfeThema;
     readonly "personal.mein_bereich.feedback": HilfeThema;
+    readonly "personal.quittungen": HilfeThema;
     readonly "personal.arbeitszeit": HilfeThema;
     readonly "personal.arbeitszeit.stempeluhr": HilfeThema;
     readonly "personal.arbeitszeit.monat": HilfeThema;

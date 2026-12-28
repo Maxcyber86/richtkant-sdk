@@ -3,6 +3,7 @@ import { type AnyFunktionKey } from '../../core/navigation.js';
 import { type AbfrageLage } from '../lib/ladestand';
 import { type FormularGueltigkeit } from '../lib/zahleingabe';
 export { Tooltip, useTooltip, type TooltipSeite } from './tooltip';
+export { ladefehler } from '../lib/ladestand';
 export declare function cx(...parts: (string | false | null | undefined)[]): string;
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export declare function buttonClass(variant?: Variant, size?: 'sm' | 'md', extra?: string): string;
@@ -320,15 +321,24 @@ interface Toast {
     anzahl: number;
     /** 0.17.20 (Chat-Verwaltung): eine Aktion zur Meldung, z. B. „Rückgängig“; die Meldung bleibt dann `dauerMs` sichtbar (Vorgabe 8 s) */
     aktion?: ToastAktion;
+    /** Hinweis zu etwas, das noch läuft: bleibt, bis `ERLEDIGT_EREIGNIS` ihn beendet */
+    stehend?: boolean;
 }
+type ToastZusatz = ToastAktion | {
+    stehend: true;
+};
 export interface ToastAktion {
     label: string;
     onClick: () => void;
     dauerMs?: number;
     /** wird aufgerufen, wenn die Meldung ohne Aktion endet (Zeitablauf, Schließen) – z. B. verzögertes Ausführen nach „Rückgängig“-Frist */
     onEnde?: () => void;
+    /** Die Aktion wirkt nur auf dieser Seite: Die Meldung verschwindet mit dem Seitenwechsel */
+    nurHier?: boolean;
 }
-export declare const useToast: () => (tone: Toast["tone"], text: string, aktion?: ToastAktion) => void;
+/** `window`-Ereignis beim Wechsel der Seite (app.tsx) */
+export declare const SEITENWECHSEL_EREIGNIS = "rk-seitenwechsel";
+export declare const useToast: () => (tone: Toast["tone"], text: string, aktion?: ToastZusatz) => void;
 /** Offene Meldungen schließen, wenn der neue Stand sie überholt (z. B. Ablehnung, danach Erfolg auf anderem Weg) */
 export declare const useMeldungenSchliessen: () => () => void;
 /** Schließt alle Meldungen, sobald `kundeSieht` gilt: Sie liegen über jedem Dialog und sind für das Team geschrieben, nicht für den Kunden */
