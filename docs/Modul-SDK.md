@@ -1,6 +1,6 @@
-# Modul-SDK und Modulvertrag 2.29.0
+# Modul-SDK und Modulvertrag 2.30.0
 
-Richtkant ERP 0.19.28 · Modulvertrag 2.29.0 · Stand 2027-01-02
+Richtkant ERP 0.19.29 · Modulvertrag 2.30.0 · Stand 2027-01-02
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Versionierter Vertrag zwischen Richtkant Core und Modulen: Versionierung, Abwärtskompatibilität und Deprecation, die vollständige
@@ -15,7 +15,7 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 
 ## 1. Vertrag und Versionierung
 
-- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.29.0'` (ab 0.19.27; 2.28.0 ab 0.19.0; 2.27.0 ab 0.18.5; 2.26.0 ab 0.18.3, mit 2.25.0 aus derselben Version; 2.24.0 ab 0.18.2; 2.23.0 belegt 0.18.1; 2.22.0 ab 0.18.0; 2.21.0 belegt die Editionen aus 0.17.23; 2.20.0 ab 0.17.22; 2.19.0 ab 0.17.21; 2.18.0 ab 0.17.19; 2.17.0 ab 0.17.18; 2.16.0 ab 0.17.17; 2.15.0 ab 0.17.16; 2.10.0 ab 0.17.11; 2.9.0 ab 0.17.10; 2.8.0 ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
+- **Vertragsversion des Core:** `MODUL_VERTRAG_VERSION = '2.30.0'` (ab 0.19.29; 2.29.0 ab 0.19.27; 2.28.0 ab 0.19.0; 2.27.0 ab 0.18.5; 2.26.0 ab 0.18.3, mit 2.25.0 aus derselben Version; 2.24.0 ab 0.18.2; 2.23.0 belegt 0.18.1; 2.22.0 ab 0.18.0; 2.21.0 belegt die Editionen aus 0.17.23; 2.20.0 ab 0.17.22; 2.19.0 ab 0.17.21; 2.18.0 ab 0.17.19; 2.17.0 ab 0.17.18; 2.16.0 ab 0.17.17; 2.15.0 ab 0.17.16; 2.10.0 ab 0.17.11; 2.9.0 ab 0.17.10; 2.8.0 ab 0.17.8; 2.7.0 ab 0.17.2; 2.6.0 ab 0.17.1; 2.5.0 ab 0.17.0; 2.4.0 ab 0.16.14; 2.3.0 ab 0.16.13; 2.2.0 ab 0.14.0; `@gm/core`, Semantic Versioning).
 - **Anforderung des Moduls:** `manifest.vertrag` ist ein Semver-Bereich, in der Regel `'^2.0.0'` (Minor- und Patch-Versionen des Vertrags 2 sind zulässig). Ein Modul, das einen erst mit 2.1.0 eingeführten Punkt nutzt, erklärt `'^2.1.0'`; ein Core mit 2.0.0 lehnt es dann ab.
 - **Prüfung:** `vertragKompatibel(anforderung)` (Registry). Kompatibel, wenn `MODUL_VERTRAG_VERSION` den Bereich erfüllt. Unterstützte ältere Hauptversionen (`MODUL_VERTRAG_UNTERSTUETZT`, derzeit `[1, 2]`) werden zusätzlich angenommen; sie stehen in `MODUL_VERTRAG_VERALTET` und erzeugen einen Hinweis (`VERTRAG_VERALTET`, sichtbar in `GET /module/pakete` als `hinweise`), keinen Fehler.
 - **Abbildung der Altform:** Die bis 0.13.0 übliche Zahl `vertrag: 1` gilt als `'^1.0.0'`; eine einfache Version wie `'2.0.0'` gilt als `'^2.0.0'`.
@@ -27,6 +27,11 @@ der Dokumentation des Herstellers; Abschnitte zur internen Entwicklung sind nich
 | Neuer Erweiterungspunkt, neues optionales Feld in Manifest, `ServerModul`, `WebModul` oder einem Beitrag, neue optionale Slot-Prop, neuer SDK-Export | Minor (2.x.0) |
 | Klarstellung in Dokumentation oder Typkommentar ohne Formänderung | Patch (2.0.x) |
 | Entfernen oder Umbenennen eines Punkts, Exports oder Felds, neues Pflichtfeld, geänderte Signatur oder Bedeutung | Major (3.0.0) |
+
+**Was 2.30.0 gegenüber 2.29.0 ändert (0.19.29, Minor, abwärtskompatibel; M1437) – Eingaben gehen nicht still verloren:** (1) **`Dialog`** fragt von selbst nach,
+bevor geänderte Felder verworfen werden. `geaendert` (optional) meldet Eingaben, die nicht in einem Feld stehen; `eigeneRueckfrage` (optional) schaltet die gemeinsame
+Rückfrage ab, für Fenster mit eigener Rückfrage und für reine Auswahlen. (2) **`Button.schliesst`** (optional): Der Knopf schließt das Fenster über dieselbe Rückfrage
+wie Esc. Ohne die Angabe verwirft ein eigener „Abbrechen“-Knopf weiter ohne Rückfrage.
 
 **Was 2.29.0 gegenüber 2.28.0 ändert (0.19.27, Minor, abwärtskompatibel; M1421) – Ware in Stück bestellen und in m² führen:** (1) **`BedarfsPosition.stueck`**
 (optional, `{ flaecheM2, abrechnungM2 }`): Fläche eines Stücks und, falls der Lieferant anders abrechnet (Raster, Mindestfläche), die abgerechnete Fläche. Der Core

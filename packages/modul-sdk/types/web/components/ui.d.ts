@@ -30,7 +30,8 @@ export declare const Button: import("react").ForwardRefExoticComponent<ButtonHTM
     size?: "sm" | "md";
     busy?: boolean;
     icon?: ReactNode; /** 0.13.1: Erklärung als Tooltip (statt nativem `title`) */
-    tooltip?: string;
+    tooltip?: string; /** Schließt das Fenster ohne zu speichern: fragt vorher nach, wenn etwas eingegeben ist. Nur nötig, wenn `onClick` nicht dieselbe Funktion ist wie `onClose` des Dialogs */
+    schliesst?: boolean;
 } & KnopfOffen & import("react").RefAttributes<HTMLButtonElement>>;
 /**
  * Knopf nur mit Symbol. `label` ist der zugängliche Name und zugleich der Tooltip (0.13.1: gestaltet wie das Symbol
@@ -280,8 +281,12 @@ export declare function FormularGueltigkeitsBereich({ children }: {
  * `type="submit"` aus (0.15.0, UX-Prozesstest), Esc schließt wie bisher. Solange die Hauptaktion läuft (`busy`), bleibt der
  * Dialog offen (0.18.6).
  */
-export declare function Dialog({ open, onClose, title, children, footer, width, onSubmit, seite, rueckfrage, feldfokus, bereich, }: {
+export declare function Dialog({ open, onClose, title, children, footer, width, onSubmit, seite, rueckfrage, feldfokus, bereich, eigeneRueckfrage, geaendert, }: {
     open: boolean;
+    /**
+     * Schließen ohne zu speichern. 0.19.29 (M1437): Hat die Person etwas eingegeben, fragt der Dialog vorher nach, bei Esc, „Schließen“, einem
+     * Verweis im Dialog und jedem Knopf mit derselben Funktion (sonst `schliesst` am Knopf). Suchfelder zählen nicht.
+     */
     onClose: () => void;
     title: string;
     children: ReactNode;
@@ -295,8 +300,12 @@ export declare function Dialog({ open, onClose, title, children, footer, width, 
     rueckfrage?: boolean;
     /** Auch mit dem Finger das Feld fokussieren: nur wenn die Person genau dieses Feld angetippt hat (Suche) */
     feldfokus?: boolean;
+    /** Der Aufrufer fragt vor dem Schließen selbst nach (`useVerwerfenRueckfrage`) oder es gibt nichts zu verlieren (sofort gespeichert, reine Auswahl) */
+    eigeneRueckfrage?: boolean;
+    /** Geändert, auch wenn es an keinem Feld abzulesen ist (Empfänger als Marke, gewählte Einträge) */
+    geaendert?: boolean;
 }): import("react").JSX.Element;
-export declare function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel, onConfirm, onClose, busy, danger, offen, gesperrt, }: {
+export declare function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel, onConfirm, onClose, busy, danger, offen, gesperrt, zusatz, }: {
     open: boolean;
     title: string;
     children: ReactNode;
@@ -311,6 +320,8 @@ export declare function ConfirmDialog({ open, title, children, confirmLabel, can
     offen?: boolean | string | null;
     /** @deprecated Seit 0.19.23 `offen`; bleibt für Module, die gegen einen älteren Stand des SDK gebaut sind, und wirkt gleich */
     gesperrt?: boolean;
+    /** Dritte Antwort zwischen „Abbrechen“ und Bestätigen */
+    zusatz?: ReactNode;
 }): import("react").JSX.Element;
 interface Toast {
     id: number;

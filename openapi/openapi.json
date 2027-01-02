@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.19.28",
+    "version": "0.19.29",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT. Gleichzeitige Änderungen: Beim Speichern von Belegen, Kunden, Artikeln, Lieferanten, Einkauf, Projekten, Personal und Einstellungen kann der Kopf `X-Richtkant-Stand` den gelesenen Stand nennen (`updatedAt` des Datensatzes, bei Firmendaten `stand`, sonst der Wert desselben Kopfs der Leseantwort). Ist er überholt, antwortet der Server mit 409 STAND_GEAENDERT (`stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung."
   },
   "components": {
@@ -17555,6 +17555,25 @@
                       "betreff": "{belegart} {nummer}{ – betreff}",
                       "text": "Guten Tag,\n\nanbei erhalten Sie unsere Stornorechnung."
                     },
+                    "type": "object",
+                    "properties": {
+                      "betreff": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 5000
+                      }
+                    },
+                    "required": [
+                      "betreff",
+                      "text"
+                    ]
+                  },
+                  "korrektur": {
                     "type": "object",
                     "properties": {
                       "betreff": {
@@ -36129,6 +36148,36 @@
                       "heute",
                       "behalten"
                     ]
+                  },
+                  "leistungsdatum": {
+                    "type": "string",
+                    "enum": [
+                      "einsaetze",
+                      "rechnungsdatum"
+                    ]
+                  },
+                  "leistungszeitraeume": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "von": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "bis": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        }
+                      },
+                      "required": [
+                        "von",
+                        "bis"
+                      ]
+                    }
                   }
                 },
                 "required": [
@@ -37215,6 +37264,33 @@
                     "enum": [
                       "heute",
                       "behalten"
+                    ]
+                  },
+                  "leistungsdatum": {
+                    "type": "string",
+                    "enum": [
+                      "einsaetze",
+                      "rechnungsdatum"
+                    ]
+                  },
+                  "leistungszeitraum": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "von": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      "bis": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      }
+                    },
+                    "required": [
+                      "von",
+                      "bis"
                     ]
                   }
                 }
@@ -39853,6 +39929,15 @@
                     "type": "string",
                     "format": "uuid",
                     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "kostenart": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "material",
+                      "fremdleistung",
+                      null
+                    ]
                   },
                   "bemerkung": {
                     "nullable": true,

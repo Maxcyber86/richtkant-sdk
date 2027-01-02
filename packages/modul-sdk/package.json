@@ -1,7 +1,7 @@
 {
   "name": "@richtkant/modul-sdk",
-  "version": "0.19.28",
-  "description": "Typdeklarationen der Modul-Schnittstelle von Richtkant ERP 0.19.28 (Modulvertrag 2.29.0)",
+  "version": "0.19.29",
+  "description": "Typdeklarationen der Modul-Schnittstelle von Richtkant ERP 0.19.29 (Modulvertrag 2.30.0)",
   "license": "Apache-2.0",
   "author": "Christian Heitzer (https://www.heitzer.info)",
   "type": "module",
@@ -37,8 +37,8 @@
     "README.md"
   ],
   "richtkant": {
-    "core": "0.19.28",
-    "vertrag": "2.29.0"
+    "core": "0.19.29",
+    "vertrag": "2.30.0"
   },
   "peerDependencies": {
     "@tanstack/react-query": "^5.104.3",

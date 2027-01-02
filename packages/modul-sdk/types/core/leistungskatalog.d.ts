@@ -64,8 +64,8 @@ export declare const kalkulationsschemaEingabeSchema: z.ZodObject<{
         bezeichnung: z.ZodString;
         basis: z.ZodEnum<{
             material: "material";
-            lohn: "lohn";
             fremdleistung: "fremdleistung";
+            lohn: "lohn";
             geraet: "geraet";
             einzelkosten: "einzelkosten";
             zwischensumme: "zwischensumme";

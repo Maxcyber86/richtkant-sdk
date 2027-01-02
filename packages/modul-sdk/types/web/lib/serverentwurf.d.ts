@@ -16,6 +16,21 @@ export interface ServerEntwurf<T> {
     sendet: () => void;
     /** Eigene Änderungen verwerfen, neuen Serverstand laden */
     verwerfen: () => void;
+    /**
+     * 0.19.29: Für die Rückfrage beim Verlassen der Seite, bei jedem Rendern aufrufen. `speichern` bietet „Speichern und verlassen“ an: ein Promise,
+     * das bei Misserfolg ablehnt (`mutateAsync`), oder etwas Leeres, solange Angaben fehlen bzw. das Speichern eine eigene Bestätigung braucht.
+     */
+    beimVerlassen: (speichern: (() => Promise<unknown>) | null | false | undefined | '') => void;
+    /** Gleich anschließender Seitenwechsel ohne Rückfrage (z. B. Datensatz gelöscht) */
+    durchlassen: () => void;
+    /** @internal `useUngespeichert({ entwurf })` übernimmt die Rückfrage mit eigenem Text */
+    schutz: {
+        current: EntwurfSchutz;
+    };
+}
+interface EntwurfSchutz {
+    speichern: (() => Promise<unknown>) | null;
+    uebernommen: boolean;
 }
 export declare function useServerEntwurf<T>(server: T | undefined | null, o?: {
     schluessel?: unknown;
