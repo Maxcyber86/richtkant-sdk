@@ -36,4 +36,4 @@ export declare function notify(ctx: Ctx, userIds: (string | null | undefined)[],
     selbstAusschlussFest?: boolean;
 }): Promise<number>;
 /** Aktive Benutzer mit einer bestimmten Berechtigung (z. B. alle Einsatzplaner) */
-export declare function usersWithPermission(ctx: Ctx, permission: Permission): Promise<string[]>;
+export declare function usersWithPermission(ctx: Ctx, permission: Permission, ...zusaetzlich: Permission[]): Promise<string[]>;

@@ -6,6 +6,8 @@ export interface FuellungsBefund {
 /** Ergebnis für eine einzelne Füllung (ein Feld) */
 export interface FuellungsTeil {
     flaecheM2: number;
+    /** 0.19.27 (optional): vom Lieferanten abgerechnete Fläche (Raster, Mindestfläche); ohne Angabe gilt `flaecheM2` */
+    abrechnungM2?: number | null;
     /** Einkaufspreis der Füllung in Cent; null = kein Preis ermittelbar */
     ekCent: number | null;
     /** false, wenn der Preis nur teilweise ermittelt werden konnte (z. B. fehlende Aufpreise) */

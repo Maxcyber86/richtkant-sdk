@@ -24,6 +24,11 @@ export interface BedarfsZuschnittTeil {
     n: number;
     wert: number;
 }
+/** Fläche je Stück einer Bedarfsposition: nach Maß und, falls bekannt, wie sie der Lieferant abrechnet (Raster, Mindestfläche) */
+export interface StueckMass {
+    flaecheM2: number;
+    abrechnungM2?: number | null;
+}
 export interface BedarfsPosition {
     quelle: BedarfsQuelle;
     artikelId: string | null;
@@ -44,7 +49,8 @@ export interface BedarfsPosition {
     zeichnungBeilegen?: string;
     schluessel?: string;
     bestellEinheit?: {
-        id: string;
+        /** null: Einheit nur dieser Position (z. B. eine Scheibe mit ihrer Fläche), keine Einheit des Artikels */
+        id: string | null;
         einheit: string;
         faktor: number;
         mindestmenge: number | null;
@@ -52,5 +58,10 @@ export interface BedarfsPosition {
     } | null;
     bestellMenge?: number | null;
     ekCentEinheit?: number | null;
+    /**
+     * 0.19.27 (M1421, optional, additiv): `menge` zählt Stücke mit dieser Fläche (Scheibe, Paneel) und `ekCent` gilt je Stück. Führt der
+     * Betrieb den Artikel in m², rechnet der Core um: Bestand, Zulauf und Deckung in m², Bestellung und Wareneingang weiter in Stück.
+     */
+    stueck?: StueckMass;
     gtin?: string | null;
 }

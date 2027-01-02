@@ -181,7 +181,7 @@ export declare const ERP_MODULE: readonly [{
 }, {
     readonly key: "personal";
     readonly name: string;
-    readonly permissions: ["personal.eigene", "quittungen.eigene", "zeiten.eigene", "zeiten.verwalten", "personal.lesen", "personal.verwalten", "abwesenheiten.genehmigen", "personalentwicklung.verwalten", "lohn.export", "fuehrerschein.pruefen", "fuehrerschein.uebersteuern"];
+    readonly permissions: ["personal.eigene", "personal.kapazitaet", "quittungen.eigene", "zeiten.eigene", "zeiten.verwalten", "personal.lesen", "personal.verwalten", "abwesenheiten.genehmigen", "personalentwicklung.verwalten", "lohn.export", "fuehrerschein.pruefen", "fuehrerschein.uebersteuern"];
 }, {
     readonly key: "auswertungen";
     readonly name: string;
@@ -656,7 +656,7 @@ export declare const FUNKTIONEN: readonly [{
     readonly ziel: {
         readonly route: "kapazitaet";
     };
-    readonly permissions: ["personal.lesen", "projekte.planen", "einsaetze.planen", "betriebsmittel.lesen", "shopfloor.lesen", "arbeitsauftraege.planen"];
+    readonly permissions: ["personal.lesen", "personal.kapazitaet", "projekte.planen", "einsaetze.planen", "betriebsmittel.lesen", "shopfloor.lesen", "arbeitsauftraege.planen"];
     readonly menue: true;
 }, {
     readonly key: "projekte.meine_einsaetze";
@@ -982,7 +982,7 @@ export declare const FUNKTIONEN: readonly [{
     readonly ziel: {
         readonly route: "abwesenheiten";
     };
-    readonly permissions: ["personal.lesen", "abwesenheiten.genehmigen", "projekte.planen", "einsaetze.planen"];
+    readonly permissions: ["personal.lesen", "abwesenheiten.genehmigen", "personal.kapazitaet"];
     readonly menue: true;
     readonly mobil: 6.5;
 }, {
@@ -996,7 +996,7 @@ export declare const FUNKTIONEN: readonly [{
             readonly ansicht: "personen";
         };
     };
-    readonly permissions: ["personal.lesen", "projekte.planen", "einsaetze.planen"];
+    readonly permissions: ["personal.lesen", "personal.kapazitaet"];
     readonly unter: "projekte.kapazitaet";
 }, {
     readonly key: "personal.qualifikationen";
@@ -1007,7 +1007,7 @@ export declare const FUNKTIONEN: readonly [{
     readonly ziel: {
         readonly route: "qualifikationen";
     };
-    readonly permissions: ["personal.lesen", "personal.verwalten", "projekte.planen"];
+    readonly permissions: ["personal.lesen", "personal.verwalten", "personal.kapazitaet"];
     readonly menue: true;
 }, {
     readonly key: "personal.fuehrerschein";

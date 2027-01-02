@@ -225,6 +225,7 @@ export declare const HILFE: {
     readonly "personal.lohndaten": HilfeThema;
     readonly "personal.lohndaten.vorschau": HilfeThema;
     readonly "personal.lohndaten.lohnarten": HilfeThema;
+    readonly "personal.lohndaten.arbeitbeiabwesenheit": HilfeThema;
     readonly "personal.lohndaten.personal": HilfeThema;
     readonly "personal.lohndaten.verlauf": HilfeThema;
     readonly "material.artikelarten": HilfeThema;
@@ -638,6 +639,8 @@ export declare const HILFE: {
     readonly "material.artikel.bezugsquellen": HilfeThema;
     readonly "material.lager": HilfeThema;
     readonly "material.lager.buchung": HilfeThema;
+    readonly "material.lager.einheiten": HilfeThema;
+    readonly "material.lager.ohne-artikel": HilfeThema;
     readonly "material.einstellungen": HilfeThema;
     readonly "modul.vertrieb": HilfeThema;
     readonly "vertrieb.kunden": HilfeThema;

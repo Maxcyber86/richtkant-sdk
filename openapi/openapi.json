@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.19.26",
+    "version": "0.19.27",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT. Gleichzeitige Änderungen: Beim Speichern von Belegen, Kunden, Artikeln, Lieferanten, Einkauf, Projekten, Personal und Einstellungen kann der Kopf `X-Richtkant-Stand` den gelesenen Stand nennen (`updatedAt` des Datensatzes, bei Firmendaten `stand`, sonst der Wert desselben Kopfs der Leseantwort). Ist er überholt, antwortet der Server mit 409 STAND_GEAENDERT (`stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung."
   },
   "components": {
@@ -18631,6 +18631,9 @@
                           "type": "number",
                           "minimum": 0,
                           "maximum": 10000000
+                        },
+                        "inBestelleinheit": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -19006,6 +19009,13 @@
                           "nullable": true,
                           "type": "string",
                           "maxLength": 80
+                        },
+                        "mengeInBestelleinheit": {
+                          "type": "boolean"
+                        },
+                        "einheitStand": {
+                          "type": "string",
+                          "maxLength": 40
                         }
                       },
                       "required": [
@@ -19310,6 +19320,20 @@
                           "type": "string",
                           "format": "uuid",
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "mengeInBestelleinheit": {
+                          "type": "boolean"
+                        },
+                        "einheitStand": {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        "ohneArtikel": {
+                          "type": "string",
+                          "enum": [
+                            "bestand",
+                            "verbrauch"
+                          ]
                         }
                       },
                       "required": [
@@ -35887,6 +35911,17 @@
           },
           {
             "schema": {
+              "type": "string",
+              "enum": [
+                "falsch"
+              ]
+            },
+            "in": "query",
+            "name": "eigeneIban",
+            "required": false
+          },
+          {
+            "schema": {
               "anyOf": [
                 {
                   "type": "string",
@@ -38331,6 +38366,33 @@
                       "required": [
                         "id",
                         "text"
+                      ]
+                    }
+                  },
+                  "tourStoppId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "tourLadung": {
+                    "maxItems": 400,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "erledigt": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "erledigt"
                       ]
                     }
                   }
@@ -41542,6 +41604,9 @@
                     "type": "string",
                     "maxLength": 500
                   },
+                  "offeneStoppsBestaetigt": {
+                    "type": "boolean"
+                  },
                   "mitarbeiter": {
                     "maxItems": 30,
                     "type": "array",
@@ -43324,6 +43389,9 @@
                     "type": "string",
                     "maxLength": 500
                   },
+                  "offeneStoppsBestaetigt": {
+                    "type": "boolean"
+                  },
                   "mitarbeiter": {
                     "maxItems": 30,
                     "type": "array",
@@ -45005,6 +45073,9 @@
                     "nullable": true,
                     "type": "string",
                     "maxLength": 500
+                  },
+                  "offeneStoppsBestaetigt": {
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -45257,6 +45328,33 @@
                       "required": [
                         "id",
                         "text"
+                      ]
+                    }
+                  },
+                  "tourStoppId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "tourLadung": {
+                    "maxItems": 400,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "erledigt": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "erledigt"
                       ]
                     }
                   }
@@ -59248,6 +59346,97 @@
         "operationId": "postLagerBuchung"
       }
     },
+    "/api/v1/lager/einheiten-pruefen": {
+      "get": {
+        "tags": [
+          "Lager"
+        ],
+        "description": "Bestellpositionen in abweichender Einheit mit gebuchter Menge und Vorschlag für die Umrechnung.",
+        "parameters": [
+          {
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "in": "query",
+            "name": "versatz",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLagerEinheitenPruefen"
+      },
+      "post": {
+        "tags": [
+          "Lager"
+        ],
+        "description": "Geprüfte Positionen auf die Lagereinheit umstellen und den Bestand auf Wunsch mit einer Korrekturbuchung berichtigen.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "positionen": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "positionId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "faktor": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 1000000
+                        },
+                        "bestand": {
+                          "type": "string",
+                          "enum": [
+                            "berichtigen",
+                            "unveraendert"
+                          ]
+                        },
+                        "gebucht": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "positionId",
+                        "faktor",
+                        "bestand",
+                        "gebucht"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "positionen"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLagerEinheitenPruefen"
+      }
+    },
     "/api/v1/lager/einstellungen": {
       "get": {
         "tags": [
@@ -59279,6 +59468,22 @@
                   },
                   "auftragsbedarfLagerAnrechnen": {
                     "type": "boolean"
+                  },
+                  "zuschnittFlaeche": {
+                    "default": "mass",
+                    "type": "string",
+                    "enum": [
+                      "mass",
+                      "abrechnung"
+                    ]
+                  },
+                  "ohneArtikel": {
+                    "default": "bestand",
+                    "type": "string",
+                    "enum": [
+                      "bestand",
+                      "verbrauch"
+                    ]
                   }
                 },
                 "required": [
@@ -59296,6 +59501,20 @@
           }
         },
         "operationId": "putLagerEinstellungen"
+      }
+    },
+    "/api/v1/lager/klaeren": {
+      "get": {
+        "tags": [
+          "Lager"
+        ],
+        "description": "Anzahl der Bestellpositionen mit abweichender Einheit und der gelieferten Ware ohne Artikel.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLagerKlaeren"
       }
     },
     "/api/v1/lager/lagerorte": {
@@ -59376,6 +59595,130 @@
           }
         },
         "operationId": "getLagerNegativePlatzbestaende"
+      }
+    },
+    "/api/v1/lager/ohne-artikel": {
+      "get": {
+        "tags": [
+          "Lager"
+        ],
+        "description": "Gelieferte Ware ohne Artikel, die noch liegt, mit Vorschlag für den Artikel.",
+        "parameters": [
+          {
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "in": "query",
+            "name": "versatz",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLagerOhneArtikel"
+      },
+      "post": {
+        "tags": [
+          "Lager"
+        ],
+        "description": "Gelieferter Ware ohne Artikel einen Artikel zuordnen oder sie als verbraucht ausbuchen.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "positionen": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "artikel"
+                              ]
+                            },
+                            "positionId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "artikelId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "faktor": {
+                              "nullable": true,
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 1000000
+                            },
+                            "menge": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "art",
+                            "positionId",
+                            "artikelId",
+                            "menge"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "art": {
+                              "type": "string",
+                              "enum": [
+                                "verbrauch"
+                              ]
+                            },
+                            "positionId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "menge": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "art",
+                            "positionId",
+                            "menge"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "positionen"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postLagerOhneArtikel"
       }
     },
     "/api/v1/lager/plaetze": {
@@ -62472,6 +62815,33 @@
                         "text"
                       ]
                     }
+                  },
+                  "tourStoppId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "tourLadung": {
+                    "maxItems": 400,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "erledigt": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "erledigt"
+                      ]
+                    }
                   }
                 },
                 "required": [
@@ -62982,6 +63352,52 @@
         "operationId": "deleteListenAnsichtenById"
       }
     },
+    "/api/v1/lohn/arbeit-an-abwesenheit": {
+      "get": {
+        "tags": [
+          "Lohndaten"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+            },
+            "in": "query",
+            "name": "von",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+            },
+            "in": "query",
+            "name": "bis",
+            "required": true
+          },
+          {
+            "schema": {
+              "default": "false",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "in": "query",
+            "name": "demo",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLohnArbeitAnAbwesenheit"
+      }
+    },
     "/api/v1/lohn/einstellungen": {
       "get": {
         "tags": [
@@ -63134,6 +63550,42 @@
                       "wie_bisher",
                       null
                     ]
+                  },
+                  "arbeitAnAbwesenheit": {
+                    "default": [],
+                    "maxItems": 60,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ab": {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+                        },
+                        "standard": {
+                          "type": "string",
+                          "enum": [
+                            "auffuellen",
+                            "zusaetzlich"
+                          ]
+                        },
+                        "arten": {
+                          "default": {},
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string",
+                            "enum": [
+                              "auffuellen",
+                              "zusaetzlich"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "ab",
+                        "standard"
+                      ]
+                    }
                   },
                   "datumsformat": {
                     "default": "TT.MM.JJJJ",
@@ -64998,6 +65450,9 @@
                                   "nullable": true,
                                   "type": "string",
                                   "maxLength": 500
+                                },
+                                "offeneStoppsBestaetigt": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -65362,6 +65817,33 @@
                                     "required": [
                                       "id",
                                       "text"
+                                    ]
+                                  }
+                                },
+                                "tourStoppId": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "tourLadung": {
+                                  "maxItems": 400,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "format": "uuid",
+                                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                      },
+                                      "erledigt": {
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "erledigt"
                                     ]
                                   }
                                 }
@@ -80384,6 +80866,33 @@
                         "text"
                       ]
                     }
+                  },
+                  "tourStoppId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "tourLadung": {
+                    "maxItems": 400,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "erledigt": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "erledigt"
+                      ]
+                    }
                   }
                 },
                 "required": [
@@ -83764,7 +84273,7 @@
                       {
                         "nullable": true,
                         "type": "string",
-                        "maxLength": 34
+                        "maxLength": 42
                       },
                       {
                         "type": "string",
@@ -83779,7 +84288,7 @@
                       {
                         "nullable": true,
                         "type": "string",
-                        "maxLength": 11
+                        "maxLength": 15
                       },
                       {
                         "type": "string",
@@ -91623,6 +92132,19 @@
         "operationId": "getTourenVorrat"
       }
     },
+    "/api/v1/touren/zu-frueh-geschlossen": {
+      "get": {
+        "tags": [
+          "Touren"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getTourenZuFruehGeschlossen"
+      }
+    },
     "/api/v1/touren/{id}": {
       "get": {
         "tags": [
@@ -92706,6 +93228,51 @@
           }
         },
         "operationId": "getTourenByIdVorschlag"
+      }
+    },
+    "/api/v1/touren/{id}/wieder-oeffnen": {
+      "post": {
+        "tags": [
+          "Touren"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "version"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postTourenByIdWiederOeffnen"
       }
     },
     "/api/v1/uebergabemappen/{id}/datei": {
@@ -94994,6 +95561,13 @@
                           "exclusiveMinimum": true,
                           "maximum": 1000000
                         },
+                        "mengeInBestelleinheit": {
+                          "type": "boolean"
+                        },
+                        "einheitStand": {
+                          "type": "string",
+                          "maxLength": 40
+                        },
                         "fotoDmsIds": {
                           "default": [],
                           "maxItems": 6,
@@ -95015,6 +95589,25 @@
                           "nullable": true,
                           "type": "string",
                           "maxLength": 80
+                        },
+                        "ohneArtikel": {
+                          "type": "string",
+                          "enum": [
+                            "bestand",
+                            "verbrauch"
+                          ]
+                        },
+                        "artikelId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "artikelFaktor": {
+                          "nullable": true,
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 1000000
                         }
                       },
                       "required": [

@@ -60,6 +60,8 @@ export declare const PERMISSIONS: {
     readonly 'lager.entnehmen': string;
     readonly 'projekte.lesen': string;
     readonly 'projekte.planen': string;
+    /** 0.19.27 (M1420): Einblick in Arbeitszeitmodell und Abwesenheiten anderer, den die Einplanung von Personen braucht (ohne Akten und Gründe) */
+    readonly 'personal.kapazitaet': string;
     readonly 'personal.eigene': string;
     readonly 'personal.lesen': string;
     readonly 'personal.verwalten': string;
