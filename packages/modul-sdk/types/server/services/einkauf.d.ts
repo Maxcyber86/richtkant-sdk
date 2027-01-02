@@ -12,6 +12,8 @@ export interface Bedarf {
     }[];
     /** 0.19.0: Zuschnitte, deren Deckung der Betrieb prüfen muss (Hinweis, sperrt nicht) */
     zuschnittPruefen?: string[];
+    /** 0.19.28 (M1502): gelieferte, aber unbrauchbare Ware, deren Ersatz im Vorschlag steht */
+    ersatzHinweise?: string[];
     isTest: boolean;
     /** Vorschlag für Projekt und Auftrag (aus der Quelle) */
     auftragId: string | null;

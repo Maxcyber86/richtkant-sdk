@@ -1,6 +1,6 @@
 # Modul-SDK und Modulvertrag 2.29.0
 
-Richtkant ERP 0.19.27 · Modulvertrag 2.29.0 · Stand 2026-12-28
+Richtkant ERP 0.19.28 · Modulvertrag 2.29.0 · Stand 2027-01-02
 Verantwortlich: Christian Heitzer, www.heitzer.info
 
 Versionierter Vertrag zwischen Richtkant Core und Modulen: Versionierung, Abwärtskompatibilität und Deprecation, die vollständige

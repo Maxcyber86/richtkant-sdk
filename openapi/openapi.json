@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.19.27",
+    "version": "0.19.28",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT. Gleichzeitige Änderungen: Beim Speichern von Belegen, Kunden, Artikeln, Lieferanten, Einkauf, Projekten, Personal und Einstellungen kann der Kopf `X-Richtkant-Stand` den gelesenen Stand nennen (`updatedAt` des Datensatzes, bei Firmendaten `stand`, sonst der Wert desselben Kopfs der Leseantwort). Ist er überholt, antwortet der Server mit 409 STAND_GEAENDERT (`stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung."
   },
   "components": {
@@ -178,6 +178,30 @@
           }
         },
         "operationId": "postAbnahmenByIdKorrektur"
+      }
+    },
+    "/api/v1/abrechnung/offene-punkte": {
+      "get": {
+        "tags": [
+          "Faktura"
+        ],
+        "description": "Offene Reklamationen und Abnahmen unter Vorbehalt zu Aufträgen (`auftragIds`, durch Komma getrennt); `null`, wenn nichts offen ist",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "auftragIds",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getAbrechnungOffenePunkte"
       }
     },
     "/api/v1/abrechnung/uebernehmen": {
@@ -34733,6 +34757,22 @@
             "schema": {
               "type": "string",
               "enum": [
+                "0",
+                "1",
+                "true",
+                "false",
+                ""
+              ]
+            },
+            "in": "query",
+            "name": "summen",
+            "required": false,
+            "description": "Nur mit format=seite: Netto- und Bruttosumme aller Treffer ohne stornierte Belege; bei Rechnungen ohne Statusfilter wie der Umsatz, also abzüglich Korrekturen und ohne Entwürfe und Abschläge (nur mit Recht auf Verkaufspreise)"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
                 "liste",
                 "seite"
               ]
@@ -44910,6 +44950,31 @@
           }
         },
         "operationId": "postEinsaetzeByIdNachtrag"
+      }
+    },
+    "/api/v1/einsaetze/{id}/positionen": {
+      "get": {
+        "tags": [
+          "Einsatzplanung"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getEinsaetzeByIdPositionen"
       }
     },
     "/api/v1/einsaetze/{id}/problem": {
@@ -79693,6 +79758,7 @@
               "enum": [
                 "offen",
                 "meine",
+                "ohne_person",
                 "ueberfaellig",
                 "abgeschlossen",
                 "alle"
@@ -81935,6 +82001,18 @@
           {
             "schema": {
               "type": "string",
+              "enum": [
+                "ich",
+                "ohne"
+              ]
+            },
+            "in": "query",
+            "name": "zustaendig",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
             },
@@ -82084,6 +82162,19 @@
           }
         },
         "operationId": "postSchadenfaelle"
+      }
+    },
+    "/api/v1/schadenfaelle/bearbeiter": {
+      "get": {
+        "tags": [
+          "Schadenfälle"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getSchadenfaelleBearbeiter"
       }
     },
     "/api/v1/schadenfaelle/kataloge": {
@@ -82637,6 +82728,11 @@
                   },
                   "trotzKonflikt": {
                     "type": "boolean"
+                  },
+                  "ort": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 300
                   }
                 },
                 "required": [
@@ -96931,7 +97027,8 @@
               "type": "string",
               "enum": [
                 "meine",
-                "alle"
+                "alle",
+                "ohne_person"
               ]
             },
             "in": "query",

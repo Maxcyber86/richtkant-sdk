@@ -69,6 +69,7 @@ declare const NOTIFICATION_TYPES_CORE: {
     readonly wiedervorlage_faellig: string;
     readonly auftrag_storniert: string;
     readonly schadenfall_versicherung: string;
+    readonly schadenfall_zugewiesen: string;
     readonly auftrag_geaendert: string;
     readonly uebergabe: string;
     readonly reklamation_neu: string;
