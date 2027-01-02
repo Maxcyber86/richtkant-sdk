@@ -14,6 +14,8 @@ export interface Bedarf {
     zuschnittPruefen?: string[];
     /** 0.19.28 (M1502): gelieferte, aber unbrauchbare Ware, deren Ersatz im Vorschlag steht */
     ersatzHinweise?: string[];
+    /** 0.19.30 (M1501): Entwürfe, die einen Teil des Bedarfs decken, aber noch nicht bestellt sind */
+    entwuerfe?: string[];
     isTest: boolean;
     /** Vorschlag für Projekt und Auftrag (aus der Quelle) */
     auftragId: string | null;

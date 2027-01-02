@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Richtkant ERP API",
-    "version": "0.19.29",
+    "version": "0.19.30",
     "description": "Öffentliche API: Anmeldung mit `Authorization: Bearer rkapi_…` (API-Zugang unter Administration › Schnittstellen › API-Zugänge). Beträge in Cent. Wiederholungen: Kopf `Idempotency-Key` je Vorgang; gleicher Inhalt liefert 10 Minuten lang die gespeicherte Antwort, danach bis 24 Stunden 409 BEREITS_AUSGEFUEHRT mit `details.id`, anderer Inhalt 409 IDEMPOTENZ_KONFLIKT. Gleichzeitige Änderungen: Beim Speichern von Belegen, Kunden, Artikeln, Lieferanten, Einkauf, Projekten, Personal und Einstellungen kann der Kopf `X-Richtkant-Stand` den gelesenen Stand nennen (`updatedAt` des Datensatzes, bei Firmendaten `stand`, sonst der Wert desselben Kopfs der Leseantwort). Ist er überholt, antwortet der Server mit 409 STAND_GEAENDERT (`stand`, `von`, `am`, `selbst`) und speichert nichts. Ohne den Kopf gilt die letzte Speicherung."
   },
   "components": {
@@ -2369,6 +2369,7 @@
                     "genehmigt",
                     "genehmigt_auflage",
                     "abgelehnt",
+                    "beantwortet",
                     "zurueckgezogen"
                   ]
                 }
@@ -2435,6 +2436,19 @@
             "in": "query",
             "name": "ueberfaellig",
             "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "in": "query",
+            "name": "mitDringend",
+            "required": false,
+            "description": "zusätzlich die Anzahl dringender Anfragen (dringend gestellt, eskaliert oder Frist vorbei)"
           },
           {
             "schema": {
@@ -17597,6 +17611,25 @@
                       "betreff": "{belegart} {nummer} – {firma}",
                       "text": "Sehr geehrte Damen und Herren,\n\nanbei erhalten Sie unsere Bestellung {nummer}{ für Projekt betreff}.\nBitte senden Sie uns eine Auftragsbestätigung unter Angabe der Bestellnummer."
                     },
+                    "type": "object",
+                    "properties": {
+                      "betreff": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 5000
+                      }
+                    },
+                    "required": [
+                      "betreff",
+                      "text"
+                    ]
+                  },
+                  "liefernachfrage": {
                     "type": "object",
                     "properties": {
                       "betreff": {
@@ -34739,6 +34772,19 @@
             "in": "query",
             "name": "demo",
             "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "rechnungen",
+                "angebote"
+              ]
+            },
+            "in": "query",
+            "name": "offen",
+            "required": false,
+            "description": "rechnungen: festgeschriebene Rechnungen mit offenem Betrag; angebote: Entwurf und versendet"
           },
           {
             "schema": {
@@ -59634,6 +59680,14 @@
                       "bestand",
                       "verbrauch"
                     ]
+                  },
+                  "auftragswareBinden": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "knappheitMelden": {
+                    "default": true,
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -59651,6 +59705,20 @@
           }
         },
         "operationId": "putLagerEinstellungen"
+      }
+    },
+    "/api/v1/lager/kennzahlen": {
+      "get": {
+        "tags": [
+          "Lager"
+        ],
+        "description": "Anzahl der Positionen im Zulauf, davon überfällig, und der Lagerorte mit negativem Bestand.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLagerKennzahlen"
       }
     },
     "/api/v1/lager/klaeren": {
@@ -60201,6 +60269,32 @@
         "operationId": "postLagerReservierungen"
       }
     },
+    "/api/v1/lager/reservierungen/vorschlag": {
+      "get": {
+        "tags": [
+          "Lager"
+        ],
+        "description": "Artikel eines Auftrags zum Reservieren: Bedarf, schon Reserviertes und freier Bestand in der Lagereinheit, ohne Dienstleistungen und Lohn.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "auftragId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getLagerReservierungenVorschlag"
+      }
+    },
     "/api/v1/lager/reservierungen/{id}/aufloesen": {
       "post": {
         "tags": [
@@ -60329,6 +60423,39 @@
       "get": {
         "tags": [
           "Lager"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "liste",
+                "seite"
+              ]
+            },
+            "in": "query",
+            "name": "format",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "in": "query",
+            "name": "proSeite",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false
+          }
         ],
         "responses": {
           "200": {
@@ -95539,6 +95666,15 @@
                 "type": "object",
                 "properties": {
                   "bestellungId": {
+                    "nullable": true,
+                    "description": "null: Paket ohne bekannte Bestellung, dann ist die Notiz Pflicht",
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "lieferantId": {
+                    "description": "Absender eines Pakets ohne Bestellung",
+                    "nullable": true,
                     "type": "string",
                     "format": "uuid",
                     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
@@ -95611,6 +95747,52 @@
           }
         },
         "operationId": "getWareneingangAviseById"
+      }
+    },
+    "/api/v1/wareneingang/avise/{id}/bestellung": {
+      "post": {
+        "tags": [
+          "Lager"
+        ],
+        "description": "Bestellung zu einem ohne Bestellung erfassten Paket nachtragen.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "bestellungId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "bestellungId"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "postWareneingangAviseByIdBestellung"
       }
     },
     "/api/v1/wareneingang/avise/{id}/fotos": {
@@ -96011,6 +96193,20 @@
         "operationId": "putWartungEinstellungen"
       }
     },
+    "/api/v1/wartung/kennzahlen": {
+      "get": {
+        "tags": [
+          "Wartung"
+        ],
+        "description": "Anzahl der Wartungsverträge und der offenen, noch nicht eingeplanten Wartungstermine.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getWartungKennzahlen"
+      }
+    },
     "/api/v1/wartung/termine": {
       "get": {
         "tags": [
@@ -96060,6 +96256,25 @@
             },
             "in": "query",
             "name": "format",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "in": "query",
+            "name": "proSeite",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "in": "query",
+            "name": "cursor",
             "required": false
           }
         ],
@@ -96245,6 +96460,25 @@
             },
             "in": "query",
             "name": "format",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "in": "query",
+            "name": "proSeite",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "in": "query",
+            "name": "cursor",
             "required": false
           }
         ],
@@ -97222,6 +97456,11 @@
                     "type": "string",
                     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
                   },
+                  "uhrzeit": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                  },
                   "zustaendigId": {
                     "nullable": true,
                     "type": "string",
@@ -97341,6 +97580,11 @@
                   "faelligAm": {
                     "type": "string",
                     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "uhrzeit": {
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
                   },
                   "zustaendigId": {
                     "nullable": true,
@@ -103228,6 +103472,20 @@
           }
         },
         "operationId": "getZeitenUebersicht"
+      }
+    },
+    "/api/v1/zeiten/vorrat": {
+      "get": {
+        "tags": [
+          "Arbeitszeit"
+        ],
+        "description": "Zähler der Personalverwaltung: Korrekturanträge, Einträge ohne Arbeitsende, Personen mit Arbeitstagen ohne Eintrag, Personen ohne Freigabe des Vormonats.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        },
+        "operationId": "getZeitenVorrat"
       }
     },
     "/api/v1/zeiten/zeitkonto": {

@@ -4,11 +4,11 @@ export declare const teilEingabeSchema: z.ZodObject<{
     baugruppe: z.ZodDefault<z.ZodString>;
     bezeichnung: z.ZodString;
     art: z.ZodDefault<z.ZodEnum<{
+        meter: "meter";
+        stueck: "stueck";
         flaeche: "flaeche";
         stab: "stab";
         volumen: "volumen";
-        meter: "meter";
-        stueck: "stueck";
         platte: "platte";
     }>>;
     artikelId: z.ZodDefault<z.ZodNullable<z.ZodString>>;

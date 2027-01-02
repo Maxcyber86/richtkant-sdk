@@ -1,3 +1,18 @@
+/** 0.19.30 (M1514): Freier Bestand, den andere offene Aufträge oder Projekte ebenfalls brauchen und der nicht für alle reicht (Lagereinheit) */
+export interface KnapperBestand {
+    /** So viel fehlt, wenn alle ihren Bedarf daraus decken */
+    fehlt: number;
+    /** Bedarf der anderen */
+    braucht: number;
+    weitere: {
+        typ: 'auftrag' | 'projekt';
+        id: string;
+        nummer: string;
+        menge: number;
+    }[];
+    /** nicht einzeln genannte */
+    mehr: number;
+}
 export type BedarfsQuellTyp = 'artikel' | 'beleg' | 'projekt' | (string & {});
 export interface BedarfsQuelle {
     typ: BedarfsQuellTyp;
@@ -44,6 +59,10 @@ export interface BedarfsPosition {
         bedarf: number;
         bestellt: number;
         lager: number;
+        /** 0.19.30 (M1501): Teil von `bestellt`, der nur in Entwürfen steht */
+        entwurf?: number;
+        /** 0.19.30 (M1514): Die Lagermenge brauchen auch andere, sie reicht nicht für alle */
+        knapp?: KnapperBestand;
     };
     /** 0.19.0: Zuschnitt, dessen Zeichnung an der Bestellung fehlt oder unvollständig ist (Hinweis vor dem Bestellen); Name der Quelle mit der Zeichnung */
     zeichnungBeilegen?: string;

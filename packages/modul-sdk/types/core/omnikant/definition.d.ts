@@ -21,8 +21,8 @@ export declare const omnikantDefinitionSchema: z.ZodObject<{
             artikel: "artikel";
             anzahl: "anzahl";
             auswahl: "auswahl";
-            janein: "janein";
             laenge: "laenge";
+            janein: "janein";
             winkel: "winkel";
         }>;
         titel: z.ZodString;

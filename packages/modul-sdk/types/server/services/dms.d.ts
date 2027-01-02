@@ -61,9 +61,9 @@ export declare function createDmsDocument(db: DbOrTx, store: FileStore, input: N
     reklamationId: string | null;
     projektId: string | null;
     lieferantId: string | null;
+    bestellungId: string | null;
     objektId: string | null;
     dokumentDatum: string;
-    bestellungId: string | null;
     korrespondent: string | null;
     tags: string[];
     createdAt: Date;
